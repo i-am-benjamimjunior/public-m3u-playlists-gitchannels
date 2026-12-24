@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gitchannels — Testar e Assistir Listas M3U Públicas | Public M3U Playlist Player</title>
-<meta name="description" content="Gitchannels: testa links M3U/M3U8 públicos e assiste aos canais no navegador. Índice de 6.611 playlists IPTV públicas testadas — public M3U playlist player and tester.">
+<title>Gitchannels — Playlists M3U públicas para testar e assistir</title>
+<meta name="description" content="Gitchannels: índice de 6.611 playlists M3U públicas testadas. Procura uma playlist, abre os canais e assiste no navegador — ou cola o teu próprio link M3U/M3U8.">
 <meta property="og:title" content="Gitchannels — Public M3U Playlist Player & Tester">
 <meta property="og:description" content="Testa um link M3U e assiste aos canais no navegador. 6.611 playlists públicas indexadas.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230ea5e9'/%3E%3Cpath d='M38 30 L72 50 L38 70 Z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23c8102e'/%3E%3Cpath d='M38 28 L74 50 L38 72 Z' fill='%23f7f3ea'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="./"><span class="brand-mark">▶</span> Git<span>channels</span></a>
+    <a class="brand" href="./">Git<span>channels</span></a>
     <nav>
+      <a href="#sugestoes">Sugestões</a>
       <a href="#playlists">Playlists</a>
-      <a href="#testar">Testar link</a>
       <a href="https://github.com/benjamimdom06-maker/public-m3u-playlists-gitchannels" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -25,75 +25,102 @@
 
 <main class="wrap">
   <section class="hero">
-    <h1>Testa um link M3U. Assiste logo a seguir.</h1>
-    <p>Índice de <strong id="stat-playlists">6.611</strong> playlists públicas testadas. Escolhe uma playlist, vê os canais e carrega play — ou cola o teu próprio link M3U/M3U8.</p>
+    <p class="kicker">Guia de playlists públicas · <span id="stat-playlists">6.611</span> listas testadas</p>
+    <h1>Escolhe uma playlist.<br>Carrega play.</h1>
+    <p class="lede">Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.</p>
+
+    <div class="search-row">
+      <input id="playlist-search" type="search" placeholder="Procurar playlist — país, categoria, origem… (ex.: angola, desporto, rádio)" aria-label="Procurar playlist">
+      <button id="advanced-toggle" class="btn outline" type="button" aria-expanded="false" aria-controls="advanced-panel">Pesquisa avançada</button>
+    </div>
+    <div id="advanced-panel" class="advanced" hidden>
+      <p class="advanced-label">Mostrar:</p>
+      <div class="filters" role="tablist" aria-label="Filtrar playlists">
+        <button class="filter active" data-filter="lusofonos">Em português &amp; África</button>
+        <button class="filter" data-filter="all">Todas as 6.611</button>
+        <button class="filter" data-filter="fta">Públicas / FTA / Oficiais</button>
+        <button class="filter" data-filter="outros">Outros repositórios</button>
+      </div>
+      <p class="advanced-note">Dentro de uma playlist aberta, a pesquisa avançada também mostra os filtros de canais: grupo, só HTTPS e favoritos.</p>
+    </div>
+
     <form id="testar" class="tester">
-      <input id="custom-url" type="url" inputmode="url" placeholder="Cola aqui um link .m3u ou .m3u8…" aria-label="Link M3U ou M3U8">
-      <button type="submit" class="btn primary">Testar e assistir</button>
+      <input id="custom-url" type="url" inputmode="url" placeholder="Ou cola aqui o link de uma playlist .m3u / .m3u8…" aria-label="Link M3U ou M3U8">
+      <button type="submit" class="btn solid">Testar e assistir</button>
     </form>
-    <p class="hint">Exemplo rápido:
-      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/ao.m3u">Canais de Angola (iptv-org)</button> ·
-      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/pt.m3u">Portugal</button> ·
-      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/br.m3u">Brasil</button>
-    </p>
   </section>
 
-  <!-- ESPAÇO PUBLICITÁRIO 1 (topo): cola aqui o código da tua rede de anúncios -->
+  <section class="suggestions" id="sugestoes">
+    <div class="section-head">
+      <h2>Sugestões em português</h2>
+      <p>Listas por país do projeto iptv-org. Um clique abre os canais e começa a tocar.</p>
+    </div>
+    <ol class="suggestion-list">
+      <li><button data-example="https://iptv-org.github.io/iptv/countries/ao.m3u"><span class="num">01</span><span class="sug-name">Angola</span><span class="sug-go">Abrir e assistir →</span></button></li>
+      <li><button data-example="https://iptv-org.github.io/iptv/countries/pt.m3u"><span class="num">02</span><span class="sug-name">Portugal</span><span class="sug-go">Abrir e assistir →</span></button></li>
+      <li><button data-example="https://iptv-org.github.io/iptv/countries/br.m3u"><span class="num">03</span><span class="sug-name">Brasil</span><span class="sug-go">Abrir e assistir →</span></button></li>
+      <li><button data-example="https://iptv-org.github.io/iptv/countries/mz.m3u"><span class="num">04</span><span class="sug-name">Moçambique</span><span class="sug-go">Abrir e assistir →</span></button></li>
+      <li><button data-example="https://iptv-org.github.io/iptv/countries/cv.m3u"><span class="num">05</span><span class="sug-name">Cabo Verde</span><span class="sug-go">Abrir e assistir →</span></button></li>
+    </ol>
+  </section>
+
+  <!-- ESPAÇO PUBLICITÁRIO 1: cola aqui o código da tua rede de anúncios -->
   <div class="ad-slot" data-ad="top"><span>Publicidade</span></div>
 
   <div class="layout">
     <section class="player-col">
       <div class="player-card">
-        <video id="video" controls playsinline poster=""></video>
+        <video id="video" controls playsinline></video>
         <div class="now">
-          <div>
+          <div class="now-text">
             <strong id="now-title">Nenhum canal selecionado</strong>
-            <small id="now-sub">Escolhe uma playlist ou cola um link para começar.</small>
+            <small id="now-sub">Escolhe uma sugestão, uma playlist ou cola um link para começar.</small>
           </div>
-          <button id="copy-stream" class="btn ghost" hidden>Copiar link do canal</button>
+          <div class="player-tools">
+            <label class="quality">Qualidade
+              <select id="quality-select" disabled>
+                <option value="-1">Automática</option>
+              </select>
+            </label>
+            <button id="copy-stream" class="btn outline small" hidden>Copiar link do canal</button>
+          </div>
         </div>
+        <p id="quality-note" class="quality-note">A qualidade pode ser alterada quando o canal oferece várias resoluções.</p>
         <div id="status" class="status" role="status" aria-live="polite"></div>
       </div>
 
       <div class="panel" id="channels-panel" hidden>
-        <div class="panel-head">
-          <h2>Canais <span id="channel-count" class="badge"></span></h2>
-          <input id="channel-search" type="search" placeholder="Procurar canal…" aria-label="Procurar canal">
+        <div class="section-head">
+          <h2>Canais desta playlist <span id="channel-count" class="count"></span></h2>
         </div>
-        <div class="channel-tools">
+        <input id="channel-search" type="search" placeholder="Procurar um canal nesta playlist…" aria-label="Procurar canal">
+        <div class="channel-tools" id="channel-tools" hidden>
           <select id="group-filter" aria-label="Grupo de canais"><option value="">Todos os grupos</option></select>
           <label class="check"><input type="checkbox" id="only-https" checked> Só streams HTTPS (tocam no navegador)</label>
-          <label class="check"><input type="checkbox" id="only-favs"> ★ Favoritos</label>
+          <label class="check"><input type="checkbox" id="only-favs"> Só favoritos ★</label>
         </div>
         <ul id="channel-list" class="channel-list"></ul>
-        <button id="more-channels" class="btn ghost" hidden>Mostrar mais canais</button>
+        <button id="more-channels" class="btn outline" hidden>Mostrar mais canais</button>
       </div>
 
-      <!-- ESPAÇO PUBLICITÁRIO 2 (sob o player): cola aqui o código da tua rede de anúncios -->
+      <!-- ESPAÇO PUBLICITÁRIO 2: cola aqui o código da tua rede de anúncios -->
       <div class="ad-slot" data-ad="player"><span>Publicidade</span></div>
     </section>
 
     <section class="panel playlists-col" id="playlists">
-      <div class="panel-head">
-        <h2>Playlists públicas</h2>
-        <span id="playlist-count" class="badge"></span>
-      </div>
-      <input id="playlist-search" type="search" placeholder="Procurar por país, categoria, origem… (ex.: angola, brasil, desporto, radio)" aria-label="Procurar playlist">
-      <div class="chips" role="tablist" aria-label="Filtrar playlists">
-        <button class="chip active" data-filter="lusofonos">Lusófonos &amp; África</button>
-        <button class="chip" data-filter="all">Todas</button>
-        <button class="chip" data-filter="fta">Públicas / FTA / Oficiais</button>
-        <button class="chip" data-filter="outros">Outros repositórios</button>
+      <div class="section-head">
+        <h2 id="playlists-title">Playlists em português &amp; África</h2>
+        <p><span id="playlist-count" class="count"></span> listas · usa a procura no topo ou a pesquisa avançada para mudar o filtro.</p>
       </div>
       <ul id="playlist-list" class="playlist-list"></ul>
-      <button id="more-playlists" class="btn ghost" hidden>Mostrar mais playlists</button>
+      <button id="more-playlists" class="btn outline" hidden>Mostrar mais playlists</button>
       <p class="hint" id="data-note">A carregar o índice do repositório Gitchannels…</p>
     </section>
   </div>
 
   <section class="faq">
     <h2>Porque é que alguns canais não tocam aqui?</h2>
-    <p>O navegador bloqueia streams HTTP em sites HTTPS (conteúdo misto), streams sem permissão CORS, com proteção geográfica ou que estejam offline. Nesses casos o canal pode funcionar num leitor externo como o VLC — usa o botão “Copiar link do canal”. Playlists e canais pertencem aos respetivos projetos e emissores; o Gitchannels é apenas um índice e um leitor, não aloja nem retransmite nenhum stream.</p>
+    <p>O navegador bloqueia streams HTTP em sites HTTPS, streams sem permissão CORS, com proteção geográfica ou que estejam offline. Nesses casos o canal pode funcionar num leitor externo como o VLC — usa o botão “Copiar link do canal”. Playlists e canais pertencem aos respetivos projetos e emissores; o Gitchannels é apenas um índice e um leitor, não aloja nem retransmite nenhum stream.</p>
   </section>
 </main>
 

@@ -13,6 +13,10 @@ function setStatus(msg, kind = "") {
   statusEl.textContent = msg;
   statusEl.className = "status " + kind;
 }
+function initials(name) {
+  const words = String(name || "?").replace(/[^\p{L}\p{N} ]/gu, " ").trim().split(/\s+/).filter(Boolean);
+  return ((words[0]?.[0] || "?") + (words[1]?.[0] || "")).toUpperCase();
+}
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
@@ -47,7 +51,7 @@ async function loadIndex() {
     lusofonos = new Set(parseCSV(luso).map(r => r.URL));
     outros = new Set(parseCSV(out).map(r => r.URL));
     $("#stat-playlists").textContent = playlists.length.toLocaleString("pt-PT");
-    $("#data-note").textContent = "Índice carregado do repositório. “Abrir e assistir” carrega os canais e toca o primeiro disponível.";
+    $("#data-note").textContent = "Índice carregado do repositório Gitchannels.";
     renderPlaylists();
   } catch (e) {
     $("#data-note").textContent = "Não consegui carregar o índice. Verifica a ligação e recarrega a página — o teste de link colado continua a funcionar.";
@@ -71,7 +75,9 @@ function playlistLabel(p) {
   const file = decodeURIComponent((p.URL.split("/").pop() || "").replace(/\.(m3u8?|gz)$/i, ""));
   return (p.Categoria && !/iptv-org \(gh-pages\)/i.test(p.Categoria) ? p.Categoria + " · " : "") + (path || file);
 }
+const FILTER_TITLES = { lusofonos: "Playlists em português & África", all: "Todas as playlists", fta: "Playlists públicas / FTA / oficiais", outros: "Playlists de outros repositórios" };
 function renderPlaylists() {
+  $("#playlists-title").textContent = FILTER_TITLES[activeFilter] || "Playlists";
   const list = filteredPlaylists();
   $("#playlist-count").textContent = list.length.toLocaleString("pt-PT");
   const ul = $("#playlist-list"); ul.innerHTML = "";
@@ -83,9 +89,9 @@ function renderPlaylists() {
        <div class="pl-meta"><span class="tag${fta ? " fta" : ""}">${fta ? "Pública/FTA" : "Comunitária"}</span>` +
        `${esc(p["Repositório / Origem"])} · ${esc(p["Canais / Entradas"])} entradas · ${esc(p["Streams HTTPS"])} HTTPS</div>
        <div class="pl-actions">
-         <button class="btn small primary" data-open>Abrir e assistir</button>
-         <button class="btn small" data-copy>Copiar link</button>
-         <a class="btn small" href="${esc(p.URL)}" target="_blank" rel="noopener">Original</a>
+         <button class="btn small solid" data-open>Abrir e assistir</button>
+         <button class="btn small outline" data-copy>Copiar link</button>
+         <a class="btn small outline" href="${esc(p.URL)}" target="_blank" rel="noopener">Original</a>
        </div>`;
     li.querySelector("[data-open]").onclick = () => loadPlaylist(p.URL, playlistLabel(p));
     li.querySelector("[data-copy]").onclick = (e) => copyText(p.URL, e.target);
@@ -94,7 +100,7 @@ function renderPlaylists() {
   $("#more-playlists").hidden = list.length <= playlistShown;
 }
 async function copyText(text, btn) {
-  try { await navigator.clipboard.writeText(text); if (btn) { const t = btn.textContent; btn.textContent = "Copiado ✓"; setTimeout(() => btn.textContent = t, 1500); } }
+  try { await navigator.clipboard.writeText(text); if (btn) { const t = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = t, 1500); } }
   catch { prompt("Copia o link:", text); }
 }
 
@@ -144,12 +150,12 @@ async function loadPlaylist(url, label) {
   }
   channels = parsed; channelShown = 200;
   const httpsCount = channels.filter(c => c.url.startsWith("https:")).length;
-  setStatus(`✓ Playlist válida: ${channels.length} canais (${httpsCount} em HTTPS), respondeu em ${ms} ms.`, "ok");
+  setStatus(`Playlist válida: ${channels.length} canais (${httpsCount} em HTTPS), respondeu em ${ms} ms.`, "ok");
   $("#now-title").textContent = label || "Playlist carregada";
   $("#now-sub").textContent = url;
   buildGroups(); renderChannels();
   $("#channels-panel").hidden = false;
-  $("#channels-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "start" });
   const first = channels.find(c => c.url.startsWith("https:")) || channels[0];
   if (first) playChannel(first);
 }
@@ -177,8 +183,8 @@ function renderChannels() {
     if (c.url === currentStream) li.className = "playing";
     li.innerHTML =
       (c.logo && isHttp(c.logo)
-        ? `<img src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=no-logo>📺</span>'">`
-        : `<span class="no-logo">📺</span>`) +
+        ? `<img src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=no-logo>${esc(initials(c.name))}</span>'">`
+        : `<span class="no-logo">${esc(initials(c.name))}</span>`) +
       `<div><div class="ch-name">${esc(c.name)}</div>
        <div class="ch-meta">${esc(c.group || "Sem grupo")} · ${c.url.startsWith("https:") ? "HTTPS" : "HTTP"}</div></div>
        <button class="fav${favs.has(c.url) ? " on" : ""}" title="Favorito" aria-label="Favorito">${favs.has(c.url) ? "★" : "☆"}</button>`;
@@ -201,33 +207,75 @@ function playChannel(c) {
   playStream(c.url, c.name);
   renderChannels();
 }
+
+/* ---------- Qualidade ---------- */
+const qualitySelect = $("#quality-select"), qualityNote = $("#quality-note");
+function resetQuality(note) {
+  qualitySelect.innerHTML = '<option value="-1">Automática</option>';
+  qualitySelect.value = "-1";
+  qualitySelect.disabled = true;
+  qualityNote.textContent = note || "A qualidade pode ser alterada quando o canal oferece várias resoluções.";
+}
+function setupQuality() {
+  if (!hls || !hls.levels || hls.levels.length < 2) {
+    resetQuality("Este canal só oferece uma qualidade — nada para alterar.");
+    return;
+  }
+  const seen = new Map();
+  hls.levels.forEach((lv, i) => {
+    const label = lv.height ? lv.height + "p" : Math.round((lv.bitrate || 0) / 1000) + " kbps";
+    if (!seen.has(label) || (lv.bitrate || 0) > (hls.levels[seen.get(label)].bitrate || 0)) seen.set(label, i);
+  });
+  const opts = [...seen.entries()].sort((a, b) =>
+    (hls.levels[b[1]].height || 0) - (hls.levels[a[1]].height || 0));
+  qualitySelect.innerHTML = '<option value="-1">Automática (recomendado)</option>' +
+    opts.map(([label, i]) => `<option value="${i}">${label}</option>`).join("");
+  qualitySelect.value = "-1";
+  qualitySelect.disabled = false;
+  qualityNote.textContent = "Este canal oferece " + opts.length + " qualidades. Em ligação fraca, escolhe uma mais baixa para não parar.";
+}
+qualitySelect.addEventListener("change", () => {
+  if (!hls) return;
+  const v = parseInt(qualitySelect.value, 10);
+  hls.currentLevel = v; // -1 = automática
+  if (v >= 0 && hls.levels[v]) {
+    const lv = hls.levels[v];
+    qualityNote.textContent = "Qualidade fixa em " + (lv.height ? lv.height + "p" : Math.round((lv.bitrate || 0) / 1000) + " kbps") + ". Volta a Automática para o leitor decidir pela ligação.";
+  } else {
+    qualityNote.textContent = "Qualidade automática: o leitor ajusta à velocidade da ligação.";
+  }
+});
+
 function playStream(url, title) {
   currentStream = url;
   $("#copy-stream").hidden = false;
+  resetQuality();
   if (hls) { hls.destroy(); hls = null; }
   video.removeAttribute("src"); video.load();
   if (url.startsWith("http:") && location.protocol === "https:") {
-    setStatus("⚠ Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.", "warn");
+    setStatus("Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.", "warn");
     return;
   }
   setStatus("A ligar ao canal…");
   const tryPlay = () => video.play().catch(() => {
     video.muted = true;
-    video.play().then(() => setStatus("▶ A tocar sem som (o navegador bloqueou o autoplay com som) — carrega no altifalante do player.", "warn"))
-      .catch(() => setStatus("Carrega no ▶ do player para começar.", "warn"));
+    video.play().then(() => setStatus("A tocar sem som (o navegador bloqueou o autoplay com som) — carrega no altifalante do player.", "warn"))
+      .catch(() => setStatus("Carrega no play do player para começar.", "warn"));
   });
   if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
     hls = new Hls({ enableWorker: true });
     hls.loadSource(url); hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, tryPlay);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => { setupQuality(); tryPlay(); });
     hls.on(Hls.Events.ERROR, (_, data) => {
-      if (data.fatal) setStatus("✕ Este stream não tocou no navegador (" + data.details + "). Causas comuns: CORS, proteção geográfica, token expirado ou canal offline. Pode funcionar no VLC com o link copiado.", "err");
+      if (data.fatal) setStatus("Este stream não tocou no navegador (" + data.details + "). Causas comuns: CORS, proteção geográfica, token expirado ou canal offline. Pode funcionar no VLC com o link copiado.", "err");
     });
   } else {
+    if (/\.m3u8(\?|$)/i.test(url))
+      resetQuality("Neste navegador (Safari/iPhone) a qualidade é automática e não pode ser fixada manualmente.");
     video.src = url; tryPlay();
   }
-  video.onplaying = () => setStatus("▶ A assistir: " + (title || url), "ok");
-  video.onerror = () => { if (video.src) setStatus("✕ Erro ao tocar este canal no navegador. Tenta outro canal ou copia o link para o VLC.", "err"); };
+  video.onplaying = () => setStatus("A assistir: " + (title || url), "ok");
+  video.onerror = () => { if (video.src) setStatus("Erro ao tocar este canal no navegador. Tenta outro canal ou copia o link para o VLC.", "err"); };
 }
 
 /* ---------- Eventos ---------- */
@@ -238,10 +286,19 @@ $("#testar").addEventListener("submit", (e) => {
 });
 document.querySelectorAll("[data-example]").forEach(b =>
   b.addEventListener("click", () => { $("#custom-url").value = b.dataset.example; loadPlaylist(b.dataset.example, b.textContent.trim()); }));
-document.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+document.querySelectorAll(".filter").forEach(ch => ch.addEventListener("click", () => {
+  document.querySelectorAll(".filter").forEach(c => c.classList.remove("active"));
   ch.classList.add("active"); activeFilter = ch.dataset.filter; playlistShown = 60; renderPlaylists();
 }));
+
+$("#advanced-toggle").addEventListener("click", () => {
+  const panel = $("#advanced-panel"), btn = $("#advanced-toggle");
+  const open = panel.hidden;
+  panel.hidden = !open;
+  $("#channel-tools").hidden = !open;
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = open ? "Fechar pesquisa avançada" : "Pesquisa avançada";
+});
 $("#playlist-search").addEventListener("input", () => { playlistShown = 60; renderPlaylists(); });
 $("#more-playlists").addEventListener("click", () => { playlistShown += 60; renderPlaylists(); });
 $("#channel-search").addEventListener("input", () => { channelShown = 200; renderChannels(); });
