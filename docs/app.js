@@ -9,6 +9,247 @@ let channels = [], channelShown = 200, currentStream = "";
 let hls = null;
 const favs = new Set(JSON.parse(localStorage.getItem("gitchannels-favs") || "[]"));
 
+/* ---------- Idioma (deteta o do dispositivo, sem tradução do navegador) ---------- */
+const I18N = {
+pt:{nav_suggestions:"Sugestões",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
+h1:"Escolhe uma playlist.<br>Carrega play.",
+lede:"Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.",
+search_ph:"Procurar playlist — país, categoria, origem… (ex.: angola, desporto, rádio)",
+advanced:"Pesquisa avançada",advanced_close:"Fechar pesquisa avançada",show:"Mostrar:",
+f_luso:"Em português & África",f_all:"Todas as 6.611",f_fta:"Públicas / FTA / Oficiais",f_others:"Outros repositórios",
+advanced_note:"Dentro de uma playlist aberta, a pesquisa avançada também mostra os filtros de canais: grupo, só HTTPS e favoritos.",
+paste_ph:"Ou cola aqui o link de uma playlist .m3u / .m3u8…",test_btn:"Testar e assistir",
+sug_title:"Sugestões em português",sug_sub:"Listas por país do projeto iptv-org. Um clique abre os canais e começa a tocar.",
+open_watch:"Abrir e assistir →",ad:"Publicidade",no_channel:"Nenhum canal selecionado",
+no_channel_sub:"Escolhe uma sugestão, uma playlist ou cola um link para começar.",
+quality:"Qualidade",quality_auto:"Automática",quality_auto_rec:"Automática (recomendado)",
+quality_note:"A qualidade pode ser alterada quando o canal oferece várias resoluções.",
+copy_channel:"Copiar link do canal",channels_title:"Canais desta playlist",
+channel_ph:"Procurar um canal nesta playlist…",all_groups:"Todos os grupos",
+only_https:"Só streams HTTPS (tocam no navegador)",only_favs:"Só favoritos ★",
+more_channels:"Mostrar mais canais",more_playlists:"Mostrar mais playlists",
+lists_hint:"listas · usa a procura no topo ou a pesquisa avançada para mudar o filtro.",
+faq_title:"Porque é que alguns canais não tocam aqui?",
+faq_body:"O navegador bloqueia streams HTTP em sites HTTPS, streams sem permissão CORS, com proteção geográfica ou que estejam offline. Nesses casos o canal pode funcionar num leitor externo como o VLC — usa o botão “Copiar link do canal”. Playlists e canais pertencem aos respetivos projetos e emissores; o Gitchannels é apenas um índice e um leitor, não aloja nem retransmite nenhum stream.",
+footer1:"<strong>Gitchannels</strong> — índice de links públicos de terceiros. A inclusão de um link não garante legalidade, autorização ou disponibilidade; verifica os teus direitos na tua jurisdição e não uses estes links para aceder a conteúdo pago sem autorização.",
+removal:"Titulares de direitos: pedir remoção de um link",repo_data:"Repositório e dados (CSV/TXT)",
+theme_auto:"Tema: Auto",theme_light:"Tema: Claro",theme_dark:"Tema: Escuro",
+title_luso:"Playlists em português & África",title_all:"Todas as playlists",
+title_fta:"Playlists públicas / FTA / oficiais",title_others:"Playlists de outros repositórios",
+tag_fta:"Pública/FTA",tag_community:"Comunitária",entries:"entradas",
+open_btn:"Abrir e assistir",copy_btn:"Copiar link",original:"Original",copied:"Copiado",copy_prompt:"Copia o link:",
+index_loaded:"Índice carregado do repositório Gitchannels.",
+index_fail:"Não consegui carregar o índice. Verifica a ligação e recarrega a página — o teste de link colado continua a funcionar.",
+invalid_link:"Link inválido — tem de começar por http:// ou https://",
+testing:"A testar a playlist…",direct_stream:"Stream direto",tested_link:"Link testado",playlist_loaded:"Playlist carregada",
+read_fail:"Não consegui ler essa playlist no navegador ({e}). Pode ser bloqueio CORS do servidor — o link pode funcionar no VLC. Copia-o e testa lá.",
+no_channels:"O link respondeu ({ms} ms) mas não contém canais M3U reconhecíveis.",
+playlist_ok:"Playlist válida: {n} canais ({h} em HTTPS), respondeu em {ms} ms.",
+no_group:"Sem grupo",unnamed:"Canal sem nome",favorite:"Favorito",
+http_blocked:"Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.",
+connecting:"A ligar ao canal…",
+muted_autoplay:"A tocar sem som (o navegador bloqueou o autoplay com som) — carrega no altifalante do player.",
+press_play:"Carrega no play do player para começar.",
+stream_fail:"Este stream não tocou no navegador ({d}). Causas comuns: CORS, proteção geográfica, token expirado ou canal offline. Pode funcionar no VLC com o link copiado.",
+watching:"A assistir: ",play_error:"Erro ao tocar este canal no navegador. Tenta outro canal ou copia o link para o VLC.",
+q_single:"Este canal só oferece uma qualidade — nada para alterar.",
+q_many:"Este canal oferece {n} qualidades. Em ligação fraca, escolhe uma mais baixa para não parar.",
+q_fixed:"Qualidade fixa em {q}. Volta a Automática para o leitor decidir pela ligação.",
+q_auto_note:"Qualidade automática: o leitor ajusta à velocidade da ligação.",
+q_safari:"Neste navegador (Safari/iPhone) a qualidade é automática e não pode ser fixada manualmente."},
+en:{nav_suggestions:"Suggestions",kicker:"Guide to public playlists",kicker_lists:"tested lists",
+h1:"Pick a playlist.<br>Press play.",
+lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
+search_ph:"Search playlists — country, category, source… (e.g. angola, sports, radio)",
+advanced:"Advanced search",advanced_close:"Close advanced search",show:"Show:",
+f_luso:"Portuguese & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",
+advanced_note:"Inside an open playlist, advanced search also shows the channel filters: group, HTTPS only and favorites.",
+paste_ph:"Or paste a .m3u / .m3u8 playlist link here…",test_btn:"Test and watch",
+sug_title:"Suggestions in Portuguese",sug_sub:"Country lists from the iptv-org project. One click opens the channels and starts playing.",
+open_watch:"Open and watch →",ad:"Advertisement",no_channel:"No channel selected",
+no_channel_sub:"Pick a suggestion, a playlist, or paste a link to get started.",
+quality:"Quality",quality_auto:"Automatic",quality_auto_rec:"Automatic (recommended)",
+quality_note:"Quality can be changed when the channel offers several resolutions.",
+copy_channel:"Copy channel link",channels_title:"Channels in this playlist",
+channel_ph:"Search a channel in this playlist…",all_groups:"All groups",
+only_https:"HTTPS streams only (play in the browser)",only_favs:"Favorites only ★",
+more_channels:"Show more channels",more_playlists:"Show more playlists",
+lists_hint:"lists · use the search at the top or advanced search to change the filter.",
+faq_title:"Why don't some channels play here?",
+faq_body:"The browser blocks HTTP streams on HTTPS sites, streams without CORS permission, geo-protected streams, or streams that are offline. In those cases the channel may work in an external player such as VLC — use the “Copy channel link” button. Playlists and channels belong to their respective projects and broadcasters; Gitchannels is only an index and a player, it does not host or retransmit any stream.",
+footer1:"<strong>Gitchannels</strong> — an index of third-party public links. Including a link does not guarantee legality, authorization or availability; check your rights in your jurisdiction and do not use these links to access paid content without authorization.",
+removal:"Rights holders: request link removal",repo_data:"Repository and data (CSV/TXT)",
+theme_auto:"Theme: Auto",theme_light:"Theme: Light",theme_dark:"Theme: Dark",
+title_luso:"Playlists in Portuguese & Africa",title_all:"All playlists",
+title_fta:"Public / FTA / official playlists",title_others:"Playlists from other repositories",
+tag_fta:"Public/FTA",tag_community:"Community",entries:"entries",
+open_btn:"Open and watch",copy_btn:"Copy link",original:"Original",copied:"Copied",copy_prompt:"Copy the link:",
+index_loaded:"Index loaded from the Gitchannels repository.",
+index_fail:"Could not load the index. Check your connection and reload — pasted-link testing still works.",
+invalid_link:"Invalid link — it must start with http:// or https://",
+testing:"Testing the playlist…",direct_stream:"Direct stream",tested_link:"Tested link",playlist_loaded:"Playlist loaded",
+read_fail:"Could not read that playlist in the browser ({e}). It may be a CORS block by the server — the link may work in VLC. Copy it and test it there.",
+no_channels:"The link responded ({ms} ms) but contains no recognizable M3U channels.",
+playlist_ok:"Valid playlist: {n} channels ({h} over HTTPS), responded in {ms} ms.",
+no_group:"No group",unnamed:"Unnamed channel",favorite:"Favorite",
+http_blocked:"This channel is HTTP and the browser blocks it on an HTTPS site. Copy the link and open it in VLC, or pick an HTTPS channel.",
+connecting:"Connecting to the channel…",
+muted_autoplay:"Playing muted (the browser blocked autoplay with sound) — tap the player's speaker.",
+press_play:"Press play on the player to start.",
+stream_fail:"This stream did not play in the browser ({d}). Common causes: CORS, geo-protection, expired token or offline channel. It may work in VLC with the copied link.",
+watching:"Watching: ",play_error:"Error playing this channel in the browser. Try another channel or copy the link to VLC.",
+q_single:"This channel offers a single quality — nothing to change.",
+q_many:"This channel offers {n} qualities. On a weak connection, pick a lower one to avoid buffering.",
+q_fixed:"Quality fixed at {q}. Switch back to Automatic to let the player decide based on your connection.",
+q_auto_note:"Automatic quality: the player adjusts to your connection speed.",
+q_safari:"In this browser (Safari/iPhone) quality is automatic and cannot be fixed manually."},
+es:{nav_suggestions:"Sugerencias",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
+h1:"Elige una playlist.<br>Pulsa play.",
+lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
+search_ph:"Buscar playlist — país, categoría, origen… (ej.: angola, deporte, radio)",
+advanced:"Búsqueda avanzada",advanced_close:"Cerrar búsqueda avanzada",show:"Mostrar:",
+f_luso:"En portugués y África",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",
+advanced_note:"Dentro de una playlist abierta, la búsqueda avanzada también muestra los filtros de canales: grupo, solo HTTPS y favoritos.",
+paste_ph:"O pega aquí el enlace de una playlist .m3u / .m3u8…",test_btn:"Probar y ver",
+sug_title:"Sugerencias en portugués",sug_sub:"Listas por país del proyecto iptv-org. Un clic abre los canales y empieza a reproducir.",
+open_watch:"Abrir y ver →",ad:"Publicidad",no_channel:"Ningún canal seleccionado",
+no_channel_sub:"Elige una sugerencia, una playlist o pega un enlace para empezar.",
+quality:"Calidad",quality_auto:"Automática",quality_auto_rec:"Automática (recomendado)",
+quality_note:"La calidad puede cambiarse cuando el canal ofrece varias resoluciones.",
+copy_channel:"Copiar enlace del canal",channels_title:"Canales de esta playlist",
+channel_ph:"Buscar un canal en esta playlist…",all_groups:"Todos los grupos",
+only_https:"Solo streams HTTPS (se reproducen en el navegador)",only_favs:"Solo favoritos ★",
+more_channels:"Mostrar más canales",more_playlists:"Mostrar más playlists",
+lists_hint:"listas · usa la búsqueda de arriba o la búsqueda avanzada para cambiar el filtro.",
+faq_title:"¿Por qué algunos canales no se reproducen aquí?",
+faq_body:"El navegador bloquea streams HTTP en sitios HTTPS, streams sin permiso CORS, con protección geográfica o que están fuera de línea. En esos casos el canal puede funcionar en un reproductor externo como VLC — usa el botón «Copiar enlace del canal». Las playlists y los canales pertenecen a sus respectivos proyectos y emisores; Gitchannels es solo un índice y un reproductor, no aloja ni retransmite ningún stream.",
+footer1:"<strong>Gitchannels</strong> — índice de enlaces públicos de terceros. Incluir un enlace no garantiza legalidad, autorización ni disponibilidad; verifica tus derechos en tu jurisdicción y no uses estos enlaces para acceder a contenido de pago sin autorización.",
+removal:"Titulares de derechos: pedir la retirada de un enlace",repo_data:"Repositorio y datos (CSV/TXT)",
+theme_auto:"Tema: Auto",theme_light:"Tema: Claro",theme_dark:"Tema: Oscuro",
+title_luso:"Playlists en portugués y África",title_all:"Todas las playlists",
+title_fta:"Playlists públicas / FTA / oficiales",title_others:"Playlists de otros repositorios",
+tag_fta:"Pública/FTA",tag_community:"Comunitaria",entries:"entradas",
+open_btn:"Abrir y ver",copy_btn:"Copiar enlace",original:"Original",copied:"Copiado",copy_prompt:"Copia el enlace:",
+index_loaded:"Índice cargado desde el repositorio Gitchannels.",
+index_fail:"No se pudo cargar el índice. Verifica la conexión y recarga — la prueba de enlaces pegados sigue funcionando.",
+invalid_link:"Enlace no válido — debe empezar por http:// o https://",
+testing:"Probando la playlist…",direct_stream:"Stream directo",tested_link:"Enlace probado",playlist_loaded:"Playlist cargada",
+read_fail:"No se pudo leer esa playlist en el navegador ({e}). Puede ser un bloqueo CORS del servidor — el enlace puede funcionar en VLC. Cópialo y pruébalo allí.",
+no_channels:"El enlace respondió ({ms} ms) pero no contiene canales M3U reconocibles.",
+playlist_ok:"Playlist válida: {n} canales ({h} en HTTPS), respondió en {ms} ms.",
+no_group:"Sin grupo",unnamed:"Canal sin nombre",favorite:"Favorito",
+http_blocked:"Este canal es HTTP y el navegador lo bloquea en un sitio HTTPS. Copia el enlace y ábrelo en VLC, o elige un canal HTTPS.",
+connecting:"Conectando al canal…",
+muted_autoplay:"Reproduciendo sin sonido (el navegador bloqueó el autoplay con sonido) — toca el altavoz del reproductor.",
+press_play:"Pulsa play en el reproductor para empezar.",
+stream_fail:"Este stream no se reprodujo en el navegador ({d}). Causas comunes: CORS, protección geográfica, token caducado o canal fuera de línea. Puede funcionar en VLC con el enlace copiado.",
+watching:"Viendo: ",play_error:"Error al reproducir este canal en el navegador. Prueba otro canal o copia el enlace a VLC.",
+q_single:"Este canal solo ofrece una calidad — nada que cambiar.",
+q_many:"Este canal ofrece {n} calidades. Con una conexión débil, elige una más baja para que no se detenga.",
+q_fixed:"Calidad fija en {q}. Vuelve a Automática para que el reproductor decida según la conexión.",
+q_auto_note:"Calidad automática: el reproductor se ajusta a la velocidad de la conexión.",
+q_safari:"En este navegador (Safari/iPhone) la calidad es automática y no puede fijarse manualmente."},
+fr:{nav_suggestions:"Suggestions",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
+h1:"Choisissez une playlist.<br>Appuyez sur play.",
+lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
+search_ph:"Chercher une playlist — pays, catégorie, source… (ex. : angola, sport, radio)",
+advanced:"Recherche avancée",advanced_close:"Fermer la recherche avancée",show:"Afficher :",
+f_luso:"En portugais & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",
+advanced_note:"Dans une playlist ouverte, la recherche avancée affiche aussi les filtres de chaînes : groupe, HTTPS uniquement et favoris.",
+paste_ph:"Ou collez ici le lien d'une playlist .m3u / .m3u8…",test_btn:"Tester et regarder",
+sug_title:"Suggestions en portugais",sug_sub:"Listes par pays du projet iptv-org. Un clic ouvre les chaînes et lance la lecture.",
+open_watch:"Ouvrir et regarder →",ad:"Publicité",no_channel:"Aucune chaîne sélectionnée",
+no_channel_sub:"Choisissez une suggestion, une playlist ou collez un lien pour commencer.",
+quality:"Qualité",quality_auto:"Automatique",quality_auto_rec:"Automatique (recommandé)",
+quality_note:"La qualité peut être modifiée lorsque la chaîne propose plusieurs résolutions.",
+copy_channel:"Copier le lien de la chaîne",channels_title:"Chaînes de cette playlist",
+channel_ph:"Chercher une chaîne dans cette playlist…",all_groups:"Tous les groupes",
+only_https:"Flux HTTPS uniquement (lisibles dans le navigateur)",only_favs:"Favoris uniquement ★",
+more_channels:"Afficher plus de chaînes",more_playlists:"Afficher plus de playlists",
+lists_hint:"listes · utilisez la recherche en haut ou la recherche avancée pour changer le filtre.",
+faq_title:"Pourquoi certaines chaînes ne se lisent-elles pas ici ?",
+faq_body:"Le navigateur bloque les flux HTTP sur les sites HTTPS, les flux sans autorisation CORS, protégés géographiquement ou hors ligne. Dans ces cas, la chaîne peut fonctionner dans un lecteur externe comme VLC — utilisez le bouton « Copier le lien de la chaîne ». Les playlists et les chaînes appartiennent à leurs projets et diffuseurs respectifs ; Gitchannels n'est qu'un index et un lecteur, il n'héberge ni ne retransmet aucun flux.",
+footer1:"<strong>Gitchannels</strong> — index de liens publics de tiers. L'inclusion d'un lien ne garantit ni légalité, ni autorisation, ni disponibilité ; vérifiez vos droits dans votre juridiction et n'utilisez pas ces liens pour accéder à du contenu payant sans autorisation.",
+removal:"Ayants droit : demander le retrait d'un lien",repo_data:"Dépôt et données (CSV/TXT)",
+theme_auto:"Thème : Auto",theme_light:"Thème : Clair",theme_dark:"Thème : Sombre",
+title_luso:"Playlists en portugais & Afrique",title_all:"Toutes les playlists",
+title_fta:"Playlists publiques / FTA / officielles",title_others:"Playlists d'autres dépôts",
+tag_fta:"Publique/FTA",tag_community:"Communautaire",entries:"entrées",
+open_btn:"Ouvrir et regarder",copy_btn:"Copier le lien",original:"Original",copied:"Copié",copy_prompt:"Copiez le lien :",
+index_loaded:"Index chargé depuis le dépôt Gitchannels.",
+index_fail:"Impossible de charger l'index. Vérifiez la connexion et rechargez — le test de lien collé fonctionne toujours.",
+invalid_link:"Lien invalide — il doit commencer par http:// ou https://",
+testing:"Test de la playlist…",direct_stream:"Flux direct",tested_link:"Lien testé",playlist_loaded:"Playlist chargée",
+read_fail:"Impossible de lire cette playlist dans le navigateur ({e}). Il peut s'agir d'un blocage CORS du serveur — le lien peut fonctionner dans VLC. Copiez-le et testez-le là-bas.",
+no_channels:"Le lien a répondu ({ms} ms) mais ne contient aucune chaîne M3U reconnaissable.",
+playlist_ok:"Playlist valide : {n} chaînes ({h} en HTTPS), réponse en {ms} ms.",
+no_group:"Sans groupe",unnamed:"Chaîne sans nom",favorite:"Favori",
+http_blocked:"Cette chaîne est en HTTP et le navigateur la bloque sur un site HTTPS. Copiez le lien et ouvrez-le dans VLC, ou choisissez une chaîne HTTPS.",
+connecting:"Connexion à la chaîne…",
+muted_autoplay:"Lecture sans son (le navigateur a bloqué la lecture automatique avec son) — touchez le haut-parleur du lecteur.",
+press_play:"Appuyez sur play dans le lecteur pour commencer.",
+stream_fail:"Ce flux ne s'est pas lu dans le navigateur ({d}). Causes fréquentes : CORS, protection géographique, jeton expiré ou chaîne hors ligne. Il peut fonctionner dans VLC avec le lien copié.",
+watching:"En cours : ",play_error:"Erreur de lecture de cette chaîne dans le navigateur. Essayez une autre chaîne ou copiez le lien dans VLC.",
+q_single:"Cette chaîne ne propose qu'une seule qualité — rien à changer.",
+q_many:"Cette chaîne propose {n} qualités. Avec une connexion faible, choisissez-en une plus basse pour éviter les arrêts.",
+q_fixed:"Qualité fixée à {q}. Revenez à Automatique pour laisser le lecteur décider selon la connexion.",
+q_auto_note:"Qualité automatique : le lecteur s'ajuste à la vitesse de la connexion.",
+q_safari:"Dans ce navigateur (Safari/iPhone), la qualité est automatique et ne peut pas être fixée manuellement."}
+};
+const LANGS = ["pt", "en", "es", "fr"];
+let langPref = localStorage.getItem("gitchannels-lang") || "auto";
+let lang = LANGS.includes(langPref) ? langPref
+  : (LANGS.includes((navigator.language || "pt").slice(0, 2).toLowerCase())
+     ? (navigator.language || "pt").slice(0, 2).toLowerCase() : "en");
+function t(key, vars) {
+  let s = (I18N[lang] && I18N[lang][key]) || I18N.pt[key] || key;
+  if (vars) for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
+  return s;
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  const advBtn = $("#advanced-toggle");
+  advBtn.textContent = t($("#advanced-panel").hidden ? "advanced" : "advanced_close");
+  updateThemeButton();
+  $("#playlists-title").textContent = t(FILTER_TITLES[activeFilter] || "title_all");
+  if (playlists.length) renderPlaylists();
+  if (channels.length) renderChannels();
+  if (hls && hls.levels && hls.levels.length > 1) setupQuality();
+  else if (!currentStream) resetQuality();
+}
+$("#lang-select").value = langPref;
+$("#lang-select").addEventListener("change", (e) => {
+  langPref = e.target.value;
+  localStorage.setItem("gitchannels-lang", langPref);
+  lang = LANGS.includes(langPref) ? langPref
+    : (LANGS.includes((navigator.language || "pt").slice(0, 2).toLowerCase())
+       ? (navigator.language || "pt").slice(0, 2).toLowerCase() : "en");
+  applyLang();
+});
+
+/* ---------- Tema claro/escuro (segue o dispositivo em Auto) ---------- */
+let themePref = localStorage.getItem("gitchannels-theme") || "auto";
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const dark = themePref === "dark" || (themePref === "auto" && darkQuery.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  updateThemeButton();
+}
+function updateThemeButton() {
+  $("#theme-toggle").textContent = t("theme_" + themePref);
+}
+$("#theme-toggle").addEventListener("click", () => {
+  themePref = themePref === "auto" ? "light" : themePref === "light" ? "dark" : "auto";
+  localStorage.setItem("gitchannels-theme", themePref);
+  applyTheme();
+});
+darkQuery.addEventListener("change", () => { if (themePref === "auto") applyTheme(); });
+applyTheme();
+
+
 function setStatus(msg, kind = "") {
   statusEl.textContent = msg;
   statusEl.className = "status " + kind;
@@ -51,10 +292,10 @@ async function loadIndex() {
     lusofonos = new Set(parseCSV(luso).map(r => r.URL));
     outros = new Set(parseCSV(out).map(r => r.URL));
     $("#stat-playlists").textContent = playlists.length.toLocaleString("pt-PT");
-    $("#data-note").textContent = "Índice carregado do repositório Gitchannels.";
+    $("#data-note").textContent = t("index_loaded");
     renderPlaylists();
   } catch (e) {
-    $("#data-note").textContent = "Não consegui carregar o índice. Verifica a ligação e recarrega a página — o teste de link colado continua a funcionar.";
+    $("#data-note").textContent = t("index_fail");
   }
 }
 
@@ -75,9 +316,9 @@ function playlistLabel(p) {
   const file = decodeURIComponent((p.URL.split("/").pop() || "").replace(/\.(m3u8?|gz)$/i, ""));
   return (p.Categoria && !/iptv-org \(gh-pages\)/i.test(p.Categoria) ? p.Categoria + " · " : "") + (path || file);
 }
-const FILTER_TITLES = { lusofonos: "Playlists em português & África", all: "Todas as playlists", fta: "Playlists públicas / FTA / oficiais", outros: "Playlists de outros repositórios" };
+const FILTER_TITLES = { lusofonos: "title_luso", all: "title_all", fta: "title_fta", outros: "title_others" };
 function renderPlaylists() {
-  $("#playlists-title").textContent = FILTER_TITLES[activeFilter] || "Playlists";
+  $("#playlists-title").textContent = t(FILTER_TITLES[activeFilter] || "title_all");
   const list = filteredPlaylists();
   $("#playlist-count").textContent = list.length.toLocaleString("pt-PT");
   const ul = $("#playlist-list"); ul.innerHTML = "";
@@ -86,12 +327,12 @@ function renderPlaylists() {
     const fta = /Pública|FTA|Oficial/i.test(p["Nível de Confiança"] || "");
     li.innerHTML =
       `<div class="pl-title">${esc(playlistLabel(p))}</div>
-       <div class="pl-meta"><span class="tag${fta ? " fta" : ""}">${fta ? "Pública/FTA" : "Comunitária"}</span>` +
-       `${esc(p["Repositório / Origem"])} · ${esc(p["Canais / Entradas"])} entradas · ${esc(p["Streams HTTPS"])} HTTPS</div>
+       <div class="pl-meta"><span class="tag${fta ? " fta" : ""}">${fta ? t("tag_fta") : t("tag_community")}</span>` +
+       `${esc(p["Repositório / Origem"])} · ${esc(p["Canais / Entradas"])} ${t("entries")} · ${esc(p["Streams HTTPS"])} HTTPS</div>
        <div class="pl-actions">
-         <button class="btn small solid" data-open>Abrir e assistir</button>
-         <button class="btn small outline" data-copy>Copiar link</button>
-         <a class="btn small outline" href="${esc(p.URL)}" target="_blank" rel="noopener">Original</a>
+         <button class="btn small solid" data-open>${t("open_btn")}</button>
+         <button class="btn small outline" data-copy>${t("copy_btn")}</button>
+         <a class="btn small outline" href="${esc(p.URL)}" target="_blank" rel="noopener">${t("original")}</a>
        </div>`;
     li.querySelector("[data-open]").onclick = () => loadPlaylist(p.URL, playlistLabel(p));
     li.querySelector("[data-copy]").onclick = (e) => copyText(p.URL, e.target);
@@ -100,8 +341,8 @@ function renderPlaylists() {
   $("#more-playlists").hidden = list.length <= playlistShown;
 }
 async function copyText(text, btn) {
-  try { await navigator.clipboard.writeText(text); if (btn) { const t = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = t, 1500); } }
-  catch { prompt("Copia o link:", text); }
+  try { await navigator.clipboard.writeText(text); if (btn) { const old = btn.textContent; btn.textContent = t("copied"); setTimeout(() => btn.textContent = old, 1500); } }
+  catch { prompt(t("copy_prompt"), text); }
 }
 
 /* ---------- M3U ---------- */
@@ -113,7 +354,7 @@ function parseM3U(text, baseUrl) {
     if (line.startsWith("#EXTINF")) {
       const attrs = {};
       for (const m of line.matchAll(/([\w-]+)="([^"]*)"/g)) attrs[m[1].toLowerCase()] = m[2];
-      info = { name: line.slice(line.lastIndexOf(",") + 1).trim() || "Canal sem nome",
+      info = { name: line.slice(line.lastIndexOf(",") + 1).trim() || t("unnamed"),
                group: attrs["group-title"] || "", logo: attrs["tvg-logo"] || "" };
     } else if (!line.startsWith("#")) {
       let url = line;
@@ -126,8 +367,8 @@ function parseM3U(text, baseUrl) {
 }
 
 async function loadPlaylist(url, label) {
-  if (!isHttp(url)) { setStatus("Link inválido — tem de começar por http:// ou https://", "err"); return; }
-  setStatus("A testar a playlist…");
+  if (!isHttp(url)) { setStatus(t("invalid_link"), "err"); return; }
+  setStatus(t("testing"));
   const t0 = performance.now();
   let text;
   try {
@@ -136,22 +377,22 @@ async function loadPlaylist(url, label) {
     text = await r.text();
   } catch (e) {
     // Pode ser um stream direto que o fetch não lê (CORS) — tenta tocar.
-    if (/\.m3u8(\?|$)/i.test(url)) { playStream(url, label || "Stream direto"); return; }
-    setStatus("Não consegui ler essa playlist no navegador (" + e.message + "). Pode ser bloqueio CORS do servidor — o link pode funcionar no VLC. Copia-o e testa lá.", "err");
+    if (/\.m3u8(\?|$)/i.test(url)) { playStream(url, label || t("direct_stream")); return; }
+    setStatus(t("read_fail", { e: e.message }), "err");
     return;
   }
   const ms = Math.round(performance.now() - t0);
   const parsed = parseM3U(text, url);
   const isHlsManifest = /#EXTM3U/.test(text) && !/#EXTINF/.test(text);
   if (isHlsManifest || parsed.length === 0) {
-    if (/\.m3u8(\?|$)/i.test(url) || isHlsManifest) { playStream(url, label || "Stream direto"); return; }
-    setStatus("O link respondeu (" + ms + " ms) mas não contém canais M3U reconhecíveis.", "warn");
+    if (/\.m3u8(\?|$)/i.test(url) || isHlsManifest) { playStream(url, label || t("direct_stream")); return; }
+    setStatus(t("no_channels", { ms }), "warn");
     return;
   }
   channels = parsed; channelShown = 200;
   const httpsCount = channels.filter(c => c.url.startsWith("https:")).length;
-  setStatus(`Playlist válida: ${channels.length} canais (${httpsCount} em HTTPS), respondeu em ${ms} ms.`, "ok");
-  $("#now-title").textContent = label || "Playlist carregada";
+  setStatus(t("playlist_ok", { n: channels.length, h: httpsCount, ms }), "ok");
+  $("#now-title").textContent = label || t("playlist_loaded");
   $("#now-sub").textContent = url;
   buildGroups(); renderChannels();
   $("#channels-panel").hidden = false;
@@ -163,7 +404,7 @@ async function loadPlaylist(url, label) {
 function buildGroups() {
   const sel = $("#group-filter");
   const groups = [...new Set(channels.map(c => c.group).filter(Boolean))].sort();
-  sel.innerHTML = '<option value="">Todos os grupos</option>' + groups.map(g => `<option>${esc(g)}</option>`).join("");
+  sel.innerHTML = `<option value="">${t("all_groups")}</option>` + groups.map(g => `<option>${esc(g)}</option>`).join("");
 }
 function filteredChannels() {
   const q = $("#channel-search").value.trim().toLowerCase();
@@ -186,8 +427,8 @@ function renderChannels() {
         ? `<img src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=no-logo>${esc(initials(c.name))}</span>'">`
         : `<span class="no-logo">${esc(initials(c.name))}</span>`) +
       `<div><div class="ch-name">${esc(c.name)}</div>
-       <div class="ch-meta">${esc(c.group || "Sem grupo")} · ${c.url.startsWith("https:") ? "HTTPS" : "HTTP"}</div></div>
-       <button class="fav${favs.has(c.url) ? " on" : ""}" title="Favorito" aria-label="Favorito">${favs.has(c.url) ? "★" : "☆"}</button>`;
+       <div class="ch-meta">${esc(c.group || t("no_group"))} · ${c.url.startsWith("https:") ? "HTTPS" : "HTTP"}</div></div>
+       <button class="fav${favs.has(c.url) ? " on" : ""}" title="${t("favorite")}" aria-label="${t("favorite")}">${favs.has(c.url) ? "★" : "☆"}</button>`;
     li.onclick = () => playChannel(c);
     li.querySelector(".fav").onclick = (e) => {
       e.stopPropagation();
@@ -211,14 +452,14 @@ function playChannel(c) {
 /* ---------- Qualidade ---------- */
 const qualitySelect = $("#quality-select"), qualityNote = $("#quality-note");
 function resetQuality(note) {
-  qualitySelect.innerHTML = '<option value="-1">Automática</option>';
+  qualitySelect.innerHTML = `<option value="-1">${t("quality_auto")}</option>`;
   qualitySelect.value = "-1";
   qualitySelect.disabled = true;
-  qualityNote.textContent = note || "A qualidade pode ser alterada quando o canal oferece várias resoluções.";
+  qualityNote.textContent = note || t("quality_note");
 }
 function setupQuality() {
   if (!hls || !hls.levels || hls.levels.length < 2) {
-    resetQuality("Este canal só oferece uma qualidade — nada para alterar.");
+    resetQuality(t("q_single"));
     return;
   }
   const seen = new Map();
@@ -228,11 +469,11 @@ function setupQuality() {
   });
   const opts = [...seen.entries()].sort((a, b) =>
     (hls.levels[b[1]].height || 0) - (hls.levels[a[1]].height || 0));
-  qualitySelect.innerHTML = '<option value="-1">Automática (recomendado)</option>' +
+  qualitySelect.innerHTML = `<option value="-1">${t("quality_auto_rec")}</option>` +
     opts.map(([label, i]) => `<option value="${i}">${label}</option>`).join("");
   qualitySelect.value = "-1";
   qualitySelect.disabled = false;
-  qualityNote.textContent = "Este canal oferece " + opts.length + " qualidades. Em ligação fraca, escolhe uma mais baixa para não parar.";
+  qualityNote.textContent = t("q_many", { n: opts.length });
 }
 qualitySelect.addEventListener("change", () => {
   if (!hls) return;
@@ -240,9 +481,9 @@ qualitySelect.addEventListener("change", () => {
   hls.currentLevel = v; // -1 = automática
   if (v >= 0 && hls.levels[v]) {
     const lv = hls.levels[v];
-    qualityNote.textContent = "Qualidade fixa em " + (lv.height ? lv.height + "p" : Math.round((lv.bitrate || 0) / 1000) + " kbps") + ". Volta a Automática para o leitor decidir pela ligação.";
+    qualityNote.textContent = t("q_fixed", { q: lv.height ? lv.height + "p" : Math.round((lv.bitrate || 0) / 1000) + " kbps" });
   } else {
-    qualityNote.textContent = "Qualidade automática: o leitor ajusta à velocidade da ligação.";
+    qualityNote.textContent = t("q_auto_note");
   }
 });
 
@@ -253,36 +494,36 @@ function playStream(url, title) {
   if (hls) { hls.destroy(); hls = null; }
   video.removeAttribute("src"); video.load();
   if (url.startsWith("http:") && location.protocol === "https:") {
-    setStatus("Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.", "warn");
+    setStatus(t("http_blocked"), "warn");
     return;
   }
-  setStatus("A ligar ao canal…");
+  setStatus(t("connecting"));
   const tryPlay = () => video.play().catch(() => {
     video.muted = true;
-    video.play().then(() => setStatus("A tocar sem som (o navegador bloqueou o autoplay com som) — carrega no altifalante do player.", "warn"))
-      .catch(() => setStatus("Carrega no play do player para começar.", "warn"));
+    video.play().then(() => setStatus(t("muted_autoplay"), "warn"))
+      .catch(() => setStatus(t("press_play"), "warn"));
   });
   if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
     hls = new Hls({ enableWorker: true });
     hls.loadSource(url); hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => { setupQuality(); tryPlay(); });
     hls.on(Hls.Events.ERROR, (_, data) => {
-      if (data.fatal) setStatus("Este stream não tocou no navegador (" + data.details + "). Causas comuns: CORS, proteção geográfica, token expirado ou canal offline. Pode funcionar no VLC com o link copiado.", "err");
+      if (data.fatal) setStatus(t("stream_fail", { d: data.details }), "err");
     });
   } else {
     if (/\.m3u8(\?|$)/i.test(url))
-      resetQuality("Neste navegador (Safari/iPhone) a qualidade é automática e não pode ser fixada manualmente.");
+      resetQuality(t("q_safari"));
     video.src = url; tryPlay();
   }
-  video.onplaying = () => setStatus("A assistir: " + (title || url), "ok");
-  video.onerror = () => { if (video.src) setStatus("Erro ao tocar este canal no navegador. Tenta outro canal ou copia o link para o VLC.", "err"); };
+  video.onplaying = () => setStatus(t("watching") + (title || url), "ok");
+  video.onerror = () => { if (video.src) setStatus(t("play_error"), "err"); };
 }
 
 /* ---------- Eventos ---------- */
 $("#testar").addEventListener("submit", (e) => {
   e.preventDefault();
   const url = $("#custom-url").value.trim();
-  if (url) loadPlaylist(url, "Link testado");
+  if (url) loadPlaylist(url, t("tested_link"));
 });
 document.querySelectorAll("[data-example]").forEach(b =>
   b.addEventListener("click", () => { $("#custom-url").value = b.dataset.example; loadPlaylist(b.dataset.example, b.textContent.trim()); }));
@@ -297,7 +538,7 @@ $("#advanced-toggle").addEventListener("click", () => {
   panel.hidden = !open;
   $("#channel-tools").hidden = !open;
   btn.setAttribute("aria-expanded", String(open));
-  btn.textContent = open ? "Fechar pesquisa avançada" : "Pesquisa avançada";
+  btn.textContent = t(open ? "advanced_close" : "advanced");
 });
 $("#playlist-search").addEventListener("input", () => { playlistShown = 60; renderPlaylists(); });
 $("#more-playlists").addEventListener("click", () => { playlistShown += 60; renderPlaylists(); });
@@ -308,4 +549,5 @@ $("#only-favs").addEventListener("change", renderChannels);
 $("#more-channels").addEventListener("click", () => { channelShown += 200; renderChannels(); });
 $("#copy-stream").addEventListener("click", (e) => copyText(currentStream, e.target));
 
+applyLang();
 loadIndex();

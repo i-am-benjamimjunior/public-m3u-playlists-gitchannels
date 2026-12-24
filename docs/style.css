@@ -131,3 +131,26 @@ video{width:100%;aspect-ratio:16/9;background:#000;display:block}
 .faq h2{color:var(--ink);font-size:1.4rem;margin:0 0 8px}
 .footer{border-top:3px solid var(--line);margin-top:38px;padding-top:16px;padding-bottom:36px;
   color:var(--ink-soft);font-size:.9rem}
+
+/* Tema escuro: segue o dispositivo (Auto) ou a escolha manual.
+   Mesma linguagem de guia impresso, invertida: tinta quente sobre papel escuro. */
+:root[data-theme="dark"]{
+  --paper:#161310; --paper2:#221d16; --ink:#f0e9da; --ink-soft:#b3a98f;
+  --red:#e0233f; --red-dark:#ff5c73; --line:#f0e9da; --line-soft:#3a3428;
+  --ok:#5cc97a; --warn:#e0a83c; --err:#ff6b6b; --card:#1e1a14;
+}
+:root[data-theme="dark"] input::placeholder{color:#7d7460}
+:root[data-theme="dark"] .btn.solid{color:#fff}
+:root[data-theme="dark"] .filter.active{background:var(--ink);color:var(--paper)}
+:root[data-theme="dark"] .btn[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+:root[data-theme="dark"] .channel-list img{background:#e8e2d2}
+:root[data-theme="dark"] .ad-slot{border-color:#4a4333;color:#7d7460}
+body,.topbar,.advanced,.channel-tools,input,select,.btn,.filter{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+
+/* Controlos de idioma e tema */
+.prefs{display:inline-flex;gap:8px;margin-left:22px;vertical-align:middle}
+.prefs select{width:auto;padding:5px 8px;font-size:.85rem;border-width:2px}
+.prefs button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;
+  padding:5px 11px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;min-width:74px}
+.prefs button:hover{background:var(--paper2)}
+@media(max-width:640px){.topbar nav a{display:none}.prefs{margin-left:0}}
