@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gitchannels — Testar e Assistir Listas M3U Públicas | Public M3U Playlist Player</title>
+<meta name="description" content="Gitchannels: testa links M3U/M3U8 públicos e assiste aos canais no navegador. Índice de 6.611 playlists IPTV públicas testadas — public M3U playlist player and tester.">
+<meta property="og:title" content="Gitchannels — Public M3U Playlist Player & Tester">
+<meta property="og:description" content="Testa um link M3U e assiste aos canais no navegador. 6.611 playlists públicas indexadas.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230ea5e9'/%3E%3Cpath d='M38 30 L72 50 L38 70 Z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><span class="brand-mark">▶</span> Git<span>channels</span></a>
+    <nav>
+      <a href="#playlists">Playlists</a>
+      <a href="#testar">Testar link</a>
+      <a href="https://github.com/benjamimdom06-maker/public-m3u-playlists-gitchannels" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Testa um link M3U. Assiste logo a seguir.</h1>
+    <p>Índice de <strong id="stat-playlists">6.611</strong> playlists públicas testadas. Escolhe uma playlist, vê os canais e carrega play — ou cola o teu próprio link M3U/M3U8.</p>
+    <form id="testar" class="tester">
+      <input id="custom-url" type="url" inputmode="url" placeholder="Cola aqui um link .m3u ou .m3u8…" aria-label="Link M3U ou M3U8">
+      <button type="submit" class="btn primary">Testar e assistir</button>
+    </form>
+    <p class="hint">Exemplo rápido:
+      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/ao.m3u">Canais de Angola (iptv-org)</button> ·
+      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/pt.m3u">Portugal</button> ·
+      <button class="linklike" data-example="https://iptv-org.github.io/iptv/countries/br.m3u">Brasil</button>
+    </p>
+  </section>
+
+  <!-- ESPAÇO PUBLICITÁRIO 1 (topo): cola aqui o código da tua rede de anúncios -->
+  <div class="ad-slot" data-ad="top"><span>Publicidade</span></div>
+
+  <div class="layout">
+    <section class="player-col">
+      <div class="player-card">
+        <video id="video" controls playsinline poster=""></video>
+        <div class="now">
+          <div>
+            <strong id="now-title">Nenhum canal selecionado</strong>
+            <small id="now-sub">Escolhe uma playlist ou cola um link para começar.</small>
+          </div>
+          <button id="copy-stream" class="btn ghost" hidden>Copiar link do canal</button>
+        </div>
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="panel" id="channels-panel" hidden>
+        <div class="panel-head">
+          <h2>Canais <span id="channel-count" class="badge"></span></h2>
+          <input id="channel-search" type="search" placeholder="Procurar canal…" aria-label="Procurar canal">
+        </div>
+        <div class="channel-tools">
+          <select id="group-filter" aria-label="Grupo de canais"><option value="">Todos os grupos</option></select>
+          <label class="check"><input type="checkbox" id="only-https" checked> Só streams HTTPS (tocam no navegador)</label>
+          <label class="check"><input type="checkbox" id="only-favs"> ★ Favoritos</label>
+        </div>
+        <ul id="channel-list" class="channel-list"></ul>
+        <button id="more-channels" class="btn ghost" hidden>Mostrar mais canais</button>
+      </div>
+
+      <!-- ESPAÇO PUBLICITÁRIO 2 (sob o player): cola aqui o código da tua rede de anúncios -->
+      <div class="ad-slot" data-ad="player"><span>Publicidade</span></div>
+    </section>
+
+    <section class="panel playlists-col" id="playlists">
+      <div class="panel-head">
+        <h2>Playlists públicas</h2>
+        <span id="playlist-count" class="badge"></span>
+      </div>
+      <input id="playlist-search" type="search" placeholder="Procurar por país, categoria, origem… (ex.: angola, brasil, desporto, radio)" aria-label="Procurar playlist">
+      <div class="chips" role="tablist" aria-label="Filtrar playlists">
+        <button class="chip active" data-filter="lusofonos">Lusófonos &amp; África</button>
+        <button class="chip" data-filter="all">Todas</button>
+        <button class="chip" data-filter="fta">Públicas / FTA / Oficiais</button>
+        <button class="chip" data-filter="outros">Outros repositórios</button>
+      </div>
+      <ul id="playlist-list" class="playlist-list"></ul>
+      <button id="more-playlists" class="btn ghost" hidden>Mostrar mais playlists</button>
+      <p class="hint" id="data-note">A carregar o índice do repositório Gitchannels…</p>
+    </section>
+  </div>
+
+  <section class="faq">
+    <h2>Porque é que alguns canais não tocam aqui?</h2>
+    <p>O navegador bloqueia streams HTTP em sites HTTPS (conteúdo misto), streams sem permissão CORS, com proteção geográfica ou que estejam offline. Nesses casos o canal pode funcionar num leitor externo como o VLC — usa o botão “Copiar link do canal”. Playlists e canais pertencem aos respetivos projetos e emissores; o Gitchannels é apenas um índice e um leitor, não aloja nem retransmite nenhum stream.</p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><strong>Gitchannels</strong> — índice de links públicos de terceiros. A inclusão de um link não garante legalidade, autorização ou disponibilidade; verifica os teus direitos na tua jurisdição e não uses estes links para aceder a conteúdo pago sem autorização.</p>
+  <p>Titulares de direitos: <a href="https://github.com/benjamimdom06-maker/public-m3u-playlists-gitchannels/issues" target="_blank" rel="noopener">pedir remoção de um link</a> · <a href="https://github.com/benjamimdom06-maker/public-m3u-playlists-gitchannels" target="_blank" rel="noopener">Repositório e dados (CSV/TXT)</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

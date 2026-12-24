@@ -6,6 +6,15 @@ publicamente acessíveis, testadas nessa data (HTTP 200, formato válido e
 pelo menos uma entrada). São **6611 links aprovados** no total,
 sem os links rejeitados no teste.
 
+## Site — testar e assistir
+
+**https://benjamimdom06-maker.github.io/public-m3u-playlists-gitchannels/**
+
+Player/testador no navegador (código em `docs/`, publicado via GitHub Pages):
+procurar playlists do índice, abrir os canais e assistir, ou colar um link
+M3U/M3U8 próprio para testar. Streams HTTP, sem CORS ou com proteção
+geográfica podem não tocar no navegador.
+
 ## Conteúdo
 
 - `data/aprovados_geral.csv` — todos os links aprovados, com origem,
