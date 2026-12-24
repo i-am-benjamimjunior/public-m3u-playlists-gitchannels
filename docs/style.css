@@ -245,3 +245,11 @@ body,.topbar,.repo-head,.advanced,.panel,.player-card,input,select,.btn,.filter,
 .player-card.compact .player-tools{flex:none}
 .player-card.compact .now-text{flex:1 1 auto;min-width:0}
 .player-card.compact .quality select{width:min(132px,34vw)}
+
+/* Número da playlist, dica de pesquisa e downloads */
+.pl-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--muted);
+  background:var(--counter-bg);border-radius:999px;padding:1px 7px;vertical-align:1px}
+.search-hint{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.downloads{margin-top:36px;border:1px solid var(--border);border-radius:6px;padding:20px 24px}
+.downloads h2{font-size:20px;font-weight:600;margin:0 0 6px}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}

@@ -97,6 +97,7 @@
       <input id="playlist-search" type="search" data-i18n-ph="search_ph" placeholder="Procurar playlist — país, categoria, origem… (ex.: angola, desporto, rádio)" aria-label="Procurar playlist">
       <button id="advanced-toggle" class="btn outline" type="button" aria-expanded="false" aria-controls="advanced-panel" data-i18n="advanced">Pesquisa avançada</button>
     </div>
+    <p class="search-hint" data-i18n="search_hint">Não sabes o nome? Cada playlist tem um número de 1 a 6.611 — procura só pelo número, ex.: 1234 ou #1234.</p>
     <div id="advanced-panel" class="advanced" hidden>
       <p class="advanced-label" data-i18n="show">Mostrar:</p>
       <div class="filters" role="tablist" aria-label="Filtrar playlists">
@@ -182,6 +183,19 @@
       <p class="hint" id="data-note">A carregar o índice do repositório Gitchannels…</p>
     </section>
   </div>
+
+  <section class="downloads" id="baixar">
+    <div class="section-head">
+      <h2 data-i18n="dl_title">Baixar as listas</h2>
+      <p data-i18n="dl_sub">O índice completo das 6.611 playlists, para abrires no Excel ou guardares. Os números das playlists são os mesmos da procura.</p>
+    </div>
+    <div class="dl-row">
+      <button id="dl-excel" class="btn solid" type="button" data-i18n="dl_excel">Excel (.xlsx) — todas</button>
+      <button class="btn" type="button" data-download="aprovados_geral.csv" data-i18n="dl_csv">CSV — todas (abre no Excel)</button>
+      <button class="btn" type="button" data-download="aprovados_geral.txt" data-i18n="dl_txt">TXT — só os links</button>
+      <button class="btn" type="button" data-download="lusofonos_africa.csv" data-i18n="dl_luso">CSV — português &amp; África</button>
+    </div>
+  </section>
 
   <section class="faq">
     <h2 data-i18n="faq_title">Porque é que alguns canais não tocam aqui?</h2>

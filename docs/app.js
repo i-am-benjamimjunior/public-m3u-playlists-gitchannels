@@ -14,7 +14,7 @@ const I18N = {
 pt:{nav_suggestions:"Sugestões",tab_playlists:"Playlists",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
 h1:"Escolhe uma playlist.<br>Carrega play.",
 lede:"Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.",
-search_ph:"Procurar playlist — país, categoria, origem… (ex.: angola, desporto, rádio)",
+search_ph:"Procurar playlist — nome, país, categoria ou número… (ex.: angola, desporto, 1234)",search_hint:"Não sabes o nome? Cada playlist tem um número de 1 a 6.611 — procura só pelo número, ex.: 1234 ou #1234.",dl_title:"Baixar as listas",dl_sub:"O índice completo das 6.611 playlists, para abrires no Excel ou guardares. Os números das playlists são os mesmos da procura.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre no Excel)",dl_txt:"TXT — só os links",dl_luso:"CSV — português & África",dl_generating:"A gerar o Excel…",dl_fail:"Não consegui gerar/baixar agora. Tenta o CSV ou o repositório no rodapé.",
 advanced:"Pesquisa avançada",advanced_close:"Fechar pesquisa avançada",show:"Mostrar:",
 f_luso:"Em português & África",f_all:"Todas as 6.611",f_fta:"Públicas / FTA / Oficiais",f_others:"Outros repositórios",
 advanced_note:"Dentro de uma playlist aberta, a pesquisa avançada também mostra os filtros de canais: grupo, só HTTPS e favoritos.",
@@ -60,7 +60,7 @@ q_safari:"Neste navegador (Safari/iPhone) a qualidade é automática e não pode
 en:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide to public playlists",kicker_lists:"tested lists",
 h1:"Pick a playlist.<br>Press play.",
 lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
-search_ph:"Search playlists — country, category, source… (e.g. angola, sports, radio)",
+search_ph:"Search playlists — name, country, category or number… (e.g. angola, sports, 1234)",search_hint:"Don't know the name? Every playlist has a number from 1 to 6,611 — search by number alone, e.g. 1234 or #1234.",dl_title:"Download the lists",dl_sub:"The full index of 6,611 playlists, to open in Excel or keep. Playlist numbers match the search.",dl_excel:"Excel (.xlsx) — all",dl_csv:"CSV — all (opens in Excel)",dl_txt:"TXT — links only",dl_luso:"CSV — Portuguese & Africa",dl_generating:"Generating Excel…",dl_fail:"Could not generate/download now. Try the CSV or the repository in the footer.",
 advanced:"Advanced search",advanced_close:"Close advanced search",show:"Show:",
 f_luso:"English & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",
 advanced_note:"Inside an open playlist, advanced search also shows the channel filters: group, HTTPS only and favorites.",
@@ -106,7 +106,7 @@ q_safari:"In this browser (Safari/iPhone) quality is automatic and cannot be fix
 es:{nav_suggestions:"Sugerencias",tab_playlists:"Playlists",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
 h1:"Elige una playlist.<br>Pulsa play.",
 lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
-search_ph:"Buscar playlist — país, categoría, origen… (ej.: angola, deporte, radio)",
+search_ph:"Buscar playlist — nombre, país, categoría o número… (ej.: angola, deporte, 1234)",search_hint:"¿No sabes el nombre? Cada playlist tiene un número del 1 al 6.611 — busca solo por el número, ej.: 1234 o #1234.",dl_title:"Descargar las listas",dl_sub:"El índice completo de las 6.611 playlists, para abrir en Excel o guardar. Los números coinciden con la búsqueda.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre en Excel)",dl_txt:"TXT — solo los enlaces",dl_luso:"CSV — portugués y África",dl_generating:"Generando el Excel…",dl_fail:"No pude generar/descargar ahora. Prueba el CSV o el repositorio del pie.",
 advanced:"Búsqueda avanzada",advanced_close:"Cerrar búsqueda avanzada",show:"Mostrar:",
 f_luso:"En español",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",
 advanced_note:"Dentro de una playlist abierta, la búsqueda avanzada también muestra los filtros de canales: grupo, solo HTTPS y favoritos.",
@@ -152,7 +152,7 @@ q_safari:"En este navegador (Safari/iPhone) la calidad es automática y no puede
 fr:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
 h1:"Choisissez une playlist.<br>Appuyez sur play.",
 lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
-search_ph:"Chercher une playlist — pays, catégorie, source… (ex. : angola, sport, radio)",
+search_ph:"Chercher une playlist — nom, pays, catégorie ou numéro… (ex. : angola, sport, 1234)",search_hint:"Vous ne connaissez pas le nom ? Chaque playlist a un numéro de 1 à 6 611 — cherchez par numéro, ex. : 1234 ou #1234.",dl_title:"Télécharger les listes",dl_sub:"L’index complet des 6 611 playlists, à ouvrir dans Excel ou à conserver. Les numéros correspondent à la recherche.",dl_excel:"Excel (.xlsx) — toutes",dl_csv:"CSV — toutes (s’ouvre dans Excel)",dl_txt:"TXT — liens seulement",dl_luso:"CSV — portugais & Afrique",dl_generating:"Génération de l’Excel…",dl_fail:"Impossible de générer/télécharger pour le moment. Essayez le CSV ou le dépôt en bas de page.",
 advanced:"Recherche avancée",advanced_close:"Fermer la recherche avancée",show:"Afficher :",
 f_luso:"En français & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",
 advanced_note:"Dans une playlist ouverte, la recherche avancée affiche aussi les filtres de chaînes : groupe, HTTPS uniquement et favoris.",
@@ -338,6 +338,8 @@ function inLangSubset(p) {
 
 function filteredPlaylists() {
   const q = $("#playlist-search").value.trim().toLowerCase();
+  const num = q.match(/^#?(\d{1,5})$/);
+  if (num) return playlists.filter(p => String(p["#"]) === String(Number(num[1])));
   return playlists.filter(p => {
     if (activeFilter === "lang" && !inLangSubset(p)) return false;
     if (activeFilter === "outros" && !outros.has(p.URL)) return false;
@@ -362,7 +364,7 @@ function renderPlaylists() {
     const li = document.createElement("li");
     const fta = /Pública|FTA|Oficial/i.test(p["Nível de Confiança"] || "");
     li.innerHTML =
-      `<div class="pl-title">${esc(playlistLabel(p))}</div>
+      `<div class="pl-title"><span class="pl-num">#${esc(p["#"])}</span> ${esc(playlistLabel(p))}</div>
        <div class="pl-meta"><span class="tag${fta ? " fta" : ""}">${fta ? t("tag_fta") : t("tag_community")}</span>` +
        `${esc(p["Repositório / Origem"])} · ${esc(p["Canais / Entradas"])} ${t("entries")} · ${esc(p["Streams HTTPS"])} HTTPS</div>
        <div class="pl-actions">
@@ -370,7 +372,7 @@ function renderPlaylists() {
          <button class="btn small outline" data-copy>${t("copy_btn")}</button>
          <a class="btn small outline" href="${esc(p.URL)}" target="_blank" rel="noopener">${t("original")}</a>
        </div>`;
-    li.querySelector("[data-open]").onclick = () => loadPlaylist(p.URL, playlistLabel(p));
+    li.querySelector("[data-open]").onclick = () => loadPlaylist(p.URL, "#" + p["#"] + " · " + playlistLabel(p));
     li.querySelector("[data-copy]").onclick = (e) => copyText(p.URL, e.target);
     ul.appendChild(li);
   }
@@ -600,6 +602,37 @@ $("#copy-stream").addEventListener("click", (e) => copyText(currentStream, e.tar
   addEventListener("resize", update);
   update();
 })();
+
+/* ---------- Downloads do índice ---------- */
+async function downloadFile(url, filename) {
+  try {
+    const blob = await (await fetch(url)).blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { window.open(url, "_blank", "noopener"); }
+}
+document.querySelectorAll("[data-download]").forEach(b =>
+  b.addEventListener("click", () => downloadFile(RAW + b.dataset.download, b.dataset.download)));
+$("#dl-excel").addEventListener("click", async (e) => {
+  const btn = e.currentTarget, original = btn.textContent;
+  btn.disabled = true; btn.textContent = t("dl_generating");
+  try {
+    if (!playlists.length) await loadIndex();
+    if (!window.XLSX) await new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(playlists), "Todas (6611)");
+    XLSX.utils.book_append_sheet(wb,
+      XLSX.utils.json_to_sheet(playlists.filter(p => lusofonos.has(p.URL))), "Português & África");
+    XLSX.writeFile(wb, "gitchannels-playlists.xlsx");
+  } catch (err) { alert(t("dl_fail")); }
+  btn.disabled = false; btn.textContent = original;
+});
 
 applyLang();
 loadIndex();
