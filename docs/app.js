@@ -65,7 +65,7 @@ advanced:"Advanced search",advanced_close:"Close advanced search",show:"Show:",
 f_luso:"Portuguese & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",
 advanced_note:"Inside an open playlist, advanced search also shows the channel filters: group, HTTPS only and favorites.",
 paste_ph:"Or paste a .m3u / .m3u8 playlist link here…",test_btn:"Test and watch",
-sug_title:"Suggestions in Portuguese",sug_sub:"Country lists from the iptv-org project. One click opens the channels and starts playing.",
+sug_title:"Suggestions in English",sug_sub:"Country lists from the iptv-org project. One click opens the channels and starts playing.",
 open_watch:"Open and watch →",ad:"Advertisement",no_channel:"No channel selected",
 no_channel_sub:"Pick a suggestion, a playlist, or paste a link to get started.",
 quality:"Quality",quality_auto:"Automatic",quality_auto_rec:"Automatic (recommended)",
@@ -111,7 +111,7 @@ advanced:"Búsqueda avanzada",advanced_close:"Cerrar búsqueda avanzada",show:"M
 f_luso:"En portugués y África",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",
 advanced_note:"Dentro de una playlist abierta, la búsqueda avanzada también muestra los filtros de canales: grupo, solo HTTPS y favoritos.",
 paste_ph:"O pega aquí el enlace de una playlist .m3u / .m3u8…",test_btn:"Probar y ver",
-sug_title:"Sugerencias en portugués",sug_sub:"Listas por país del proyecto iptv-org. Un clic abre los canales y empieza a reproducir.",
+sug_title:"Sugerencias en español",sug_sub:"Listas por país del proyecto iptv-org. Un clic abre los canales y empieza a reproducir.",
 open_watch:"Abrir y ver →",ad:"Publicidad",no_channel:"Ningún canal seleccionado",
 no_channel_sub:"Elige una sugerencia, una playlist o pega un enlace para empezar.",
 quality:"Calidad",quality_auto:"Automática",quality_auto_rec:"Automática (recomendado)",
@@ -157,7 +157,7 @@ advanced:"Recherche avancée",advanced_close:"Fermer la recherche avancée",show
 f_luso:"En portugais & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",
 advanced_note:"Dans une playlist ouverte, la recherche avancée affiche aussi les filtres de chaînes : groupe, HTTPS uniquement et favoris.",
 paste_ph:"Ou collez ici le lien d'une playlist .m3u / .m3u8…",test_btn:"Tester et regarder",
-sug_title:"Suggestions en portugais",sug_sub:"Listes par pays du projet iptv-org. Un clic ouvre les chaînes et lance la lecture.",
+sug_title:"Suggestions en français",sug_sub:"Listes par pays du projet iptv-org. Un clic ouvre les chaînes et lance la lecture.",
 open_watch:"Ouvrir et regarder →",ad:"Publicité",no_channel:"Aucune chaîne sélectionnée",
 no_channel_sub:"Choisissez une suggestion, une playlist ou collez un lien pour commencer.",
 quality:"Qualité",quality_auto:"Automatique",quality_auto_rec:"Automatique (recommandé)",
@@ -206,6 +206,23 @@ function t(key, vars) {
   if (vars) for (const k in vars) s = s.replace("{" + k + "}", vars[k]);
   return s;
 }
+
+/* Sugestões por idioma: países da língua ativa (listas iptv-org verificadas) */
+const SUGGESTIONS = {
+  pt:[["Angola","ao"],["Portugal","pt"],["Brasil","br"],["Moçambique","mz"],["Cabo Verde","cv"]],
+  en:[["United States","us"],["United Kingdom","uk"],["Nigeria","ng"],["South Africa","za"],["Ghana","gh"]],
+  es:[["España","es"],["México","mx"],["Argentina","ar"],["Colombia","co"],["Chile","cl"]],
+  fr:[["France","fr"],["Belgique","be"],["Suisse","ch"],["Sénégal","sn"],["Côte d’Ivoire","ci"]]
+};
+function renderSuggestions() {
+  const list = document.querySelector(".suggestion-list");
+  if (!list) return;
+  list.innerHTML = (SUGGESTIONS[lang] || SUGGESTIONS.en).map(([name, code], i) =>
+    `<li><button data-example="https://iptv-org.github.io/iptv/countries/${code}.m3u" data-name="${name}">` +
+    `<span class="num">0${i + 1}</span><span class="sug-name">${name}</span>` +
+    `<span class="sug-go">${t("open_watch")}</span></button></li>`).join("");
+}
+
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -214,6 +231,7 @@ function applyLang() {
   const advBtn = $("#advanced-toggle");
   advBtn.textContent = t($("#advanced-panel").hidden ? "advanced" : "advanced_close");
   updateThemeButton();
+  renderSuggestions();
   $("#playlists-title").textContent = t(FILTER_TITLES[activeFilter] || "title_all");
   if (playlists.length) renderPlaylists();
   if (channels.length) renderChannels();
@@ -525,8 +543,12 @@ $("#testar").addEventListener("submit", (e) => {
   const url = $("#custom-url").value.trim();
   if (url) loadPlaylist(url, t("tested_link"));
 });
-document.querySelectorAll("[data-example]").forEach(b =>
-  b.addEventListener("click", () => { $("#custom-url").value = b.dataset.example; loadPlaylist(b.dataset.example, b.textContent.trim()); }));
+document.querySelector(".suggestion-list").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-example]");
+  if (!b) return;
+  $("#custom-url").value = b.dataset.example;
+  loadPlaylist(b.dataset.example, b.dataset.name || "");
+});
 document.querySelectorAll(".filter").forEach(ch => ch.addEventListener("click", () => {
   document.querySelectorAll(".filter").forEach(c => c.classList.remove("active"));
   ch.classList.add("active"); activeFilter = ch.dataset.filter; playlistShown = 60; renderPlaylists();
