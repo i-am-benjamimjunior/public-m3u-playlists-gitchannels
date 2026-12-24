@@ -11,7 +11,7 @@ const favs = new Set(JSON.parse(localStorage.getItem("gitchannels-favs") || "[]"
 
 /* ---------- Idioma (deteta o do dispositivo, sem tradução do navegador) ---------- */
 const I18N = {
-pt:{nav_suggestions:"Sugestões",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
+pt:{nav_suggestions:"Sugestões",tab_playlists:"Playlists",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
 h1:"Escolhe uma playlist.<br>Carrega play.",
 lede:"Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.",
 search_ph:"Procurar playlist — país, categoria, origem… (ex.: angola, desporto, rádio)",
@@ -57,7 +57,7 @@ q_many:"Este canal oferece {n} qualidades. Em ligação fraca, escolhe uma mais 
 q_fixed:"Qualidade fixa em {q}. Volta a Automática para o leitor decidir pela ligação.",
 q_auto_note:"Qualidade automática: o leitor ajusta à velocidade da ligação.",
 q_safari:"Neste navegador (Safari/iPhone) a qualidade é automática e não pode ser fixada manualmente."},
-en:{nav_suggestions:"Suggestions",kicker:"Guide to public playlists",kicker_lists:"tested lists",
+en:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide to public playlists",kicker_lists:"tested lists",
 h1:"Pick a playlist.<br>Press play.",
 lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
 search_ph:"Search playlists — country, category, source… (e.g. angola, sports, radio)",
@@ -103,7 +103,7 @@ q_many:"This channel offers {n} qualities. On a weak connection, pick a lower on
 q_fixed:"Quality fixed at {q}. Switch back to Automatic to let the player decide based on your connection.",
 q_auto_note:"Automatic quality: the player adjusts to your connection speed.",
 q_safari:"In this browser (Safari/iPhone) quality is automatic and cannot be fixed manually."},
-es:{nav_suggestions:"Sugerencias",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
+es:{nav_suggestions:"Sugerencias",tab_playlists:"Playlists",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
 h1:"Elige una playlist.<br>Pulsa play.",
 lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
 search_ph:"Buscar playlist — país, categoría, origen… (ej.: angola, deporte, radio)",
@@ -149,7 +149,7 @@ q_many:"Este canal ofrece {n} calidades. Con una conexión débil, elige una má
 q_fixed:"Calidad fija en {q}. Vuelve a Automática para que el reproductor decida según la conexión.",
 q_auto_note:"Calidad automática: el reproductor se ajusta a la velocidad de la conexión.",
 q_safari:"En este navegador (Safari/iPhone) la calidad es automática y no puede fijarse manualmente."},
-fr:{nav_suggestions:"Suggestions",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
+fr:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
 h1:"Choisissez une playlist.<br>Appuyez sur play.",
 lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
 search_ph:"Chercher une playlist — pays, catégorie, source… (ex. : angola, sport, radio)",
