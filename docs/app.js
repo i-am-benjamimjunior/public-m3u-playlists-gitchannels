@@ -543,7 +543,20 @@ function playStream(url, title) {
       .catch(() => setStatus(t("press_play"), "warn"));
   });
   if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
-    hls = new Hls({ enableWorker: true });
+    hls = new Hls({
+      enableWorker: true,
+      // Arranque rápido: assume ligação modesta no início (arranca em qualidade
+      // baixa em 1-2s) e sobe sozinho conforme mede a velocidade real.
+      abrEwmaDefaultEstimate: 500000,
+      capLevelToPlayerSize: true, // nunca pede qualidade acima do tamanho do ecrã
+      startFragPrefetch: true,    // começa a buscar o primeiro pedaço mais cedo
+      testBandwidth: false,
+      // Buffer generoso: menos paragens a meio em ligações instáveis.
+      maxBufferLength: 30,
+      maxMaxBufferLength: 90,
+      maxBufferSize: 60 * 1000 * 1000,
+      backBufferLength: 30
+    });
     hls.loadSource(url); hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => { setupQuality(); tryPlay(); });
     hls.on(Hls.Events.ERROR, (_, data) => {
