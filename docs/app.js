@@ -326,13 +326,14 @@ const LANG_COUNTRIES = {
   es: ["es","mx","ar","co","cl","pe","ve","ec","gt","cu"],
   fr: ["fr","be","ch","sn","ci","cm","ml","bf","ne","ca"]
 };
-function inLangSubset(p) {
-  if (lang === "pt") return lusofonos.has(p.URL);
+function inLangSubset(p, forLang) {
+  const L = forLang || lang;
+  if (L === "pt") return lusofonos.has(p.URL);
   const path = (p["Caminho no Repo"] || "").toLowerCase();
-  const ccs = LANG_COUNTRIES[lang] || LANG_COUNTRIES.en;
+  const ccs = LANG_COUNTRIES[L] || LANG_COUNTRIES.en;
   if (new RegExp(`(countries|subdivisions|cities)/(${ccs.join("|")})([.\\-/]|$)`).test(path)) return true;
-  if (lang === "es") return /TDTChannels|ByD4rking/.test(p["Repositório / Origem"] || "") || path.includes("languages/spa");
-  if (lang === "fr") return path.includes("languages/fra") || path.includes("playlist_france");
+  if (L === "es") return /TDTChannels|ByD4rking/.test(p["Repositório / Origem"] || "") || path.includes("languages/spa");
+  if (L === "fr") return path.includes("languages/fra") || path.includes("playlist_france");
   return false;
 }
 
@@ -627,9 +628,10 @@ $("#dl-excel").addEventListener("click", async (e) => {
     });
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(playlists), "Todas (6611)");
-    XLSX.utils.book_append_sheet(wb,
-      XLSX.utils.json_to_sheet(playlists.filter(p => lusofonos.has(p.URL))), "Português & África");
-    XLSX.writeFile(wb, "gitchannels-playlists.xlsx");
+    for (const [code, name] of [["pt","Português & África"],["en","English & Africa"],["es","Español"],["fr","Français & Afrique"]])
+      XLSX.utils.book_append_sheet(wb,
+        XLSX.utils.json_to_sheet(playlists.filter(p => inLangSubset(p, code))), name);
+    XLSX.writeFile(wb, "gitchannels-playlists.xlsx", { compression: true });
   } catch (err) { alert(t("dl_fail")); }
   btn.disabled = false; btn.textContent = original;
 });

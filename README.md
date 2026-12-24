@@ -20,7 +20,10 @@ geográfica podem não tocar no navegador.
 - `data/aprovados_geral.csv` — todos os links aprovados, com origem,
   categoria, número de entradas e nível de confiança registados no teste.
 - `data/aprovados_geral.txt` — os mesmos links, um por linha.
-- `data/lusofonos_africa.csv` / `.txt` — subconjunto lusófono/África
+- `data/lusofonos_africa.csv` / `.txt` — subconjunto lusófono/África (239)
+- `data/ingles_africa.csv` / `.txt` — subconjunto inglês/África (234)
+- `data/espanol.csv` / `.txt` — subconjunto espanhol (473)
+- `data/francais_afrique.csv` / `.txt` — subconjunto francês/África (84)
   (239 links).
 - `data/outros_repositorios.csv` / `.txt` — subconjunto fora do iptv-org
   (1486 links).
