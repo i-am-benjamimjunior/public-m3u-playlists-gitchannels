@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const video = $("#video"), statusEl = $("#status");
 
 let playlists = [], lusofonos = new Set(), outros = new Set();
-let activeFilter = "lusofonos", playlistShown = 60;
+let activeFilter = "lang", playlistShown = 60;
 let channels = [], channelShown = 200, currentStream = "";
 let hls = null;
 const favs = new Set(JSON.parse(localStorage.getItem("gitchannels-favs") || "[]"));
@@ -62,7 +62,7 @@ h1:"Pick a playlist.<br>Press play.",
 lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
 search_ph:"Search playlists — country, category, source… (e.g. angola, sports, radio)",
 advanced:"Advanced search",advanced_close:"Close advanced search",show:"Show:",
-f_luso:"Portuguese & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",
+f_luso:"English & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",
 advanced_note:"Inside an open playlist, advanced search also shows the channel filters: group, HTTPS only and favorites.",
 paste_ph:"Or paste a .m3u / .m3u8 playlist link here…",test_btn:"Test and watch",
 sug_title:"Suggestions in English",sug_sub:"Country lists from the iptv-org project. One click opens the channels and starts playing.",
@@ -80,7 +80,7 @@ faq_body:"The browser blocks HTTP streams on HTTPS sites, streams without CORS p
 footer1:"<strong>Gitchannels</strong> — an index of third-party public links. Including a link does not guarantee legality, authorization or availability; check your rights in your jurisdiction and do not use these links to access paid content without authorization.",
 removal:"Rights holders: request link removal",repo_data:"Repository and data (CSV/TXT)",
 theme_auto:"Theme: Auto",theme_light:"Theme: Light",theme_dark:"Theme: Dark",
-title_luso:"Playlists in Portuguese & Africa",title_all:"All playlists",
+title_luso:"Playlists in English & Africa",title_all:"All playlists",
 title_fta:"Public / FTA / official playlists",title_others:"Playlists from other repositories",
 tag_fta:"Public/FTA",tag_community:"Community",entries:"entries",
 open_btn:"Open and watch",copy_btn:"Copy link",original:"Original",copied:"Copied",copy_prompt:"Copy the link:",
@@ -108,7 +108,7 @@ h1:"Elige una playlist.<br>Pulsa play.",
 lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
 search_ph:"Buscar playlist — país, categoría, origen… (ej.: angola, deporte, radio)",
 advanced:"Búsqueda avanzada",advanced_close:"Cerrar búsqueda avanzada",show:"Mostrar:",
-f_luso:"En portugués y África",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",
+f_luso:"En español",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",
 advanced_note:"Dentro de una playlist abierta, la búsqueda avanzada también muestra los filtros de canales: grupo, solo HTTPS y favoritos.",
 paste_ph:"O pega aquí el enlace de una playlist .m3u / .m3u8…",test_btn:"Probar y ver",
 sug_title:"Sugerencias en español",sug_sub:"Listas por país del proyecto iptv-org. Un clic abre los canales y empieza a reproducir.",
@@ -126,7 +126,7 @@ faq_body:"El navegador bloquea streams HTTP en sitios HTTPS, streams sin permiso
 footer1:"<strong>Gitchannels</strong> — índice de enlaces públicos de terceros. Incluir un enlace no garantiza legalidad, autorización ni disponibilidad; verifica tus derechos en tu jurisdicción y no uses estos enlaces para acceder a contenido de pago sin autorización.",
 removal:"Titulares de derechos: pedir la retirada de un enlace",repo_data:"Repositorio y datos (CSV/TXT)",
 theme_auto:"Tema: Auto",theme_light:"Tema: Claro",theme_dark:"Tema: Oscuro",
-title_luso:"Playlists en portugués y África",title_all:"Todas las playlists",
+title_luso:"Playlists en español",title_all:"Todas las playlists",
 title_fta:"Playlists públicas / FTA / oficiales",title_others:"Playlists de otros repositorios",
 tag_fta:"Pública/FTA",tag_community:"Comunitaria",entries:"entradas",
 open_btn:"Abrir y ver",copy_btn:"Copiar enlace",original:"Original",copied:"Copiado",copy_prompt:"Copia el enlace:",
@@ -154,7 +154,7 @@ h1:"Choisissez une playlist.<br>Appuyez sur play.",
 lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
 search_ph:"Chercher une playlist — pays, catégorie, source… (ex. : angola, sport, radio)",
 advanced:"Recherche avancée",advanced_close:"Fermer la recherche avancée",show:"Afficher :",
-f_luso:"En portugais & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",
+f_luso:"En français & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",
 advanced_note:"Dans une playlist ouverte, la recherche avancée affiche aussi les filtres de chaînes : groupe, HTTPS uniquement et favoris.",
 paste_ph:"Ou collez ici le lien d'une playlist .m3u / .m3u8…",test_btn:"Tester et regarder",
 sug_title:"Suggestions en français",sug_sub:"Listes par pays du projet iptv-org. Un clic ouvre les chaînes et lance la lecture.",
@@ -172,7 +172,7 @@ faq_body:"Le navigateur bloque les flux HTTP sur les sites HTTPS, les flux sans 
 footer1:"<strong>Gitchannels</strong> — index de liens publics de tiers. L'inclusion d'un lien ne garantit ni légalité, ni autorisation, ni disponibilité ; vérifiez vos droits dans votre juridiction et n'utilisez pas ces liens pour accéder à du contenu payant sans autorisation.",
 removal:"Ayants droit : demander le retrait d'un lien",repo_data:"Dépôt et données (CSV/TXT)",
 theme_auto:"Thème : Auto",theme_light:"Thème : Clair",theme_dark:"Thème : Sombre",
-title_luso:"Playlists en portugais & Afrique",title_all:"Toutes les playlists",
+title_luso:"Playlists en français & Afrique",title_all:"Toutes les playlists",
 title_fta:"Playlists publiques / FTA / officielles",title_others:"Playlists d'autres dépôts",
 tag_fta:"Publique/FTA",tag_community:"Communautaire",entries:"entrées",
 open_btn:"Ouvrir et regarder",copy_btn:"Copier le lien",original:"Original",copied:"Copié",copy_prompt:"Copiez le lien :",
@@ -318,10 +318,28 @@ async function loadIndex() {
 }
 
 /* ---------- Playlists ---------- */
+
+/* Subconjunto inicial por idioma: pt usa a lista curada lusófona/África;
+   en/es/fr derivam dos caminhos por país do índice (countries/subdivisions/cities) */
+const LANG_COUNTRIES = {
+  en: ["us","uk","ng","za","gh","ca","au","ie","nz","ke"],
+  es: ["es","mx","ar","co","cl","pe","ve","ec","gt","cu"],
+  fr: ["fr","be","ch","sn","ci","cm","ml","bf","ne","ca"]
+};
+function inLangSubset(p) {
+  if (lang === "pt") return lusofonos.has(p.URL);
+  const path = (p["Caminho no Repo"] || "").toLowerCase();
+  const ccs = LANG_COUNTRIES[lang] || LANG_COUNTRIES.en;
+  if (new RegExp(`(countries|subdivisions|cities)/(${ccs.join("|")})([.\\-/]|$)`).test(path)) return true;
+  if (lang === "es") return /TDTChannels|ByD4rking/.test(p["Repositório / Origem"] || "") || path.includes("languages/spa");
+  if (lang === "fr") return path.includes("languages/fra") || path.includes("playlist_france");
+  return false;
+}
+
 function filteredPlaylists() {
   const q = $("#playlist-search").value.trim().toLowerCase();
   return playlists.filter(p => {
-    if (activeFilter === "lusofonos" && !lusofonos.has(p.URL)) return false;
+    if (activeFilter === "lang" && !inLangSubset(p)) return false;
     if (activeFilter === "outros" && !outros.has(p.URL)) return false;
     if (activeFilter === "fta" && !/Pública|FTA|Oficial/i.test(p["Nível de Confiança"] || "")) return false;
     if (!q) return true;
@@ -334,7 +352,7 @@ function playlistLabel(p) {
   const file = decodeURIComponent((p.URL.split("/").pop() || "").replace(/\.(m3u8?|gz)$/i, ""));
   return (p.Categoria && !/iptv-org \(gh-pages\)/i.test(p.Categoria) ? p.Categoria + " · " : "") + (path || file);
 }
-const FILTER_TITLES = { lusofonos: "title_luso", all: "title_all", fta: "title_fta", outros: "title_others" };
+const FILTER_TITLES = { lang: "title_luso", all: "title_all", fta: "title_fta", outros: "title_others" };
 function renderPlaylists() {
   $("#playlists-title").textContent = t(FILTER_TITLES[activeFilter] || "title_all");
   const list = filteredPlaylists();
