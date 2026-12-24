@@ -1,5 +1,5 @@
 "use strict";
-const RAW = "https://raw.githubusercontent.com/benjamimdom06-maker/public-m3u-playlists-gitchannels/main/data/";
+const RAW = "https://raw.githubusercontent.com/i-am-benjamimjunior/public-m3u-playlists-gitchannels/main/data/";
 const $ = (s) => document.querySelector(s);
 const video = $("#video"), statusEl = $("#status");
 

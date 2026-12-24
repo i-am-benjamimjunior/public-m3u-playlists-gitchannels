@@ -8,7 +8,7 @@ sem os links rejeitados no teste.
 
 ## Site — testar e assistir
 
-**https://benjamimdom06-maker.github.io/public-m3u-playlists-gitchannels/**
+**https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/**
 
 Player/testador no navegador (código em `docs/`, publicado via GitHub Pages):
 procurar playlists do índice, abrir os canais e assistir, ou colar um link
