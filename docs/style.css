@@ -253,3 +253,4 @@ body,.topbar,.repo-head,.advanced,.panel,.player-card,input,select,.btn,.filter,
 .downloads{margin-top:36px;border:1px solid var(--border);border-radius:6px;padding:20px 24px}
 .downloads h2{font-size:20px;font-weight:600;margin:0 0 6px}
 .dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#baixar{scroll-margin-top:16px}

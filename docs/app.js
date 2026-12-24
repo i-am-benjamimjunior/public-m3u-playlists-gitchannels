@@ -11,7 +11,7 @@ const favs = new Set(JSON.parse(localStorage.getItem("gitchannels-favs") || "[]"
 
 /* ---------- Idioma (deteta o do dispositivo, sem tradução do navegador) ---------- */
 const I18N = {
-pt:{nav_suggestions:"Sugestões",tab_playlists:"Playlists",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
+pt:{nav_suggestions:"Sugestões",nav_downloads:"Baixar",tab_playlists:"Playlists",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
 h1:"Escolhe uma playlist.<br>Carrega play.",
 lede:"Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.",
 search_ph:"Procurar playlist — nome, país, categoria ou número… (ex.: angola, desporto, 1234)",search_hint:"Não sabes o nome? Cada playlist tem um número de 1 a 6.611 — procura só pelo número, ex.: 1234 ou #1234.",dl_title:"Baixar as listas",dl_sub:"O índice completo das 6.611 playlists, para abrires no Excel ou guardares. Os números das playlists são os mesmos da procura.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre no Excel)",dl_txt:"TXT — só os links",dl_luso:"CSV — português & África",dl_generating:"A gerar o Excel…",dl_fail:"Não consegui gerar/baixar agora. Tenta o CSV ou o repositório no rodapé.",
@@ -57,7 +57,7 @@ q_many:"Este canal oferece {n} qualidades. Em ligação fraca, escolhe uma mais 
 q_fixed:"Qualidade fixa em {q}. Volta a Automática para o leitor decidir pela ligação.",
 q_auto_note:"Qualidade automática: o leitor ajusta à velocidade da ligação.",
 q_safari:"Neste navegador (Safari/iPhone) a qualidade é automática e não pode ser fixada manualmente."},
-en:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide to public playlists",kicker_lists:"tested lists",
+en:{nav_suggestions:"Suggestions",nav_downloads:"Download",tab_playlists:"Playlists",kicker:"Guide to public playlists",kicker_lists:"tested lists",
 h1:"Pick a playlist.<br>Press play.",
 lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
 search_ph:"Search playlists — name, country, category or number… (e.g. angola, sports, 1234)",search_hint:"Don't know the name? Every playlist has a number from 1 to 6,611 — search by number alone, e.g. 1234 or #1234.",dl_title:"Download the lists",dl_sub:"The full index of 6,611 playlists, to open in Excel or keep. Playlist numbers match the search.",dl_excel:"Excel (.xlsx) — all",dl_csv:"CSV — all (opens in Excel)",dl_txt:"TXT — links only",dl_luso:"CSV — Portuguese & Africa",dl_generating:"Generating Excel…",dl_fail:"Could not generate/download now. Try the CSV or the repository in the footer.",
@@ -103,7 +103,7 @@ q_many:"This channel offers {n} qualities. On a weak connection, pick a lower on
 q_fixed:"Quality fixed at {q}. Switch back to Automatic to let the player decide based on your connection.",
 q_auto_note:"Automatic quality: the player adjusts to your connection speed.",
 q_safari:"In this browser (Safari/iPhone) quality is automatic and cannot be fixed manually."},
-es:{nav_suggestions:"Sugerencias",tab_playlists:"Playlists",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
+es:{nav_suggestions:"Sugerencias",nav_downloads:"Descargar",tab_playlists:"Playlists",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
 h1:"Elige una playlist.<br>Pulsa play.",
 lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
 search_ph:"Buscar playlist — nombre, país, categoría o número… (ej.: angola, deporte, 1234)",search_hint:"¿No sabes el nombre? Cada playlist tiene un número del 1 al 6.611 — busca solo por el número, ej.: 1234 o #1234.",dl_title:"Descargar las listas",dl_sub:"El índice completo de las 6.611 playlists, para abrir en Excel o guardar. Los números coinciden con la búsqueda.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre en Excel)",dl_txt:"TXT — solo los enlaces",dl_luso:"CSV — portugués y África",dl_generating:"Generando el Excel…",dl_fail:"No pude generar/descargar ahora. Prueba el CSV o el repositorio del pie.",
@@ -149,7 +149,7 @@ q_many:"Este canal ofrece {n} calidades. Con una conexión débil, elige una má
 q_fixed:"Calidad fija en {q}. Vuelve a Automática para que el reproductor decida según la conexión.",
 q_auto_note:"Calidad automática: el reproductor se ajusta a la velocidad de la conexión.",
 q_safari:"En este navegador (Safari/iPhone) la calidad es automática y no puede fijarse manualmente."},
-fr:{nav_suggestions:"Suggestions",tab_playlists:"Playlists",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
+fr:{nav_suggestions:"Suggestions",nav_downloads:"Télécharger",tab_playlists:"Playlists",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
 h1:"Choisissez une playlist.<br>Appuyez sur play.",
 lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
 search_ph:"Chercher une playlist — nom, pays, catégorie ou numéro… (ex. : angola, sport, 1234)",search_hint:"Vous ne connaissez pas le nom ? Chaque playlist a un numéro de 1 à 6 611 — cherchez par numéro, ex. : 1234 ou #1234.",dl_title:"Télécharger les listes",dl_sub:"L’index complet des 6 611 playlists, à ouvrir dans Excel ou à conserver. Les numéros correspondent à la recherche.",dl_excel:"Excel (.xlsx) — toutes",dl_csv:"CSV — toutes (s’ouvre dans Excel)",dl_txt:"TXT — liens seulement",dl_luso:"CSV — portugais & Afrique",dl_generating:"Génération de l’Excel…",dl_fail:"Impossible de générer/télécharger pour le moment. Essayez le CSV ou le dépôt en bas de page.",
