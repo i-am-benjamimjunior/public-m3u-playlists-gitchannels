@@ -203,3 +203,17 @@ video{width:100%;aspect-ratio:16/9;background:#000;display:block}
 .footer p{margin:0 0 8px}
 body,.topbar,.repo-head,.advanced,.panel,.player-card,input,select,.btn,.filter,.suggestion-list button{
   transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+
+/* Logótipo: TV antiga de antena com glitch no ecrã */
+.brand-mark{flex:none;color:var(--text)}
+.brand::before{content:none}
+.brand .glitch-a,.brand .glitch-b{animation:tv-glitch 2.8s steps(1,end) infinite}
+.brand .glitch-b{animation-delay:1.4s}
+@keyframes tv-glitch{
+  0%,88%,100%{transform:translateX(0)}
+  90%{transform:translateX(-2.5px)}
+  93%{transform:translateX(2px)}
+  96%{transform:translateX(-1px)}
+}
+.brand:hover .glitch-a,.brand:hover .glitch-b{animation-duration:.7s}
+@media(prefers-reduced-motion:reduce){.brand .glitch-a,.brand .glitch-b{animation:none}}

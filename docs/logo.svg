@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" aria-hidden="true">
+  <defs><clipPath id="tv-screen"><rect x="12" y="24" width="33" height="26" rx="3"/></clipPath></defs>
+  <g stroke="#1f2328" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="19" x2="13" y2="5"/><line x1="32" y1="19" x2="51" y2="5"/>
+    <line x1="19" y1="56" x2="14" y2="62"/><line x1="45" y1="56" x2="50" y2="62"/>
+  </g>
+  <circle cx="13" cy="5" r="3" fill="#1f2328"/><circle cx="51" cy="5" r="3" fill="#1f2328"/>
+  <rect x="5" y="18" width="54" height="39" rx="6" fill="#1f2328"/>
+  <rect x="12" y="24" width="33" height="26" rx="3" fill="#0b0e13"/>
+  <g clip-path="url(#tv-screen)">
+    <rect class="glitch-a" x="8" y="28" width="24" height="3.5" fill="#22d3ee"/>
+    <rect class="glitch-b" x="20" y="34" width="28" height="2.5" fill="#f472b6"/>
+    <rect class="glitch-a" x="6" y="40" width="19" height="4" fill="#a3e635"/>
+    <rect class="glitch-b" x="26" y="45.5" width="22" height="2.5" fill="#facc15"/>
+    <g fill="#e6edf3" opacity=".85">
+      <rect x="16" y="26" width="2" height="2"/><rect x="30" y="31" width="2" height="2"/>
+      <rect x="38" y="27" width="2" height="2"/><rect x="22" y="43" width="2" height="2"/>
+      <rect x="40" y="42" width="2" height="2"/><rect x="33" y="47" width="2" height="2"/>
+    </g>
+    <path d="M27 31.5 L38 37 L27 42.5 Z" fill="#ffffff"/>
+  </g>
+  <rect x="12" y="24" width="33" height="26" rx="3" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="52.5" cy="29" r="2.6" fill="#ffffff"/>
+  <circle cx="52.5" cy="37" r="2.6" fill="#ffffff"/>
+  <g stroke="#ffffff" stroke-width="1.8" stroke-linecap="round">
+    <line x1="49" y1="44" x2="56" y2="44"/><line x1="49" y1="47.5" x2="56" y2="47.5"/><line x1="49" y1="51" x2="56" y2="51"/>
+  </g>
+</svg>
