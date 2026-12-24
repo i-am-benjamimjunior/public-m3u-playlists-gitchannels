@@ -436,6 +436,16 @@ function parseM3U(text, baseUrl) {
   return out;
 }
 
+
+function clearPlayer() {
+  if (hls) { hls.destroy(); hls = null; }
+  clearTimeout(playTimer);
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+  video.controls = false;
+}
+
 async function loadPlaylist(url, label) {
   if (!isHttp(url)) { setStatus(t("invalid_link"), "err"); return; }
   setStatus(t("testing"));
@@ -452,7 +462,7 @@ async function loadPlaylist(url, label) {
           currentStream = url; $("#copy-stream").hidden = false;
           $("#now-title").textContent = label || t("playlist_loaded");
           $("#now-sub").textContent = url;
-          setStatus(t("compressed_too_large"), "warn");
+          clearPlayer(); setStatus(t("compressed_too_large"), "warn");
           document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
@@ -467,7 +477,7 @@ async function loadPlaylist(url, label) {
         currentStream = url; $("#copy-stream").hidden = false;
         $("#now-title").textContent = label || t("playlist_loaded");
         $("#now-sub").textContent = url;
-        setStatus(t("compressed_too_large"), "warn");
+        clearPlayer(); setStatus(t("compressed_too_large"), "warn");
         return;
       }
       const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -477,7 +487,7 @@ async function loadPlaylist(url, label) {
     }
     if (text.length > 6000000) {
       currentStream = url; $("#copy-stream").hidden = false;
-      setStatus(t("compressed_too_large"), "warn");
+      clearPlayer(); setStatus(t("compressed_too_large"), "warn");
       return;
     }
   } catch (e) {
@@ -492,7 +502,7 @@ async function loadPlaylist(url, label) {
   const isHlsManifest = /#EXTM3U/.test(text) && !hasExtinf;
   if (!hasExtinf) {
     if (isHlsManifest || /\.m3u8(\?|$)/i.test(url)) { playStream(url, label || t("direct_stream")); return; }
-    setStatus(t("invalid_playlist"), "err");
+    clearPlayer(); setStatus(t("invalid_playlist"), "err");
     return;
   }
   if (parsed.length === 0) {
@@ -518,6 +528,7 @@ async function loadPlaylist(url, label) {
     resetQuality(t("q_single"));
     setStatus(t("press_play_file"), "warn");
     renderChannels();
+    video.controls = true;
     video.preload = "metadata";
     video.src = first.url;
     video.onplaying = () => setStatus(t("watching") + first.name, "ok");
