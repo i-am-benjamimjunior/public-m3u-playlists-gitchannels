@@ -7,6 +7,7 @@ let playlists = [], lusofonos = new Set(), outros = new Set();
 let activeFilter = "lang", playlistShown = 60;
 let channels = [], channelShown = 200, currentStream = "";
 let hls = null;
+let playAttempts = 0, playTimer = null;
 const favs = new Set(JSON.parse(localStorage.getItem("gitchannels-favs") || "[]"));
 
 /* ---------- Idioma (deteta o do dispositivo, sem tradução do navegador) ---------- */
@@ -44,6 +45,8 @@ invalid_link:"Link inválido — tem de começar por http:// ou https://",
 testing:"A testar a playlist…",direct_stream:"Stream direto",tested_link:"Link testado",playlist_loaded:"Playlist carregada",
 read_fail:"Não consegui ler essa playlist no navegador ({e}). O servidor dessa playlist não deixa o navegador lê-la — o link pode funcionar no VLC. Copia-o e testa lá.",
 no_channels:"O link respondeu ({ms} ms) mas não contém canais M3U reconhecíveis.",
+invalid_playlist:"Esse link não é uma playlist M3U válida — o servidor devolveu outra coisa (página, ficheiro binário ou stream direto sem lista). Não mostrei canais inventados. Tenta outra playlist ou copia o link para o VLC.",trying_next:"Esse canal não arrancou — a tentar o próximo canal HTTPS…",
+compressed_too_large:"Essa playlist vem comprimida e é gigante (centenas de milhares de entradas) — abri-la aqui congelava o telemóvel. Copia o link com o botão abaixo do player e abre-a no VLC, ou escolhe outra playlist.",
 playlist_ok:"Playlist válida: {n} canais ({h} em HTTPS), respondeu em {ms} ms.",
 no_group:"Sem grupo",unnamed:"Canal sem nome",favorite:"Favorito",
 http_blocked:"Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.",
@@ -90,6 +93,8 @@ invalid_link:"Invalid link — it must start with http:// or https://",
 testing:"Testing the playlist…",direct_stream:"Direct stream",tested_link:"Tested link",playlist_loaded:"Playlist loaded",
 read_fail:"Could not read that playlist in the browser ({e}). That playlist’s server does not let the browser read it — the link may work in VLC. Copy it and test it there.",
 no_channels:"The link responded ({ms} ms) but contains no recognizable M3U channels.",
+invalid_playlist:"That link is not a valid M3U playlist — the server returned something else (a page, a binary file, or a direct stream with no list). No invented channels were shown. Try another playlist or copy the link into VLC.",trying_next:"That channel did not start — trying the next HTTPS channel…",
+compressed_too_large:"That playlist is compressed and huge (hundreds of thousands of entries) — opening it here would freeze the phone. Copy the link with the button under the player and open it in VLC, or pick another playlist.",
 playlist_ok:"Valid playlist: {n} channels ({h} over HTTPS), responded in {ms} ms.",
 no_group:"No group",unnamed:"Unnamed channel",favorite:"Favorite",
 http_blocked:"This channel is HTTP and the browser blocks it on an HTTPS site. Copy the link and open it in VLC, or pick an HTTPS channel.",
@@ -136,6 +141,8 @@ invalid_link:"Enlace no válido — debe empezar por http:// o https://",
 testing:"Probando la playlist…",direct_stream:"Stream directo",tested_link:"Enlace probado",playlist_loaded:"Playlist cargada",
 read_fail:"No se pudo leer esa playlist en el navegador ({e}). El servidor de esa playlist no deja que el navegador la lea — el enlace puede funcionar en VLC. Cópialo y pruébalo allí.",
 no_channels:"El enlace respondió ({ms} ms) pero no contiene canales M3U reconocibles.",
+invalid_playlist:"Ese enlace no es una playlist M3U válida — el servidor devolvió otra cosa (una página, un archivo binario o un stream directo sin lista). No se mostraron canales inventados. Prueba otra playlist o copia el enlace en VLC.",trying_next:"Ese canal no arrancó — probando el siguiente canal HTTPS…",
+compressed_too_large:"Esa playlist viene comprimida y es gigante (cientos de miles de entradas) — abrirla aquí congelaría el teléfono. Copia el enlace con el botón bajo el reproductor y ábrela en VLC, o elige otra playlist.",
 playlist_ok:"Playlist válida: {n} canales ({h} en HTTPS), respondió en {ms} ms.",
 no_group:"Sin grupo",unnamed:"Canal sin nombre",favorite:"Favorito",
 http_blocked:"Este canal es HTTP y el navegador lo bloquea en un sitio HTTPS. Copia el enlace y ábrelo en VLC, o elige un canal HTTPS.",
@@ -182,6 +189,8 @@ invalid_link:"Lien invalide — il doit commencer par http:// ou https://",
 testing:"Test de la playlist…",direct_stream:"Flux direct",tested_link:"Lien testé",playlist_loaded:"Playlist chargée",
 read_fail:"Impossible de lire cette playlist dans le navigateur ({e}). Le serveur de cette playlist ne laisse pas le navigateur la lire — le lien peut fonctionner dans VLC. Copiez-le et testez-le là-bas.",
 no_channels:"Le lien a répondu ({ms} ms) mais ne contient aucune chaîne M3U reconnaissable.",
+invalid_playlist:"Ce lien n’est pas une playlist M3U valide — le serveur a renvoyé autre chose (une page, un fichier binaire ou un flux direct sans liste). Aucune chaîne inventée n’a été affichée. Essayez une autre playlist ou copiez le lien dans VLC.",trying_next:"Cette chaîne n’a pas démarré — essai de la chaîne HTTPS suivante…",
+compressed_too_large:"Cette playlist est compressée et énorme (des centaines de milliers d’entrées) — l’ouvrir ici gèlerait le téléphone. Copiez le lien avec le bouton sous le lecteur et ouvrez-la dans VLC, ou choisissez une autre playlist.",
 playlist_ok:"Playlist valide : {n} chaînes ({h} en HTTPS), réponse en {ms} ms.",
 no_group:"Sans groupe",unnamed:"Chaîne sans nom",favorite:"Favori",
 http_blocked:"Cette chaîne est en HTTP et le navigateur la bloque sur un site HTTPS. Copiez le lien et ouvrez-le dans VLC, ou choisissez une chaîne HTTPS.",
@@ -385,6 +394,21 @@ async function copyText(text, btn) {
 }
 
 /* ---------- M3U ---------- */
+function cleanChannelName(name) {
+  let n = String(name || "").replace(/[\u0000-\u001f\u007f\ufffd]/g, " ").trim();
+  if (/%[0-9a-f]{2}/i.test(n)) {
+    try { const d = decodeURIComponent(n); if (!d.includes("\ufffd")) n = d; } catch { /* mantém */ }
+  }
+  n = n.replace(/\s+/g, " ").trim();
+  const pct = (n.match(/%[0-9a-f]{2}/gi) || []).length * 3;
+  if (!n || pct / Math.max(n.length, 1) > 0.35) return t("unnamed");
+  return n.length > 120 ? n.slice(0, 117) + "…" : n;
+}
+function plausibleStreamLine(line) {
+  if (!line || line.length > 2048 || /[\s<>\u0000-\u001f\u007f\ufffd]/.test(line)) return false;
+  if (/^https?:\/\//i.test(line)) return true;
+  return /\.(m3u8|m3u|mp4|m4v|mp3|aac|ts|mpd)(\?|#|$)/i.test(line);
+}
 function parseM3U(text, baseUrl) {
   const out = []; let info = null;
   for (const raw of text.split(/\r?\n/)) {
@@ -393,12 +417,15 @@ function parseM3U(text, baseUrl) {
     if (line.startsWith("#EXTINF")) {
       const attrs = {};
       for (const m of line.matchAll(/([\w-]+)="([^"]*)"/g)) attrs[m[1].toLowerCase()] = m[2];
-      info = { name: line.slice(line.lastIndexOf(",") + 1).trim() || t("unnamed"),
-               group: attrs["group-title"] || "", logo: attrs["tvg-logo"] || "" };
+      const group = attrs["group-title"] || "";
+      info = { name: cleanChannelName(line.slice(line.lastIndexOf(",") + 1)),
+               group: cleanChannelName(group) === t("unnamed") ? "" : group,
+               logo: attrs["tvg-logo"] || "" };
     } else if (!line.startsWith("#")) {
+      if (!plausibleStreamLine(line)) { info = null; continue; }
       let url = line;
-      try { url = new URL(line, baseUrl).href; } catch { /* mantém */ }
-      if (isHttp(url)) out.push({ ...(info || { name: url.split("/").pop(), group: "", logo: "" }), url });
+      try { url = new URL(line, baseUrl).href; } catch { info = null; continue; }
+      if (isHttp(url)) out.push({ ...(info || { name: t("unnamed"), group: "", logo: "" }), url });
       info = null;
     }
   }
@@ -411,9 +438,44 @@ async function loadPlaylist(url, label) {
   const t0 = performance.now();
   let text;
   try {
+    // Playlists .gz gigantes (centenas de milhares de entradas) congelam o
+    // telemóvel: nem descarregar. As pequenas são descomprimidas abaixo.
+    if (/\.gz(\?|$)/i.test(url)) {
+      try {
+        const h = await fetch(url, { method: "HEAD", redirect: "follow" });
+        const len = Number(h.headers.get("content-length") || 0);
+        if (len > 1500000) {
+          currentStream = url; $("#copy-stream").hidden = false;
+          $("#now-title").textContent = label || t("playlist_loaded");
+          $("#now-sub").textContent = url;
+          setStatus(t("compressed_too_large"), "warn");
+          document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+      } catch { /* sem HEAD: segue para o GET com verificação de tamanho */ }
+    }
     const r = await fetch(url, { redirect: "follow" });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    text = await r.text();
+    const buf = await r.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) { // gzip
+      if (buf.byteLength > 1500000 || !window.DecompressionStream) {
+        currentStream = url; $("#copy-stream").hidden = false;
+        $("#now-title").textContent = label || t("playlist_loaded");
+        $("#now-sub").textContent = url;
+        setStatus(t("compressed_too_large"), "warn");
+        return;
+      }
+      const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"));
+      text = await new Response(stream).text();
+    } else {
+      text = new TextDecoder("utf-8").decode(buf);
+    }
+    if (text.length > 6000000) {
+      currentStream = url; $("#copy-stream").hidden = false;
+      setStatus(t("compressed_too_large"), "warn");
+      return;
+    }
   } catch (e) {
     // Pode ser um stream direto que o fetch não lê (CORS) — tenta tocar.
     if (/\.m3u8(\?|$)/i.test(url)) { playStream(url, label || t("direct_stream")); return; }
@@ -422,13 +484,18 @@ async function loadPlaylist(url, label) {
   }
   const ms = Math.round(performance.now() - t0);
   const parsed = parseM3U(text, url);
-  const isHlsManifest = /#EXTM3U/.test(text) && !/#EXTINF/.test(text);
-  if (isHlsManifest || parsed.length === 0) {
-    if (/\.m3u8(\?|$)/i.test(url) || isHlsManifest) { playStream(url, label || t("direct_stream")); return; }
+  const hasExtinf = /#EXTINF/.test(text);
+  const isHlsManifest = /#EXTM3U/.test(text) && !hasExtinf;
+  if (!hasExtinf) {
+    if (isHlsManifest || /\.m3u8(\?|$)/i.test(url)) { playStream(url, label || t("direct_stream")); return; }
+    setStatus(t("invalid_playlist"), "err");
+    return;
+  }
+  if (parsed.length === 0) {
     setStatus(t("no_channels", { ms }), "warn");
     return;
   }
-  channels = parsed; channelShown = 200;
+  channels = parsed.slice(0, 20000); channelShown = 200;
   const httpsCount = channels.filter(c => c.url.startsWith("https:")).length;
   setStatus(t("playlist_ok", { n: channels.length, h: httpsCount, ms }), "ok");
   $("#now-title").textContent = label || t("playlist_loaded");
@@ -436,6 +503,7 @@ async function loadPlaylist(url, label) {
   buildGroups(); renderChannels();
   $("#channels-panel").hidden = false;
   document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  playAttempts = 0;
   const first = channels.find(c => c.url.startsWith("https:")) || channels[0];
   if (first) playChannel(first);
 }
@@ -526,10 +594,26 @@ qualitySelect.addEventListener("change", () => {
   }
 });
 
+function streamFailed(detail) {
+  clearTimeout(playTimer);
+  const idx = channels.findIndex(c => c.url === currentStream);
+  if (idx >= 0 && playAttempts < 3) {
+    const next = channels.slice(idx + 1).find(c => c.url.startsWith("https:"));
+    if (next) {
+      playAttempts++;
+      setStatus(t("trying_next"), "warn");
+      playChannel(next);
+      return;
+    }
+  }
+  setStatus(t("stream_fail", { d: detail || "sem resposta" }), "err");
+}
 function playStream(url, title) {
   currentStream = url;
   $("#copy-stream").hidden = false;
   resetQuality();
+  clearTimeout(playTimer);
+  video.onerror = null;
   if (hls) { hls.destroy(); hls = null; }
   video.removeAttribute("src"); video.load();
   if (url.startsWith("http:") && location.protocol === "https:") {
@@ -542,16 +626,17 @@ function playStream(url, title) {
     video.play().then(() => setStatus(t("muted_autoplay"), "warn"))
       .catch(() => setStatus(t("press_play"), "warn"));
   });
+  playTimer = setTimeout(() => {
+    if (currentStream === url && video.readyState < 2 && video.currentTime === 0)
+      streamFailed("sem resposta em 15s");
+  }, 15000);
   if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
     hls = new Hls({
       enableWorker: true,
-      // Arranque rápido: assume ligação modesta no início (arranca em qualidade
-      // baixa em 1-2s) e sobe sozinho conforme mede a velocidade real.
       abrEwmaDefaultEstimate: 500000,
-      capLevelToPlayerSize: true, // nunca pede qualidade acima do tamanho do ecrã
-      startFragPrefetch: true,    // começa a buscar o primeiro pedaço mais cedo
+      capLevelToPlayerSize: true,
+      startFragPrefetch: true,
       testBandwidth: false,
-      // Buffer generoso: menos paragens a meio em ligações instáveis.
       maxBufferLength: 30,
       maxMaxBufferLength: 90,
       maxBufferSize: 60 * 1000 * 1000,
@@ -560,15 +645,18 @@ function playStream(url, title) {
     hls.loadSource(url); hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => { setupQuality(); tryPlay(); });
     hls.on(Hls.Events.ERROR, (_, data) => {
-      if (data.fatal) setStatus(t("stream_fail", { d: data.details }), "err");
+      if (data.fatal && currentStream === url) streamFailed(data.details);
     });
   } else {
     if (/\.m3u8(\?|$)/i.test(url))
       resetQuality(t("q_safari"));
     video.src = url; tryPlay();
   }
-  video.onplaying = () => setStatus(t("watching") + (title || url), "ok");
-  video.onerror = () => { if (video.src) setStatus(t("play_error"), "err"); };
+  video.onplaying = () => {
+    clearTimeout(playTimer); playAttempts = 0;
+    setStatus(t("watching") + (title || url), "ok");
+  };
+  video.onerror = () => { if (currentStream === url && video.readyState < 2) streamFailed("erro de leitura"); };
 }
 
 /* ---------- Eventos ---------- */

@@ -254,3 +254,8 @@ body,.topbar,.repo-head,.advanced,.panel,.player-card,input,select,.btn,.filter,
 .downloads h2{font-size:20px;font-weight:600;margin:0 0 6px}
 .dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 #baixar{scroll-margin-top:16px}
+
+/* Nomes longos ou estranhos nunca rebentam o layout no telemóvel */
+.channel-list li>div{min-width:0;flex:1}
+.ch-name,.ch-meta,.pl-title,#now-title,#now-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#now-title,#now-sub{display:block}
