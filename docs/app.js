@@ -589,5 +589,17 @@ $("#only-favs").addEventListener("change", renderChannels);
 $("#more-channels").addEventListener("click", () => { channelShown += 200; renderChannels(); });
 $("#copy-stream").addEventListener("click", (e) => copyText(currentStream, e.target));
 
+/* Player encolhe quando fica preso ao topo a deslizar pelos canais */
+(() => {
+  const sentinel = $("#player-sentinel"), card = $("#player-card");
+  if (!sentinel || !card) return;
+  const update = () => {
+    card.classList.toggle("compact", sentinel.getBoundingClientRect().top < 14);
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
 applyLang();
 loadIndex();
