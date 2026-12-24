@@ -259,3 +259,15 @@ body,.topbar,.repo-head,.advanced,.panel,.player-card,input,select,.btn,.filter,
 .channel-list li>div{min-width:0;flex:1}
 .ch-name,.ch-meta,.pl-title,#now-title,#now-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #now-title,#now-sub{display:block}
+
+/* Telemóvel: nada transborda para o lado nem parece modo computador */
+html,body{overflow-x:hidden;max-width:100vw}
+img,video{max-width:100%}
+@media(max-width:640px){
+  .now{flex-direction:column;gap:8px}
+  .player-tools{width:100%}
+  .quality{flex:1}
+  .quality select{width:100%}
+  .repo-title{font-size:17px}
+  .hero h1{font-size:22px}
+}

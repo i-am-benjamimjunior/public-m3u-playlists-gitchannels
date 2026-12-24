@@ -47,6 +47,7 @@ read_fail:"Não consegui ler essa playlist no navegador ({e}). O servidor dessa 
 no_channels:"O link respondeu ({ms} ms) mas não contém canais M3U reconhecíveis.",
 invalid_playlist:"Esse link não é uma playlist M3U válida — o servidor devolveu outra coisa (página, ficheiro binário ou stream direto sem lista). Não mostrei canais inventados. Tenta outra playlist ou copia o link para o VLC.",trying_next:"Esse canal não arrancou — a tentar o próximo canal HTTPS…",
 compressed_too_large:"Essa playlist vem comprimida e é gigante (centenas de milhares de entradas) — abri-la aqui congelava o telemóvel. Copia o link com o botão abaixo do player e abre-a no VLC, ou escolhe outra playlist.",
+buffering:"A carregar… em ligação lenta pode demorar. Não é erro — espera um pouco ou escolhe um canal mais leve.",press_play_file:"Este é um filme/ficheiro direto, por isso não arranca sozinho nem gasta dados sem pedires. Carrega no play quando quiseres ver.",
 playlist_ok:"Playlist válida: {n} canais ({h} em HTTPS), respondeu em {ms} ms.",
 no_group:"Sem grupo",unnamed:"Canal sem nome",favorite:"Favorito",
 http_blocked:"Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.",
@@ -95,6 +96,7 @@ read_fail:"Could not read that playlist in the browser ({e}). That playlist’s 
 no_channels:"The link responded ({ms} ms) but contains no recognizable M3U channels.",
 invalid_playlist:"That link is not a valid M3U playlist — the server returned something else (a page, a binary file, or a direct stream with no list). No invented channels were shown. Try another playlist or copy the link into VLC.",trying_next:"That channel did not start — trying the next HTTPS channel…",
 compressed_too_large:"That playlist is compressed and huge (hundreds of thousands of entries) — opening it here would freeze the phone. Copy the link with the button under the player and open it in VLC, or pick another playlist.",
+buffering:"Loading… on a slow connection this can take a while. It is not an error — wait a bit or pick a lighter channel.",press_play_file:"This is a movie/direct file, so it does not start by itself or use data unasked. Press play when you want to watch.",
 playlist_ok:"Valid playlist: {n} channels ({h} over HTTPS), responded in {ms} ms.",
 no_group:"No group",unnamed:"Unnamed channel",favorite:"Favorite",
 http_blocked:"This channel is HTTP and the browser blocks it on an HTTPS site. Copy the link and open it in VLC, or pick an HTTPS channel.",
@@ -143,6 +145,7 @@ read_fail:"No se pudo leer esa playlist en el navegador ({e}). El servidor de es
 no_channels:"El enlace respondió ({ms} ms) pero no contiene canales M3U reconocibles.",
 invalid_playlist:"Ese enlace no es una playlist M3U válida — el servidor devolvió otra cosa (una página, un archivo binario o un stream directo sin lista). No se mostraron canales inventados. Prueba otra playlist o copia el enlace en VLC.",trying_next:"Ese canal no arrancó — probando el siguiente canal HTTPS…",
 compressed_too_large:"Esa playlist viene comprimida y es gigante (cientos de miles de entradas) — abrirla aquí congelaría el teléfono. Copia el enlace con el botón bajo el reproductor y ábrela en VLC, o elige otra playlist.",
+buffering:"Cargando… con una conexión lenta puede tardar. No es un error — espera un poco o elige un canal más ligero.",press_play_file:"Es una película/archivo directo, así que no arranca solo ni gasta datos sin pedirlo. Pulsa play cuando quieras verla.",
 playlist_ok:"Playlist válida: {n} canales ({h} en HTTPS), respondió en {ms} ms.",
 no_group:"Sin grupo",unnamed:"Canal sin nombre",favorite:"Favorito",
 http_blocked:"Este canal es HTTP y el navegador lo bloquea en un sitio HTTPS. Copia el enlace y ábrelo en VLC, o elige un canal HTTPS.",
@@ -191,6 +194,7 @@ read_fail:"Impossible de lire cette playlist dans le navigateur ({e}). Le serveu
 no_channels:"Le lien a répondu ({ms} ms) mais ne contient aucune chaîne M3U reconnaissable.",
 invalid_playlist:"Ce lien n’est pas une playlist M3U valide — le serveur a renvoyé autre chose (une page, un fichier binaire ou un flux direct sans liste). Aucune chaîne inventée n’a été affichée. Essayez une autre playlist ou copiez le lien dans VLC.",trying_next:"Cette chaîne n’a pas démarré — essai de la chaîne HTTPS suivante…",
 compressed_too_large:"Cette playlist est compressée et énorme (des centaines de milliers d’entrées) — l’ouvrir ici gèlerait le téléphone. Copiez le lien avec le bouton sous le lecteur et ouvrez-la dans VLC, ou choisissez une autre playlist.",
+buffering:"Chargement… sur une connexion lente, cela peut prendre un moment. Ce n’est pas une erreur — attendez un peu ou choisissez une chaîne plus légère.",press_play_file:"C’est un film/fichier direct : il ne démarre pas tout seul et ne consomme pas de données sans demande. Appuyez sur lecture quand vous voulez le regarder.",
 playlist_ok:"Playlist valide : {n} chaînes ({h} en HTTPS), réponse en {ms} ms.",
 no_group:"Sans groupe",unnamed:"Chaîne sans nom",favorite:"Favori",
 http_blocked:"Cette chaîne est en HTTP et le navigateur la bloque sur un site HTTPS. Copiez le lien et ouvrez-le dans VLC, ou choisissez une chaîne HTTPS.",
@@ -505,7 +509,20 @@ async function loadPlaylist(url, label) {
   document.querySelector(".player-card").scrollIntoView({ behavior: "smooth", block: "start" });
   playAttempts = 0;
   const first = channels.find(c => c.url.startsWith("https:")) || channels[0];
-  if (first) playChannel(first);
+  if (first && /\.(mp4|m4v|mkv|mov|avi|webm)(\?|$)/i.test(first.url)) {
+    // Filme/ficheiro direto: preparar sem gastar dados nem ficar a carregar.
+    currentStream = first.url;
+    $("#copy-stream").hidden = false;
+    $("#now-title").textContent = first.name;
+    $("#now-sub").textContent = first.url;
+    resetQuality(t("q_single"));
+    setStatus(t("press_play_file"), "warn");
+    renderChannels();
+    video.preload = "metadata";
+    video.src = first.url;
+    video.onplaying = () => setStatus(t("watching") + first.name, "ok");
+    video.onwaiting = () => setStatus(t("buffering"), "warn");
+  } else if (first) playChannel(first);
 }
 
 function buildGroups() {
@@ -621,15 +638,30 @@ function playStream(url, title) {
     return;
   }
   setStatus(t("connecting"));
-  const tryPlay = () => video.play().catch(() => {
+  const tryPlay = () => video.play().catch((e) => {
+    if (e && e.name === "AbortError") return; // troca de canal a meio
     video.muted = true;
     video.play().then(() => setStatus(t("muted_autoplay"), "warn"))
-      .catch(() => setStatus(t("press_play"), "warn"));
+      .catch((e2) => { if (!e2 || e2.name !== "AbortError") setStatus(t("press_play"), "warn"); });
   });
-  playTimer = setTimeout(() => {
-    if (currentStream === url && video.readyState < 2 && video.currentTime === 0)
-      streamFailed("sem resposta em 15s");
-  }, 15000);
+  const isDirectFile = /\.(mp4|m4v|mkv|mov|avi|webm|mp3|aac)(\?|$)/i.test(url);
+  video.preload = isDirectFile ? "metadata" : "auto";
+  let waitChecks = 0;
+  const checkStuck = () => {
+    if (currentStream !== url || video.readyState >= 2 || video.currentTime > 0) return;
+    let bufferedEnd = 0;
+    try { if (video.buffered.length) bufferedEnd = video.buffered.end(video.buffered.length - 1); } catch { /* ignora */ }
+    if ((bufferedEnd > 0 || video.networkState === 2) && waitChecks < 3) {
+      waitChecks++;
+      setStatus(t("buffering"), "warn");
+      playTimer = setTimeout(checkStuck, 20000);
+      return;
+    }
+    streamFailed("sem resposta");
+  };
+  playTimer = setTimeout(checkStuck, isDirectFile ? 25000 : 15000);
+  video.onwaiting = () => { if (currentStream === url && video.currentTime === 0) setStatus(t("buffering"), "warn"); };
+  video.onstalled = video.onwaiting;
   if (/\.m3u8(\?|$)/i.test(url) && window.Hls && Hls.isSupported()) {
     hls = new Hls({
       enableWorker: true,
