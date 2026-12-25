@@ -791,7 +791,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft") zap(-1);
 });
 renderRecents();
-const desktopMq = window.matchMedia("(min-width:1024px)");
+const desktopMq = window.matchMedia("(min-width:900px)");
 function placePanels() {
   const channelsPanel = $("#channels-panel"), recentPanel = $("#recent-panel");
   if (!channelsPanel || !recentPanel) return;
