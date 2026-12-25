@@ -384,3 +384,26 @@ img,video{max-width:100%}
   .suggestion-list button{padding:12px}
   .suggestion-list .sug-name{font-size:16px}
 }
+
+/* Paginação dos resultados de pesquisa de canais: 10 de cada vez */
+.channel-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.channel-pager[hidden]{display:none}
+.pager-info{color:var(--muted);font-size:13px;font-weight:600}
+.channel-pager .btn:disabled{opacity:.45;cursor:default}
+/* Larguras intermédias (700-899px): leitor à esquerda, canais à direita,
+   playlists por baixo em largura total */
+@media(min-width:700px) and (max-width:899px){
+  .layout{grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:stretch}
+  .player-col{order:1;min-width:0}
+  .side-col{order:2;display:flex;flex-direction:column;gap:16px;position:sticky;top:12px;
+    max-height:calc(100vh - 24px);overflow:auto;min-width:0}
+  .side-col .panel{margin-top:0}
+  .playlists-col{order:3;grid-column:1/-1;position:static}
+  .feature-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 4px}
+  .feature-card{background:var(--canvas);border:1px solid var(--border);border-radius:8px;padding:16px}
+  .feature-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;
+    background:var(--accent-bg);color:var(--accent);font-size:18px;margin-bottom:8px}
+  .feature-card h3{margin:0 0 4px;font-size:15px}
+  .feature-card b{display:block;font-size:28px;color:var(--accent);line-height:1.1}
+  .feature-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
+}

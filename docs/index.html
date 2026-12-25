@@ -20,7 +20,7 @@
 </script>
 <link rel="preconnect" href="https://raw.githubusercontent.com">
 <link rel="preconnect" href="https://iptv-org.github.io">
-<link rel="stylesheet" href="style.css?v=20261225c">
+<link rel="stylesheet" href="style.css?v=20261225d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20stroke%3D%27%231f2328%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cline%20x1%3D%2732%27%20y1%3D%2719%27%20x2%3D%2713%27%20y2%3D%275%27%2F%3E%3Cline%20x1%3D%2732%27%20y1%3D%2719%27%20x2%3D%2751%27%20y2%3D%275%27%2F%3E%3Cline%20x1%3D%2719%27%20y1%3D%2756%27%20x2%3D%2714%27%20y2%3D%2762%27%2F%3E%3Cline%20x1%3D%2745%27%20y1%3D%2756%27%20x2%3D%2750%27%20y2%3D%2762%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%275%27%20r%3D%273%27%20fill%3D%27%231f2328%27%2F%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%275%27%20r%3D%273%27%20fill%3D%27%231f2328%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%2718%27%20width%3D%2754%27%20height%3D%2739%27%20rx%3D%276%27%20fill%3D%27%231f2328%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%2724%27%20width%3D%2733%27%20height%3D%2726%27%20rx%3D%273%27%20fill%3D%27%230b0e13%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%2728%27%20width%3D%2724%27%20height%3D%273.5%27%20fill%3D%27%2322d3ee%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2734%27%20width%3D%2725%27%20height%3D%272.5%27%20fill%3D%27%23f472b6%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2740%27%20width%3D%2719%27%20height%3D%274%27%20fill%3D%27%23a3e635%27%2F%3E%3Cpath%20d%3D%27M27%2031.5%20L38%2037%20L27%2042.5%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2752.5%27%20cy%3D%2729%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2752.5%27%20cy%3D%2737%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
 </head>
 <body id="topo">
@@ -174,6 +174,11 @@
           <label class="check"><input type="checkbox" id="only-favs"> <span data-i18n="only_favs">Só favoritos ★</span></label>
         </div>
         <ul id="channel-list" class="channel-list"></ul>
+        <div id="channel-pager" class="channel-pager" hidden>
+          <button id="pager-prev" class="btn outline small" type="button" data-i18n="pager_prev">◂ Anterior</button>
+          <span id="pager-info" class="pager-info"></span>
+          <button id="pager-next" class="btn outline small" type="button" data-i18n="pager_next">Próximo ▸</button>
+        </div>
         <button id="more-channels" class="btn outline" hidden data-i18n="more_channels">Mostrar mais canais</button>
       </div>
 
@@ -250,6 +255,6 @@
   <a href="#baixar" data-i18n="nav_downloads">Baixar</a>
 </nav>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-<script src="app.js?v=20261225c"></script>
+<script src="app.js?v=20261225d"></script>
 </body>
 </html>
