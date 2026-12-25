@@ -48,7 +48,7 @@ no_channels:"O link respondeu ({ms} ms) mas não contém canais M3U reconhecíve
 invalid_playlist:"Esse link não é uma playlist M3U válida — o servidor devolveu outra coisa (página, ficheiro binário ou stream direto sem lista). Não mostrei canais inventados. Tenta outra playlist ou copia o link para o VLC.",trying_next:"Esse canal não arrancou — a tentar o próximo canal HTTPS…",
 compressed_too_large:"Essa playlist vem comprimida e é gigante (centenas de milhares de entradas) — abri-la aqui congelava o telemóvel. Copia o link com o botão abaixo do player e abre-a no VLC, ou escolhe outra playlist.",
 buffering:"A carregar… em ligação lenta pode demorar. Não é erro — espera um pouco ou escolhe um canal mais leve.",press_play_file:"Este é um filme/ficheiro direto, por isso não arranca sozinho nem gasta dados sem pedires. Carrega no play quando quiseres ver.",
-zap_prev:"◂ Anterior",zap_next:"Seguinte ▸",pager_prev:"◂ Anterior",pager_next:"Próximo ▸",back_results:"← Resultados da pesquisa",partial_preview:"Playlist gigante: a mostrar uma prévia parcial com os primeiros {n} canais, sem descarregar o ficheiro todo. Para a lista completa, copia o link e abre no VLC.",partial_no_https:"Estes canais são HTTP, por isso não tocam no navegador — só no VLC.",page_info:"Página {p} de {n}",recent_title:"Vistos recentemente",recent_clear:"Limpar",sort_number:"Ordenar: número",sort_name:"Ordenar: nome A–Z",sort_channels:"Ordenar: mais canais",nav_home:"Início",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 testadas e indexadas",feat_player_t:"Leitor IPTV",feat_player:"Assiste aos canais no navegador",feat_search:"Encontra playlists e canais facilmente",feat_global_t:"Organização global",feat_global:"Por país, idioma e categoria",feat_export_t:"Exportação de listas",feat_export:"Baixa em CSV, TXT e Excel",feat_favs_t:"Favoritos",feat_favs:"Guarda os teus canais preferidos",
+zap_prev:"◂ Anterior",zap_next:"Seguinte ▸",pager_prev:"◂ Anterior",pager_next:"Próximo ▸",back_results:"← Resultados da pesquisa",partial_preview:"Playlist gigante: a mostrar uma prévia parcial com os primeiros {n} canais, sem descarregar o ficheiro todo. Para a lista completa, copia o link e abre no VLC.",partial_no_https:"Estes canais são HTTP, por isso não tocam no navegador — só no VLC.",playable_short:"tocáveis no navegador",tag_mostly_http:"quase tudo HTTP",page_info:"Página {p} de {n}",recent_title:"Vistos recentemente",recent_clear:"Limpar",sort_number:"Ordenar: número",sort_name:"Ordenar: nome A–Z",sort_channels:"Ordenar: mais canais",nav_home:"Início",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 testadas e indexadas",feat_player_t:"Leitor IPTV",feat_player:"Assiste aos canais no navegador",feat_search:"Encontra playlists e canais facilmente",feat_global_t:"Organização global",feat_global:"Por país, idioma e categoria",feat_export_t:"Exportação de listas",feat_export:"Baixa em CSV, TXT e Excel",feat_favs_t:"Favoritos",feat_favs:"Guarda os teus canais preferidos",
 playlist_ok:"Playlist válida: {n} canais ({h} em HTTPS), respondeu em {ms} ms.",
 no_group:"Sem grupo",unnamed:"Canal sem nome",favorite:"Favorito",
 http_blocked:"Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.",
@@ -98,7 +98,7 @@ no_channels:"The link responded ({ms} ms) but contains no recognizable M3U chann
 invalid_playlist:"That link is not a valid M3U playlist — the server returned something else (a page, a binary file, or a direct stream with no list). No invented channels were shown. Try another playlist or copy the link into VLC.",trying_next:"That channel did not start — trying the next HTTPS channel…",
 compressed_too_large:"That playlist is compressed and huge (hundreds of thousands of entries) — opening it here would freeze the phone. Copy the link with the button under the player and open it in VLC, or pick another playlist.",
 buffering:"Loading… on a slow connection this can take a while. It is not an error — wait a bit or pick a lighter channel.",press_play_file:"This is a movie/direct file, so it does not start by itself or use data unasked. Press play when you want to watch.",
-zap_prev:"◂ Previous",zap_next:"Next ▸",pager_prev:"◂ Previous",pager_next:"Next ▸",back_results:"← Search results",partial_preview:"Huge playlist: showing a partial preview with the first {n} channels, without downloading the whole file. For the full list, copy the link and open it in VLC.",partial_no_https:"These channels are HTTP, so they cannot play in the browser — VLC only.",page_info:"Page {p} of {n}",recent_title:"Recently watched",recent_clear:"Clear",sort_number:"Sort: number",sort_name:"Sort: name A–Z",sort_channels:"Sort: most channels",nav_home:"Home",nav_playlists:"Playlists",feat_playlists:"M3U/M3U8 playlists tested and indexed",feat_player_t:"IPTV player",feat_player:"Watch channels in the browser",feat_search:"Find playlists and channels easily",feat_global_t:"Global organisation",feat_global:"By country, language and category",feat_export_t:"List export",feat_export:"Download as CSV, TXT and Excel",feat_favs_t:"Favourites",feat_favs:"Save your favourite channels",
+zap_prev:"◂ Previous",zap_next:"Next ▸",pager_prev:"◂ Previous",pager_next:"Next ▸",back_results:"← Search results",partial_preview:"Huge playlist: showing a partial preview with the first {n} channels, without downloading the whole file. For the full list, copy the link and open it in VLC.",partial_no_https:"These channels are HTTP, so they cannot play in the browser — VLC only.",playable_short:"playable in the browser",tag_mostly_http:"mostly HTTP",page_info:"Page {p} of {n}",recent_title:"Recently watched",recent_clear:"Clear",sort_number:"Sort: number",sort_name:"Sort: name A–Z",sort_channels:"Sort: most channels",nav_home:"Home",nav_playlists:"Playlists",feat_playlists:"M3U/M3U8 playlists tested and indexed",feat_player_t:"IPTV player",feat_player:"Watch channels in the browser",feat_search:"Find playlists and channels easily",feat_global_t:"Global organisation",feat_global:"By country, language and category",feat_export_t:"List export",feat_export:"Download as CSV, TXT and Excel",feat_favs_t:"Favourites",feat_favs:"Save your favourite channels",
 playlist_ok:"Valid playlist: {n} channels ({h} over HTTPS), responded in {ms} ms.",
 no_group:"No group",unnamed:"Unnamed channel",favorite:"Favorite",
 http_blocked:"This channel is HTTP and the browser blocks it on an HTTPS site. Copy the link and open it in VLC, or pick an HTTPS channel.",
@@ -148,7 +148,7 @@ no_channels:"El enlace respondió ({ms} ms) pero no contiene canales M3U reconoc
 invalid_playlist:"Ese enlace no es una playlist M3U válida — el servidor devolvió otra cosa (una página, un archivo binario o un stream directo sin lista). No se mostraron canales inventados. Prueba otra playlist o copia el enlace en VLC.",trying_next:"Ese canal no arrancó — probando el siguiente canal HTTPS…",
 compressed_too_large:"Esa playlist viene comprimida y es gigante (cientos de miles de entradas) — abrirla aquí congelaría el teléfono. Copia el enlace con el botón bajo el reproductor y ábrela en VLC, o elige otra playlist.",
 buffering:"Cargando… con una conexión lenta puede tardar. No es un error — espera un poco o elige un canal más ligero.",press_play_file:"Es una película/archivo directo, así que no arranca solo ni gasta datos sin pedirlo. Pulsa play cuando quieras verla.",
-zap_prev:"◂ Anterior",zap_next:"Siguiente ▸",pager_prev:"◂ Anterior",pager_next:"Siguiente ▸",back_results:"← Resultados de la búsqueda",partial_preview:"Playlist gigante: mostrando una vista previa parcial con los primeros {n} canales, sin descargar todo el archivo. Para la lista completa, copia el enlace y ábrelo en VLC.",partial_no_https:"Estos canales son HTTP, así que no se reproducen en el navegador — solo en VLC.",page_info:"Página {p} de {n}",recent_title:"Vistos recientemente",recent_clear:"Borrar",sort_number:"Ordenar: número",sort_name:"Ordenar: nombre A–Z",sort_channels:"Ordenar: más canales",nav_home:"Inicio",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 probadas e indexadas",feat_player_t:"Reproductor IPTV",feat_player:"Mira los canales en el navegador",feat_search:"Encuentra playlists y canales fácilmente",feat_global_t:"Organización global",feat_global:"Por país, idioma y categoría",feat_export_t:"Exportación de listas",feat_export:"Descarga en CSV, TXT y Excel",feat_favs_t:"Favoritos",feat_favs:"Guarda tus canales preferidos",
+zap_prev:"◂ Anterior",zap_next:"Siguiente ▸",pager_prev:"◂ Anterior",pager_next:"Siguiente ▸",back_results:"← Resultados de la búsqueda",partial_preview:"Playlist gigante: mostrando una vista previa parcial con los primeros {n} canales, sin descargar todo el archivo. Para la lista completa, copia el enlace y ábrelo en VLC.",partial_no_https:"Estos canales son HTTP, así que no se reproducen en el navegador — solo en VLC.",playable_short:"reproducibles en el navegador",tag_mostly_http:"casi todo HTTP",page_info:"Página {p} de {n}",recent_title:"Vistos recientemente",recent_clear:"Borrar",sort_number:"Ordenar: número",sort_name:"Ordenar: nombre A–Z",sort_channels:"Ordenar: más canales",nav_home:"Inicio",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 probadas e indexadas",feat_player_t:"Reproductor IPTV",feat_player:"Mira los canales en el navegador",feat_search:"Encuentra playlists y canales fácilmente",feat_global_t:"Organización global",feat_global:"Por país, idioma y categoría",feat_export_t:"Exportación de listas",feat_export:"Descarga en CSV, TXT y Excel",feat_favs_t:"Favoritos",feat_favs:"Guarda tus canales preferidos",
 playlist_ok:"Playlist válida: {n} canales ({h} en HTTPS), respondió en {ms} ms.",
 no_group:"Sin grupo",unnamed:"Canal sin nombre",favorite:"Favorito",
 http_blocked:"Este canal es HTTP y el navegador lo bloquea en un sitio HTTPS. Copia el enlace y ábrelo en VLC, o elige un canal HTTPS.",
@@ -198,7 +198,7 @@ no_channels:"Le lien a répondu ({ms} ms) mais ne contient aucune chaîne M3U re
 invalid_playlist:"Ce lien n’est pas une playlist M3U valide — le serveur a renvoyé autre chose (une page, un fichier binaire ou un flux direct sans liste). Aucune chaîne inventée n’a été affichée. Essayez une autre playlist ou copiez le lien dans VLC.",trying_next:"Cette chaîne n’a pas démarré — essai de la chaîne HTTPS suivante…",
 compressed_too_large:"Cette playlist est compressée et énorme (des centaines de milliers d’entrées) — l’ouvrir ici gèlerait le téléphone. Copiez le lien avec le bouton sous le lecteur et ouvrez-la dans VLC, ou choisissez une autre playlist.",
 buffering:"Chargement… sur une connexion lente, cela peut prendre un moment. Ce n’est pas une erreur — attendez un peu ou choisissez une chaîne plus légère.",press_play_file:"C’est un film/fichier direct : il ne démarre pas tout seul et ne consomme pas de données sans demande. Appuyez sur lecture quand vous voulez le regarder.",
-zap_prev:"◂ Précédent",zap_next:"Suivant ▸",pager_prev:"◂ Précédent",pager_next:"Suivant ▸",back_results:"← Résultats de la recherche",partial_preview:"Playlist énorme : aperçu partiel avec les {n} premières chaînes, sans télécharger tout le fichier. Pour la liste complète, copiez le lien et ouvrez-le dans VLC.",partial_no_https:"Ces chaînes sont en HTTP, donc illisibles dans le navigateur — VLC uniquement.",page_info:"Page {p} sur {n}",recent_title:"Vus récemment",recent_clear:"Effacer",sort_number:"Trier : numéro",sort_name:"Trier : nom A–Z",sort_channels:"Trier : plus de chaînes",nav_home:"Accueil",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 testées et indexées",feat_player_t:"Lecteur IPTV",feat_player:"Regardez les chaînes dans le navigateur",feat_search:"Trouvez playlists et chaînes facilement",feat_global_t:"Organisation mondiale",feat_global:"Par pays, langue et catégorie",feat_export_t:"Export de listes",feat_export:"Téléchargez en CSV, TXT et Excel",feat_favs_t:"Favoris",feat_favs:"Gardez vos chaînes préférées",
+zap_prev:"◂ Précédent",zap_next:"Suivant ▸",pager_prev:"◂ Précédent",pager_next:"Suivant ▸",back_results:"← Résultats de la recherche",partial_preview:"Playlist énorme : aperçu partiel avec les {n} premières chaînes, sans télécharger tout le fichier. Pour la liste complète, copiez le lien et ouvrez-le dans VLC.",partial_no_https:"Ces chaînes sont en HTTP, donc illisibles dans le navigateur — VLC uniquement.",playable_short:"lisibles dans le navigateur",tag_mostly_http:"presque tout en HTTP",page_info:"Page {p} sur {n}",recent_title:"Vus récemment",recent_clear:"Effacer",sort_number:"Trier : numéro",sort_name:"Trier : nom A–Z",sort_channels:"Trier : plus de chaînes",nav_home:"Accueil",nav_playlists:"Playlists",feat_playlists:"Playlists M3U/M3U8 testées et indexées",feat_player_t:"Lecteur IPTV",feat_player:"Regardez les chaînes dans le navigateur",feat_search:"Trouvez playlists et chaînes facilement",feat_global_t:"Organisation mondiale",feat_global:"Par pays, langue et catégorie",feat_export_t:"Export de listes",feat_export:"Téléchargez en CSV, TXT et Excel",feat_favs_t:"Favoris",feat_favs:"Gardez vos chaînes préférées",
 playlist_ok:"Playlist valide : {n} chaînes ({h} en HTTPS), réponse en {ms} ms.",
 no_group:"Sans groupe",unnamed:"Chaîne sans nom",favorite:"Favori",
 http_blocked:"Cette chaîne est en HTTP et le navigateur la bloque sur un site HTTPS. Copiez le lien et ouvrez-le dans VLC, ou choisissez une chaîne HTTPS.",
@@ -370,9 +370,26 @@ function filteredPlaylists() {
   });
 }
 function playlistLabel(p) {
-  const path = (p["Caminho no Repo"] || "").replace(/\.(m3u8?|txt)$/i, "");
-  const file = decodeURIComponent((p.URL.split("/").pop() || "").replace(/\.(m3u8?|gz)$/i, ""));
-  return (p.Categoria && !/iptv-org \(gh-pages\)/i.test(p.Categoria) ? p.Categoria + " · " : "") + (path || file);
+  /* Nome legível a partir do caminho: sem pastas técnicas, sem prefixos
+     "playlist_", sem underscores. A categoria do índice é muitas vezes a
+     fonte/método de descoberta ("Search: ...", "CodeSearch..."), por isso
+     não entra no título — a origem já vai na linha de baixo. */
+  let path = (p["Caminho no Repo"] || "").replace(/\.(m3u8?|txt|gz)$/i, "");
+  if (!path) path = decodeURIComponent((p.URL.split("/").pop() || "").replace(/\.(m3u8?|gz)$/i, ""));
+  let parts = path.split("/").filter(Boolean);
+  if (parts[0] === "locales" && parts.length > 2) parts = parts.slice(2);
+  const generic = new Set(["playlists","playlist","m3u","tv","raw","src","files","file","list","lists","output"]);
+  parts = parts.filter((part, i) => i === parts.length - 1 || !generic.has(part.toLowerCase()));
+  if (parts.length > 2) parts = parts.slice(-2);
+  const clean = (part) => {
+    let x = part.replace(/^playlist[_-]/i, "").replace(/^tv[_-]channels[_-]?/i, "Canais TV ");
+    x = x.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+    return x.split(" ").map(w =>
+      /^[A-Z0-9]{2,4}$/.test(w) ? w :
+      w.length <= 2 ? w.toUpperCase() :
+      w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  };
+  return parts.map(clean).filter(Boolean).join(" · ") || path;
 }
 const FILTER_TITLES = { lang: "title_luso", all: "title_all", fta: "title_fta", outros: "title_others", playable: "title_playable" };
 function renderPlaylists() {
@@ -388,12 +405,16 @@ function renderPlaylists() {
   for (const p of list.slice(0, playlistShown)) {
     const li = document.createElement("li");
     const fta = /Pública|FTA|Oficial/i.test(p["Nível de Confiança"] || "");
-    const noHttps = !((parseFloat(p["Streams HTTPS"]) || 0) > 0);
+    const entriesN = parseFloat(p["Canais / Entradas"]) || 0;
+    const httpsN = parseFloat(p["Streams HTTPS"]) || 0;
+    const noHttps = !(httpsN > 0);
+    const mostlyHttp = entriesN > 50 && httpsN / entriesN < 0.10;
     const huge = (parseFloat(p["Tamanho (KB)"]) || 0) > 6000;
     li.innerHTML =
       `<div class="pl-title"><span class="pl-num">#${esc(p["#"])}</span> ${esc(playlistLabel(p))}</div>
        <div class="pl-meta"><span class="tag${fta ? " fta" : ""}">${fta ? t("tag_fta") : t("tag_community")}</span>` +
-       (noHttps ? `<span class="tag warn-tag">${t("tag_no_https")}</span>` : "") +
+       (noHttps ? `<span class="tag warn-tag">${t("tag_no_https")}</span>` :
+        mostlyHttp ? `<span class="tag warn-tag">${t("tag_mostly_http")}</span>` : "") +
        (huge ? `<span class="tag warn-tag">${t("tag_huge")}</span>` : "") +
        `${esc(p["Repositório / Origem"])} · ${esc(p["Canais / Entradas"])} ${t("entries")} · ${esc(p["Streams HTTPS"])} HTTPS</div>
        <div class="pl-actions">
