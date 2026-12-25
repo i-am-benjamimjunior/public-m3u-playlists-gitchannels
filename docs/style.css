@@ -407,3 +407,5 @@ img,video{max-width:100%}
   .feature-card b{display:block;font-size:28px;color:var(--accent);line-height:1.1}
   .feature-card p{margin:4px 0 0;color:var(--muted);font-size:13px}
 }
+
+.tag.warn-tag{color:var(--warn);border-color:var(--warn);font-weight:600}
