@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cg%20stroke%3D%27%231f2328%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cline%20x1%3D%2732%27%20y1%3D%2719%27%20x2%3D%2713%27%20y2%3D%275%27%2F%3E%3Cline%20x1%3D%2732%27%20y1%3D%2719%27%20x2%3D%2751%27%20y2%3D%275%27%2F%3E%3Cline%20x1%3D%2719%27%20y1%3D%2756%27%20x2%3D%2714%27%20y2%3D%2762%27%2F%3E%3Cline%20x1%3D%2745%27%20y1%3D%2756%27%20x2%3D%2750%27%20y2%3D%2762%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2713%27%20cy%3D%275%27%20r%3D%273%27%20fill%3D%27%231f2328%27%2F%3E%3Ccircle%20cx%3D%2751%27%20cy%3D%275%27%20r%3D%273%27%20fill%3D%27%231f2328%27%2F%3E%3Crect%20x%3D%275%27%20y%3D%2718%27%20width%3D%2754%27%20height%3D%2739%27%20rx%3D%276%27%20fill%3D%27%231f2328%27%2F%3E%3Crect%20x%3D%2712%27%20y%3D%2724%27%20width%3D%2733%27%20height%3D%2726%27%20rx%3D%273%27%20fill%3D%27%230b0e13%27%2F%3E%3Crect%20x%3D%2710%27%20y%3D%2728%27%20width%3D%2724%27%20height%3D%273.5%27%20fill%3D%27%2322d3ee%27%2F%3E%3Crect%20x%3D%2720%27%20y%3D%2734%27%20width%3D%2725%27%20height%3D%272.5%27%20fill%3D%27%23f472b6%27%2F%3E%3Crect%20x%3D%278%27%20y%3D%2740%27%20width%3D%2719%27%20height%3D%274%27%20fill%3D%27%23a3e635%27%2F%3E%3Cpath%20d%3D%27M27%2031.5%20L38%2037%20L27%2042.5%20Z%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2752.5%27%20cy%3D%2729%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3Ccircle%20cx%3D%2752.5%27%20cy%3D%2737%27%20r%3D%272.6%27%20fill%3D%27%23fff%27%2F%3E%3C%2Fsvg%3E">
 </head>
-<body>
+<body id="topo">
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
@@ -147,6 +147,10 @@
             <small id="now-sub" data-i18n="no_channel_sub">Escolhe uma sugestão, uma playlist ou cola um link para começar.</small>
           </div>
           <div class="player-tools">
+            <div class="zap">
+              <button id="zap-prev" class="btn outline small" type="button" data-i18n="zap_prev">◂ Anterior</button>
+              <button id="zap-next" class="btn outline small" type="button" data-i18n="zap_next">Seguinte ▸</button>
+            </div>
             <label class="quality"><span data-i18n="quality">Qualidade</span>
               <select id="quality-select" disabled>
                 <option value="-1" data-i18n="quality_auto">Automática</option>
@@ -173,6 +177,14 @@
         <button id="more-channels" class="btn outline" hidden data-i18n="more_channels">Mostrar mais canais</button>
       </div>
 
+      <div class="panel" id="recent-panel" hidden>
+        <div class="section-head recent-head">
+          <h2 data-i18n="recent_title">Vistos recentemente</h2>
+          <button id="recent-clear" class="btn outline small" type="button" data-i18n="recent_clear">Limpar</button>
+        </div>
+        <div id="recent-list" class="recent-list"></div>
+      </div>
+
       <!-- ESPAÇO PUBLICITÁRIO 2: cola aqui o código da tua rede de anúncios -->
       <div class="ad-slot" data-ad="player"><span data-i18n="ad">Publicidade</span></div>
     </section>
@@ -181,6 +193,11 @@
       <div class="section-head">
         <h2 id="playlists-title">Playlists em português &amp; África</h2>
         <p><span id="playlist-count" class="count"></span> <span data-i18n="lists_hint">listas · usa a procura no topo ou a pesquisa avançada para mudar o filtro.</span></p>
+        <select id="playlist-sort" aria-label="Ordenar playlists">
+          <option value="number" data-i18n="sort_number">Ordenar: número</option>
+          <option value="name" data-i18n="sort_name">Ordenar: nome A–Z</option>
+          <option value="channels" data-i18n="sort_channels">Ordenar: mais canais</option>
+        </select>
       </div>
       <ul id="playlist-list" class="playlist-list"></ul>
       <button id="more-playlists" class="btn outline" hidden data-i18n="more_playlists">Mostrar mais playlists</button>
@@ -215,6 +232,12 @@
   <p><a href="https://github.com/i-am-benjamimjunior/public-m3u-playlists-gitchannels/issues" target="_blank" rel="noopener" data-i18n="removal">Titulares de direitos: pedir remoção de um link</a> · <a href="https://github.com/i-am-benjamimjunior/public-m3u-playlists-gitchannels" target="_blank" rel="noopener" data-i18n="repo_data">Repositório e dados (CSV/TXT)</a></p>
 </footer>
 
+<nav class="mobile-nav" aria-label="Navegação">
+  <a href="#topo" data-i18n="nav_home">Início</a>
+  <a href="#playlists" data-i18n="nav_playlists">Playlists</a>
+  <a href="#sugestoes" data-i18n="nav_suggestions">Sugestões</a>
+  <a href="#baixar" data-i18n="nav_downloads">Baixar</a>
+</nav>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
 <script src="app.js"></script>
 </body>

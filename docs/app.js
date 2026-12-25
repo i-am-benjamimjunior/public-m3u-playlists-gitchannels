@@ -48,6 +48,7 @@ no_channels:"O link respondeu ({ms} ms) mas não contém canais M3U reconhecíve
 invalid_playlist:"Esse link não é uma playlist M3U válida — o servidor devolveu outra coisa (página, ficheiro binário ou stream direto sem lista). Não mostrei canais inventados. Tenta outra playlist ou copia o link para o VLC.",trying_next:"Esse canal não arrancou — a tentar o próximo canal HTTPS…",
 compressed_too_large:"Essa playlist vem comprimida e é gigante (centenas de milhares de entradas) — abri-la aqui congelava o telemóvel. Copia o link com o botão abaixo do player e abre-a no VLC, ou escolhe outra playlist.",
 buffering:"A carregar… em ligação lenta pode demorar. Não é erro — espera um pouco ou escolhe um canal mais leve.",press_play_file:"Este é um filme/ficheiro direto, por isso não arranca sozinho nem gasta dados sem pedires. Carrega no play quando quiseres ver.",
+zap_prev:"◂ Anterior",zap_next:"Seguinte ▸",recent_title:"Vistos recentemente",recent_clear:"Limpar",sort_number:"Ordenar: número",sort_name:"Ordenar: nome A–Z",sort_channels:"Ordenar: mais canais",nav_home:"Início",nav_playlists:"Playlists",
 playlist_ok:"Playlist válida: {n} canais ({h} em HTTPS), respondeu em {ms} ms.",
 no_group:"Sem grupo",unnamed:"Canal sem nome",favorite:"Favorito",
 http_blocked:"Este canal é HTTP e o navegador bloqueia-o num site HTTPS. Copia o link e abre no VLC, ou escolhe um canal HTTPS.",
@@ -97,6 +98,7 @@ no_channels:"The link responded ({ms} ms) but contains no recognizable M3U chann
 invalid_playlist:"That link is not a valid M3U playlist — the server returned something else (a page, a binary file, or a direct stream with no list). No invented channels were shown. Try another playlist or copy the link into VLC.",trying_next:"That channel did not start — trying the next HTTPS channel…",
 compressed_too_large:"That playlist is compressed and huge (hundreds of thousands of entries) — opening it here would freeze the phone. Copy the link with the button under the player and open it in VLC, or pick another playlist.",
 buffering:"Loading… on a slow connection this can take a while. It is not an error — wait a bit or pick a lighter channel.",press_play_file:"This is a movie/direct file, so it does not start by itself or use data unasked. Press play when you want to watch.",
+zap_prev:"◂ Previous",zap_next:"Next ▸",recent_title:"Recently watched",recent_clear:"Clear",sort_number:"Sort: number",sort_name:"Sort: name A–Z",sort_channels:"Sort: most channels",nav_home:"Home",nav_playlists:"Playlists",
 playlist_ok:"Valid playlist: {n} channels ({h} over HTTPS), responded in {ms} ms.",
 no_group:"No group",unnamed:"Unnamed channel",favorite:"Favorite",
 http_blocked:"This channel is HTTP and the browser blocks it on an HTTPS site. Copy the link and open it in VLC, or pick an HTTPS channel.",
@@ -146,6 +148,7 @@ no_channels:"El enlace respondió ({ms} ms) pero no contiene canales M3U reconoc
 invalid_playlist:"Ese enlace no es una playlist M3U válida — el servidor devolvió otra cosa (una página, un archivo binario o un stream directo sin lista). No se mostraron canales inventados. Prueba otra playlist o copia el enlace en VLC.",trying_next:"Ese canal no arrancó — probando el siguiente canal HTTPS…",
 compressed_too_large:"Esa playlist viene comprimida y es gigante (cientos de miles de entradas) — abrirla aquí congelaría el teléfono. Copia el enlace con el botón bajo el reproductor y ábrela en VLC, o elige otra playlist.",
 buffering:"Cargando… con una conexión lenta puede tardar. No es un error — espera un poco o elige un canal más ligero.",press_play_file:"Es una película/archivo directo, así que no arranca solo ni gasta datos sin pedirlo. Pulsa play cuando quieras verla.",
+zap_prev:"◂ Anterior",zap_next:"Siguiente ▸",recent_title:"Vistos recientemente",recent_clear:"Borrar",sort_number:"Ordenar: número",sort_name:"Ordenar: nombre A–Z",sort_channels:"Ordenar: más canales",nav_home:"Inicio",nav_playlists:"Playlists",
 playlist_ok:"Playlist válida: {n} canales ({h} en HTTPS), respondió en {ms} ms.",
 no_group:"Sin grupo",unnamed:"Canal sin nombre",favorite:"Favorito",
 http_blocked:"Este canal es HTTP y el navegador lo bloquea en un sitio HTTPS. Copia el enlace y ábrelo en VLC, o elige un canal HTTPS.",
@@ -195,6 +198,7 @@ no_channels:"Le lien a répondu ({ms} ms) mais ne contient aucune chaîne M3U re
 invalid_playlist:"Ce lien n’est pas une playlist M3U valide — le serveur a renvoyé autre chose (une page, un fichier binaire ou un flux direct sans liste). Aucune chaîne inventée n’a été affichée. Essayez une autre playlist ou copiez le lien dans VLC.",trying_next:"Cette chaîne n’a pas démarré — essai de la chaîne HTTPS suivante…",
 compressed_too_large:"Cette playlist est compressée et énorme (des centaines de milliers d’entrées) — l’ouvrir ici gèlerait le téléphone. Copiez le lien avec le bouton sous le lecteur et ouvrez-la dans VLC, ou choisissez une autre playlist.",
 buffering:"Chargement… sur une connexion lente, cela peut prendre un moment. Ce n’est pas une erreur — attendez un peu ou choisissez une chaîne plus légère.",press_play_file:"C’est un film/fichier direct : il ne démarre pas tout seul et ne consomme pas de données sans demande. Appuyez sur lecture quand vous voulez le regarder.",
+zap_prev:"◂ Précédent",zap_next:"Suivant ▸",recent_title:"Vus récemment",recent_clear:"Effacer",sort_number:"Trier : numéro",sort_name:"Trier : nom A–Z",sort_channels:"Trier : plus de chaînes",nav_home:"Accueil",nav_playlists:"Playlists",
 playlist_ok:"Playlist valide : {n} chaînes ({h} en HTTPS), réponse en {ms} ms.",
 no_group:"Sans groupe",unnamed:"Chaîne sans nom",favorite:"Favori",
 http_blocked:"Cette chaîne est en HTTP et le navigateur la bloque sur un site HTTPS. Copiez le lien et ouvrez-le dans VLC, ou choisissez une chaîne HTTPS.",
@@ -372,8 +376,13 @@ const FILTER_TITLES = { lang: "title_luso", all: "title_all", fta: "title_fta", 
 function renderPlaylists() {
   $("#playlists-title").textContent = t(FILTER_TITLES[activeFilter] || "title_all");
   const list = filteredPlaylists();
+  const sortMode = ($("#playlist-sort") || {}).value || "number";
+  if (sortMode === "name") list.sort((a, b) => playlistLabel(a).localeCompare(playlistLabel(b)));
+  else if (sortMode === "channels") list.sort((a, b) =>
+    (parseInt(b["Canais / Entradas"], 10) || 0) - (parseInt(a["Canais / Entradas"], 10) || 0));
   $("#playlist-count").textContent = list.length.toLocaleString("pt-PT");
   const ul = $("#playlist-list"); ul.innerHTML = "";
+  const frag = document.createDocumentFragment();
   for (const p of list.slice(0, playlistShown)) {
     const li = document.createElement("li");
     const fta = /Pública|FTA|Oficial/i.test(p["Nível de Confiança"] || "");
@@ -388,8 +397,9 @@ function renderPlaylists() {
        </div>`;
     li.querySelector("[data-open]").onclick = () => loadPlaylist(p.URL, "#" + p["#"] + " · " + playlistLabel(p));
     li.querySelector("[data-copy]").onclick = (e) => copyText(p.URL, e.target);
-    ul.appendChild(li);
+    frag.appendChild(li);
   }
+  ul.appendChild(frag);
   $("#more-playlists").hidden = list.length <= playlistShown;
 }
 async function copyText(text, btn) {
@@ -554,12 +564,13 @@ function renderChannels() {
   const list = filteredChannels();
   $("#channel-count").textContent = list.length.toLocaleString("pt-PT");
   const ul = $("#channel-list"); ul.innerHTML = "";
+  const frag = document.createDocumentFragment();
   for (const c of list.slice(0, channelShown)) {
     const li = document.createElement("li");
     if (c.url === currentStream) li.className = "playing";
     li.innerHTML =
       (c.logo && isHttp(c.logo)
-        ? `<img src="${esc(c.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=no-logo>${esc(initials(c.name))}</span>'">`
+        ? `<img src="${esc(c.logo)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.outerHTML='<span class=no-logo>${esc(initials(c.name))}</span>'">`
         : `<span class="no-logo">${esc(initials(c.name))}</span>`) +
       `<div><div class="ch-name">${esc(c.name)}</div>
        <div class="ch-meta">${esc(c.group || t("no_group"))} · ${c.url.startsWith("https:") ? "HTTPS" : "HTTP"}</div></div>
@@ -571,13 +582,47 @@ function renderChannels() {
       localStorage.setItem("gitchannels-favs", JSON.stringify([...favs]));
       renderChannels();
     };
-    ul.appendChild(li);
+    frag.appendChild(li);
   }
+  ul.appendChild(frag);
   $("#more-channels").hidden = list.length <= channelShown;
 }
 
 /* ---------- Player ---------- */
+/* Histórico de canais recentes (persistente no navegador) */
+let recents = [];
+try { recents = JSON.parse(localStorage.getItem("gitchannels-recent") || "[]"); } catch { recents = []; }
+function renderRecents() {
+  const panel = $("#recent-panel"), box = $("#recent-list");
+  if (!panel || !box) return;
+  panel.hidden = !recents.length;
+  box.innerHTML = "";
+  const frag = document.createDocumentFragment();
+  for (const c of recents) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "recent-chip"; b.textContent = c.name; b.title = c.name;
+    b.onclick = () => { playChannel(c); $("#player-card").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    frag.appendChild(b);
+  }
+  box.appendChild(frag);
+}
+function pushRecent(c) {
+  recents = [{ name: c.name, url: c.url, group: c.group || "", logo: c.logo || "" },
+             ...recents.filter(r => r.url !== c.url)].slice(0, 12);
+  try { localStorage.setItem("gitchannels-recent", JSON.stringify(recents)); } catch { /* ignora */ }
+  renderRecents();
+}
+/* Alternância rápida entre canais (botões e setas do teclado) */
+function zap(dir) {
+  const list = channels.length ? filteredChannels() : recents;
+  if (!list.length) return;
+  let i = list.findIndex(c => c.url === currentStream);
+  i = i < 0 ? 0 : (i + dir + list.length) % list.length;
+  playAttempts = 0;
+  playChannel(list[i]);
+}
 function playChannel(c) {
+  pushRecent(c);
   $("#now-title").textContent = c.name;
   $("#now-sub").textContent = c.url;
   playStream(c.url, c.name);
@@ -734,6 +779,18 @@ $("#group-filter").addEventListener("change", renderChannels);
 $("#only-https").addEventListener("change", renderChannels);
 $("#only-favs").addEventListener("change", renderChannels);
 $("#more-channels").addEventListener("click", () => { channelShown += 200; renderChannels(); });
+$("#zap-prev").addEventListener("click", () => zap(-1));
+$("#zap-next").addEventListener("click", () => zap(1));
+$("#recent-clear").addEventListener("click", () => {
+  recents = []; localStorage.removeItem("gitchannels-recent"); renderRecents();
+});
+$("#playlist-sort").addEventListener("change", () => { playlistShown = 60; renderPlaylists(); });
+document.addEventListener("keydown", (e) => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") zap(1);
+  else if (e.key === "ArrowLeft") zap(-1);
+});
+renderRecents();
 $("#copy-stream").addEventListener("click", (e) => copyText(currentStream, e.target));
 
 /* Player encolhe quando fica preso ao topo a deslizar pelos canais */
