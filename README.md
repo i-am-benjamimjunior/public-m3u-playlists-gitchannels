@@ -20,13 +20,19 @@ geográfica podem não tocar no navegador.
 - `data/aprovados_geral.csv` — todos os links aprovados, com origem,
   categoria, número de entradas e nível de confiança registados no teste.
 - `data/aprovados_geral.txt` — os mesmos links, um por linha.
-- `data/lusofonos_africa.csv` / `.txt` — subconjunto lusófono/África (239)
-- `data/ingles_africa.csv` / `.txt` — subconjunto inglês/África (234)
-- `data/espanol.csv` / `.txt` — subconjunto espanhol (473)
-- `data/francais_afrique.csv` / `.txt` — subconjunto francês/África (84)
-  (239 links).
+- `data/lusofonos_africa.csv` / `.txt` — subconjunto lusófono/África (69)
+- `data/ingles_africa.csv` / `.txt` — subconjunto inglês/África (71)
+- `data/espanol.csv` / `.txt` — subconjunto espanhol (98)
+- `data/francais_afrique.csv` / `.txt` — subconjunto francês/África (26).
 - `data/outros_repositorios.csv` / `.txt` — subconjunto fora do iptv-org
-  (1486 links).
+  (851 links).
+- `data/aprovados_site.csv` / `.txt` — catálogo atual do site (1534 playlists,
+  numeradas de 1 a 1534 sem buracos, após a limpeza de 2026-12-25: funil de
+  duplicadas/fracas + verificação de saúde semanal no GitHub Actions).
+- `data/eliminadas.csv` — 4466 playlists arquivadas nessa limpeza,
+  com o motivo de cada uma (reversível; o arquivo completo das 6.611
+  originais sai no Excel do site).
+- `data/saude.json` — resultado da última verificação de saúde.
 - `data/fontes.csv` — contagem de links por repositório/origem.
 
 ## Aviso importante
