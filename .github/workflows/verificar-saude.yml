@@ -1,0 +1,76 @@
+# Verificação de saúde das playlists candidatas.
+# Quem contacta playlists/streams são só os runners do GitHub.
+# Lê data/candidatas.csv (ou, se faltar, data/aprovados_site.csv + funil
+# dentro do script) e escreve data/saude.json, commitado de volta pelo bot.
+name: Verificar saúde das playlists
+
+on:
+  workflow_dispatch:
+    inputs:
+      limite:
+        description: "Testar só as primeiras N playlists (0 = todas). Com limite, não faz commit."
+        type: string
+        default: "0"
+  schedule:
+    # Semanal: segunda-feira 04:17 UTC (05:17 em Luanda).
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verificar-saude
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    # Generoso mas limitado: 1608 playlists x (1 + até 5 canais x até 3
+    # pedidos), 24 workers, timeouts de 7-8s. O script tem prazo interno
+    # de 80 min e escreve o JSON mesmo se não acabar tudo.
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Unit checks (sem rede)
+        run: python3 scripts/verificar_saude.py --dry-run
+
+      - name: Verificar saúde
+        env:
+          PYTHONUNBUFFERED: "1"
+          LIMITE: ${{ inputs.limite || '0' }}
+        run: |
+          python3 scripts/verificar_saude.py \
+            --limite "$LIMITE" \
+            --workers 24 \
+            --timeout-playlist 8 \
+            --timeout-canal 7 \
+            --prazo-minutos 80
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("data/saude.json", encoding="utf-8"))
+          r = d["resumo"]
+          print("## Saúde das playlists")
+          print(f"- Gerado em: {d['gerado_em']} (fonte: {d['fonte']}, parcial: {d['parcial']})")
+          print(f"- Total: {r['total']} · fica: {r['fica']} · arquivar: {r['arquivar']} · incerta: {r['incerta']} · não testadas: {r['nao_testadas']}")
+          print(f"- Canais amostrados: {r['canais']}")
+          PY
+
+      - name: Commit data/saude.json
+        # Só em corridas completas (schedule ou dispatch sem limite),
+        # para uma corrida de teste nunca sobrescrever o resultado real.
+        if: ${{ (inputs.limite || '0') == '0' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/saude.json
+          if git diff --cached --quiet; then
+            echo "data/saude.json sem alterações; nada a commitar."
+            exit 0
+          fi
+          git commit -m "chore: verificação de saúde das playlists [skip ci]"
+          git push
