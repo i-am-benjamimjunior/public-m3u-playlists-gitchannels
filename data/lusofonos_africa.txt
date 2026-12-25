@@ -181,8 +181,6 @@ https://iptv-org.github.io/iptv/locales/en/countries/cv.m3u
 https://iptv-org.github.io/iptv/locales/en/languages/kmz.m3u
 https://iptv-org.github.io/iptv/locales/en/sources/cv.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/br-am.m3u
-https://iptv-org.github.io/iptv/locales/en/subdivisions/br-ma.m3u
-https://iptv-org.github.io/iptv/locales/en/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/br-to.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brsao.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/casbr.m3u
@@ -191,12 +189,8 @@ https://iptv-org.github.io/iptv/locales/es/countries/cv.m3u
 https://iptv-org.github.io/iptv/locales/es/languages/kmz.m3u
 https://iptv-org.github.io/iptv/locales/es/sources/cv.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/br-am.m3u
-https://iptv-org.github.io/iptv/locales/es/subdivisions/br-ma.m3u
-https://iptv-org.github.io/iptv/locales/es/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/br-to.m3u
 https://iptv-org.github.io/iptv/raw/cv.m3u
 https://iptv-org.github.io/iptv/sources/cv.m3u
 https://iptv-org.github.io/iptv/subdivisions/br-am.m3u
-https://iptv-org.github.io/iptv/subdivisions/br-ma.m3u
-https://iptv-org.github.io/iptv/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/subdivisions/br-to.m3u

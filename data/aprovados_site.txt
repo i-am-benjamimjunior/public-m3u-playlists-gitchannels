@@ -2365,7 +2365,6 @@ https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/id-ji.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/jm.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/jp.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/lk.m3u
-https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/mm.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/sg.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/tt.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/us-mn.m3u
@@ -4250,9 +4249,6 @@ https://iptv-org.github.io/iptv/cities/brcba.m3u
 https://iptv-org.github.io/iptv/cities/brbac.m3u
 https://iptv-org.github.io/iptv/cities/briig.m3u
 https://iptv-org.github.io/iptv/cities/brgus.m3u
-https://iptv-org.github.io/iptv/cities/brcas.m3u
-https://iptv-org.github.io/iptv/cities/brcdi.m3u
-https://iptv-org.github.io/iptv/cities/brcxs.m3u
 https://iptv-org.github.io/iptv/cities/bripn.m3u
 https://iptv-org.github.io/iptv/cities/brnfu.m3u
 https://iptv-org.github.io/iptv/cities/brfor.m3u
@@ -4266,8 +4262,6 @@ https://iptv-org.github.io/iptv/cities/brprx.m3u
 https://iptv-org.github.io/iptv/cities/brpoa.m3u
 https://iptv-org.github.io/iptv/cities/brroo.m3u
 https://iptv-org.github.io/iptv/cities/brsao.m3u
-https://iptv-org.github.io/iptv/cities/brrio.m3u
-https://iptv-org.github.io/iptv/cities/brsms.m3u
 https://iptv-org.github.io/iptv/cities/brudi.m3u
 https://iptv-org.github.io/iptv/cities/brszo.m3u
 https://iptv-org.github.io/iptv/cities/cacha.m3u
@@ -4671,7 +4665,6 @@ https://iptv-org.github.io/iptv/locales/en/cities/braru.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/bocbb.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/boalt.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brcba.m3u
-https://iptv-org.github.io/iptv/locales/en/cities/brcxs.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brfor.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brgus.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/briig.m3u
@@ -4683,10 +4676,8 @@ https://iptv-org.github.io/iptv/locales/en/cities/brpfo.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brpmi.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brpoa.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brroo.m3u
-https://iptv-org.github.io/iptv/locales/en/cities/brrio.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brsao.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brudi.m3u
-https://iptv-org.github.io/iptv/locales/en/cities/brsms.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/cacal.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/cacha.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/cahal.m3u
@@ -4786,8 +4777,6 @@ https://iptv-org.github.io/iptv/locales/en/cities/idjog.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/idpwl.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/idser.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/idskt.m3u
-https://iptv-org.github.io/iptv/locales/en/cities/brcdi.m3u
-https://iptv-org.github.io/iptv/locales/en/cities/brcas.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brcfo.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/idtlu.m3u
 https://iptv-org.github.io/iptv/locales/en/cities/brmrc.m3u
@@ -5114,8 +5103,6 @@ https://iptv-org.github.io/iptv/locales/en/subdivisions/be-vlg.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/br-am.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/bo-c.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/bo-o.m3u
-https://iptv-org.github.io/iptv/locales/en/subdivisions/br-ma.m3u
-https://iptv-org.github.io/iptv/locales/en/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/br-to.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-ns.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-nt.m3u
@@ -5265,13 +5252,10 @@ https://iptv-org.github.io/iptv/locales/es/cities/braru.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brbac.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brarw.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/boalt.m3u
-https://iptv-org.github.io/iptv/locales/es/cities/brcas.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brcba.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brcfo.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/briig.m3u
-https://iptv-org.github.io/iptv/locales/es/cities/brcdi.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brgus.m3u
-https://iptv-org.github.io/iptv/locales/es/cities/brcxs.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brfor.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brjpa.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/bripn.m3u
@@ -5282,11 +5266,9 @@ https://iptv-org.github.io/iptv/locales/es/cities/brnfu.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brpoa.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brpmi.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brprx.m3u
-https://iptv-org.github.io/iptv/locales/es/cities/brrio.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brroo.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brszo.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brsao.m3u
-https://iptv-org.github.io/iptv/locales/es/cities/brsms.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/cacal.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/brudi.m3u
 https://iptv-org.github.io/iptv/locales/es/cities/cacha.m3u
@@ -5706,9 +5688,7 @@ https://iptv-org.github.io/iptv/locales/es/subdivisions/be-van.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/be-vlg.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/bo-c.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/br-am.m3u
-https://iptv-org.github.io/iptv/locales/es/subdivisions/br-ma.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/bo-o.m3u
-https://iptv-org.github.io/iptv/locales/es/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/br-to.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-ns.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-nt.m3u
@@ -5890,9 +5870,7 @@ https://iptv-org.github.io/iptv/subdivisions/be-vlg.m3u
 https://iptv-org.github.io/iptv/subdivisions/be-van.m3u
 https://iptv-org.github.io/iptv/subdivisions/bo-c.m3u
 https://iptv-org.github.io/iptv/subdivisions/br-am.m3u
-https://iptv-org.github.io/iptv/subdivisions/br-ma.m3u
 https://iptv-org.github.io/iptv/subdivisions/bo-o.m3u
-https://iptv-org.github.io/iptv/subdivisions/br-pa.m3u
 https://iptv-org.github.io/iptv/subdivisions/br-to.m3u
 https://iptv-org.github.io/iptv/subdivisions/ca-ns.m3u
 https://iptv-org.github.io/iptv/subdivisions/ca-nt.m3u

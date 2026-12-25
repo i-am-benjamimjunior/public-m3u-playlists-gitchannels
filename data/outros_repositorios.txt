@@ -759,7 +759,6 @@ https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/id-ji.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/jm.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/jp.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/lk.m3u
-https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/mm.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/sg.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/tt.m3u
 https://raw.githubusercontent.com/Romaxa55/world_ip_tv/master/output/us-mn.m3u
