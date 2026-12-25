@@ -454,7 +454,9 @@ function cleanChannelName(name) {
   return n.length > 120 ? n.slice(0, 117) + "…" : n;
 }
 function plausibleStreamLine(line) {
-  if (!line || line.length > 2048 || /[\s<>\u0000-\u001f\u007f\ufffd]/.test(line)) return false;
+  // URLs com token (ex.: Pluto TV, ~2.800 caracteres) são legítimas:
+  // o tecto existe só contra linhas de lixo, não contra tokens longos.
+  if (!line || line.length > 16384 || /[\s<>\u0000-\u001f\u007f\ufffd]/.test(line)) return false;
   if (/^https?:\/\//i.test(line)) return true;
   return /\.(m3u8|m3u|mp4|m4v|mp3|aac|ts|mpd)(\?|#|$)/i.test(line);
 }
