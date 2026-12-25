@@ -15,9 +15,9 @@ const I18N = {
 pt:{nav_suggestions:"Sugestões",nav_downloads:"Baixar",tab_playlists:"Playlists",kicker:"Guia de playlists públicas",kicker_lists:"listas testadas",
 h1:"Escolhe uma playlist.<br>Carrega play.",
 lede:"Procura no índice, abre a lista e assiste aos canais aqui mesmo. Se já tens um link M3U, cola-o e testa em segundos.",
-search_ph:"Procurar playlist — nome, país, categoria ou número… (ex.: angola, desporto, 1234)",search_hint:"Não sabes o nome? Cada playlist tem um número de 1 a 6.611 — procura só pelo número, ex.: 1234 ou #1234.",dl_title:"Baixar as listas",dl_sub:"O índice completo das 6.611 playlists, para abrires no Excel ou guardares. Os números das playlists são os mesmos da procura.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre no Excel)",dl_txt:"TXT — só os links",dl_luso:"CSV — português & África",dl_generating:"A gerar o Excel…",dl_fail:"Não consegui gerar/baixar agora. Tenta o CSV ou o repositório no rodapé.",
+search_ph:"Procurar playlist — nome, país, categoria ou número… (ex.: angola, desporto, 1234)",search_hint:"Não sabes o nome? Cada playlist mantém o número original (1 a 6.611) — procura só pelo número, ex.: 1234. Os números que faltam foram arquivados no Excel por não tocarem no navegador.",dl_title:"Baixar as listas",dl_sub:"No site ficam as 6.022 playlists que tocam no navegador. O Excel é o arquivo completo das 6.611 originais, incluindo as 589 arquivadas e o motivo de cada uma.",dl_excel:"Excel (.xlsx) — arquivo completo (6.611)",dl_csv:"CSV — as do site (6.022)",dl_txt:"TXT — só os links",dl_luso:"CSV — português & África",dl_generating:"A gerar o Excel…",dl_fail:"Não consegui gerar/baixar agora. Tenta o CSV ou o repositório no rodapé.",
 advanced:"Pesquisa avançada",advanced_close:"Fechar pesquisa avançada",show:"Mostrar:",
-f_luso:"Em português & África",f_all:"Todas as 6.611",f_fta:"Públicas / FTA / Oficiais",f_others:"Outros repositórios",f_playable:"Tocam no navegador",title_playable:"Playlists que tocam no navegador",tag_no_https:"Sem HTTPS · só VLC",tag_huge:"Muito grande",
+f_luso:"Em português & África",f_all:"Todas as 6.022",f_fta:"Públicas / FTA / Oficiais",f_others:"Outros repositórios",f_playable:"Tocam no navegador",title_playable:"Playlists que tocam no navegador",tag_no_https:"Sem HTTPS · só VLC",tag_huge:"Muito grande",
 advanced_note:"Dentro de uma playlist aberta, a pesquisa avançada também mostra os filtros de canais: grupo, só HTTPS e favoritos.",
 paste_ph:"Ou cola aqui o link de uma playlist .m3u / .m3u8…",test_btn:"Testar e assistir",
 sug_title:"Sugestões em português",sug_sub:"Listas por país do projeto iptv-org. Um clique abre os canais e começa a tocar.",
@@ -65,9 +65,9 @@ q_safari:"Neste navegador (Safari/iPhone) a qualidade é automática e não pode
 en:{nav_suggestions:"Suggestions",nav_downloads:"Download",tab_playlists:"Playlists",kicker:"Guide to public playlists",kicker_lists:"tested lists",
 h1:"Pick a playlist.<br>Press play.",
 lede:"Search the index, open a list and watch the channels right here. Already have an M3U link? Paste it and test it in seconds.",
-search_ph:"Search playlists — name, country, category or number… (e.g. angola, sports, 1234)",search_hint:"Don't know the name? Every playlist has a number from 1 to 6,611 — search by number alone, e.g. 1234 or #1234.",dl_title:"Download the lists",dl_sub:"The full index of 6,611 playlists, to open in Excel or keep. Playlist numbers match the search.",dl_excel:"Excel (.xlsx) — all",dl_csv:"CSV — all (opens in Excel)",dl_txt:"TXT — links only",dl_luso:"CSV — Portuguese & Africa",dl_generating:"Generating Excel…",dl_fail:"Could not generate/download now. Try the CSV or the repository in the footer.",
+search_ph:"Search playlists — name, country, category or number… (e.g. angola, sports, 1234)",search_hint:"Don't know the name? Every playlist keeps its original number (1 to 6,611) — search by number alone, e.g. 1234. Missing numbers were archived in the Excel file for not playing in the browser.",dl_title:"Download the lists",dl_sub:"The site keeps the 6,022 playlists that play in the browser. The Excel file is the complete archive of the original 6,611, including the 589 archived ones and why.",dl_excel:"Excel (.xlsx) — complete archive (6,611)",dl_csv:"CSV — site playlists (6,022)",dl_txt:"TXT — links only",dl_luso:"CSV — Portuguese & Africa",dl_generating:"Generating Excel…",dl_fail:"Could not generate/download now. Try the CSV or the repository in the footer.",
 advanced:"Advanced search",advanced_close:"Close advanced search",show:"Show:",
-f_luso:"English & Africa",f_all:"All 6,611",f_fta:"Public / FTA / Official",f_others:"Other repositories",f_playable:"Play in the browser",title_playable:"Playlists that play in the browser",tag_no_https:"No HTTPS · VLC only",tag_huge:"Very large",
+f_luso:"English & Africa",f_all:"All 6,022",f_fta:"Public / FTA / Official",f_others:"Other repositories",f_playable:"Play in the browser",title_playable:"Playlists that play in the browser",tag_no_https:"No HTTPS · VLC only",tag_huge:"Very large",
 advanced_note:"Inside an open playlist, advanced search also shows the channel filters: group, HTTPS only and favorites.",
 paste_ph:"Or paste a .m3u / .m3u8 playlist link here…",test_btn:"Test and watch",
 sug_title:"Suggestions in English",sug_sub:"Country lists from the iptv-org project. One click opens the channels and starts playing.",
@@ -115,9 +115,9 @@ q_safari:"In this browser (Safari/iPhone) quality is automatic and cannot be fix
 es:{nav_suggestions:"Sugerencias",nav_downloads:"Descargar",tab_playlists:"Playlists",kicker:"Guía de playlists públicas",kicker_lists:"listas probadas",
 h1:"Elige una playlist.<br>Pulsa play.",
 lede:"Busca en el índice, abre una lista y mira los canales aquí mismo. Si ya tienes un enlace M3U, pégalo y pruébalo en segundos.",
-search_ph:"Buscar playlist — nombre, país, categoría o número… (ej.: angola, deporte, 1234)",search_hint:"¿No sabes el nombre? Cada playlist tiene un número del 1 al 6.611 — busca solo por el número, ej.: 1234 o #1234.",dl_title:"Descargar las listas",dl_sub:"El índice completo de las 6.611 playlists, para abrir en Excel o guardar. Los números coinciden con la búsqueda.",dl_excel:"Excel (.xlsx) — todas",dl_csv:"CSV — todas (abre en Excel)",dl_txt:"TXT — solo los enlaces",dl_luso:"CSV — portugués y África",dl_generating:"Generando el Excel…",dl_fail:"No pude generar/descargar ahora. Prueba el CSV o el repositorio del pie.",
+search_ph:"Buscar playlist — nombre, país, categoría o número… (ej.: angola, deporte, 1234)",search_hint:"¿No sabes el nombre? Cada playlist mantiene su número original (1 al 6.611) — busca solo por el número, ej.: 1234. Los números que faltan se archivaron en el Excel por no reproducirse en el navegador.",dl_title:"Descargar las listas",dl_sub:"En el sitio quedan las 6.022 playlists que se reproducen en el navegador. El Excel es el archivo completo de las 6.611 originales, incluidas las 589 archivadas y su motivo.",dl_excel:"Excel (.xlsx) — archivo completo (6.611)",dl_csv:"CSV — las del sitio (6.022)",dl_txt:"TXT — solo los enlaces",dl_luso:"CSV — portugués y África",dl_generating:"Generando el Excel…",dl_fail:"No pude generar/descargar ahora. Prueba el CSV o el repositorio del pie.",
 advanced:"Búsqueda avanzada",advanced_close:"Cerrar búsqueda avanzada",show:"Mostrar:",
-f_luso:"En español",f_all:"Todas las 6.611",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",f_playable:"Se reproducen en el navegador",title_playable:"Playlists que se reproducen en el navegador",tag_no_https:"Sin HTTPS · solo VLC",tag_huge:"Muy grande",
+f_luso:"En español",f_all:"Todas las 6.022",f_fta:"Públicas / FTA / Oficiales",f_others:"Otros repositorios",f_playable:"Se reproducen en el navegador",title_playable:"Playlists que se reproducen en el navegador",tag_no_https:"Sin HTTPS · solo VLC",tag_huge:"Muy grande",
 advanced_note:"Dentro de una playlist abierta, la búsqueda avanzada también muestra los filtros de canales: grupo, solo HTTPS y favoritos.",
 paste_ph:"O pega aquí el enlace de una playlist .m3u / .m3u8…",test_btn:"Probar y ver",
 sug_title:"Sugerencias en español",sug_sub:"Listas por país del proyecto iptv-org. Un clic abre los canales y empieza a reproducir.",
@@ -165,9 +165,9 @@ q_safari:"En este navegador (Safari/iPhone) la calidad es automática y no puede
 fr:{nav_suggestions:"Suggestions",nav_downloads:"Télécharger",tab_playlists:"Playlists",kicker:"Guide des playlists publiques",kicker_lists:"listes testées",
 h1:"Choisissez une playlist.<br>Appuyez sur play.",
 lede:"Cherchez dans l'index, ouvrez une liste et regardez les chaînes ici même. Vous avez déjà un lien M3U ? Collez-le et testez-le en quelques secondes.",
-search_ph:"Chercher une playlist — nom, pays, catégorie ou numéro… (ex. : angola, sport, 1234)",search_hint:"Vous ne connaissez pas le nom ? Chaque playlist a un numéro de 1 à 6 611 — cherchez par numéro, ex. : 1234 ou #1234.",dl_title:"Télécharger les listes",dl_sub:"L’index complet des 6 611 playlists, à ouvrir dans Excel ou à conserver. Les numéros correspondent à la recherche.",dl_excel:"Excel (.xlsx) — toutes",dl_csv:"CSV — toutes (s’ouvre dans Excel)",dl_txt:"TXT — liens seulement",dl_luso:"CSV — portugais & Afrique",dl_generating:"Génération de l’Excel…",dl_fail:"Impossible de générer/télécharger pour le moment. Essayez le CSV ou le dépôt en bas de page.",
+search_ph:"Chercher une playlist — nom, pays, catégorie ou numéro… (ex. : angola, sport, 1234)",search_hint:"Vous ne connaissez pas le nom ? Chaque playlist garde son numéro d’origine (1 à 6 611) — cherchez par numéro, ex. : 1234. Les numéros manquants sont archivés dans l’Excel car illisibles dans le navigateur.",dl_title:"Télécharger les listes",dl_sub:"Le site garde les 6 022 playlists lisibles dans le navigateur. L’Excel est l’archive complète des 6 611 d’origine, dont les 589 archivées et leur motif.",dl_excel:"Excel (.xlsx) — archive complète (6 611)",dl_csv:"CSV — celles du site (6 022)",dl_txt:"TXT — liens seulement",dl_luso:"CSV — portugais & Afrique",dl_generating:"Génération de l’Excel…",dl_fail:"Impossible de générer/télécharger pour le moment. Essayez le CSV ou le dépôt en bas de page.",
 advanced:"Recherche avancée",advanced_close:"Fermer la recherche avancée",show:"Afficher :",
-f_luso:"En français & Afrique",f_all:"Toutes les 6 611",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",f_playable:"Lisibles dans le navigateur",title_playable:"Playlists lisibles dans le navigateur",tag_no_https:"Sans HTTPS · VLC seulement",tag_huge:"Très grande",
+f_luso:"En français & Afrique",f_all:"Toutes les 6 022",f_fta:"Publiques / FTA / Officielles",f_others:"Autres dépôts",f_playable:"Lisibles dans le navigateur",title_playable:"Playlists lisibles dans le navigateur",tag_no_https:"Sans HTTPS · VLC seulement",tag_huge:"Très grande",
 advanced_note:"Dans une playlist ouverte, la recherche avancée affiche aussi les filtres de chaînes : groupe, HTTPS uniquement et favoris.",
 paste_ph:"Ou collez ici le lien d'une playlist .m3u / .m3u8…",test_btn:"Tester et regarder",
 sug_title:"Suggestions en français",sug_sub:"Listes par pays du projet iptv-org. Un clic ouvre les chaînes et lance la lecture.",
@@ -319,7 +319,7 @@ function parseCSV(text) {
 async function loadIndex() {
   try {
     const [geral, luso, out] = await Promise.all([
-      fetch(RAW + "aprovados_geral.csv").then(r => r.text()),
+      fetch(RAW + "aprovados_site.csv").then(r => r.text()),
       fetch(RAW + "lusofonos_africa.csv").then(r => r.text()),
       fetch(RAW + "outros_repositorios.csv").then(r => r.text()),
     ]);
@@ -869,22 +869,34 @@ async function downloadFile(url, filename) {
 }
 document.querySelectorAll("[data-download]").forEach(b =>
   b.addEventListener("click", () => downloadFile(RAW + b.dataset.download, b.dataset.download)));
+
+/* Excel = arquivo completo: as 6.611 originais, com estado e motivo do arquivo.
+   Gerado no navegador a partir do CSV completo guardado no repositório. */
 $("#dl-excel").addEventListener("click", async (e) => {
   const btn = e.currentTarget, original = btn.textContent;
   btn.disabled = true; btn.textContent = t("dl_generating");
   try {
-    if (!playlists.length) await loadIndex();
+    const all = parseCSV(await (await fetch(RAW + "aprovados_geral.csv")).text());
+    const withState = all.map(r => {
+      const reasons = [];
+      if (!((parseFloat(r["Streams HTTPS"]) || 0) > 0)) reasons.push("Sem canais HTTPS (não toca no navegador)");
+      if ((parseFloat(r["Tamanho (KB)"]) || 0) > 6000) reasons.push("Playlist muito grande (>6 MB)");
+      return { ...r, Estado: reasons.length ? "Arquivada" : "No site", "Motivo do arquivo": reasons.join("; ") };
+    });
     if (!window.XLSX) await new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
-      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+      sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
     });
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(playlists), "Todas (6611)");
-    for (const [code, name] of [["pt","Português & África"],["en","English & Africa"],["es","Español"],["fr","Français & Afrique"]])
-      XLSX.utils.book_append_sheet(wb,
-        XLSX.utils.json_to_sheet(playlists.filter(p => inLangSubset(p, code))), name);
-    XLSX.writeFile(wb, "gitchannels-playlists.xlsx", { compression: true });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(withState), `Todas (${withState.length})`);
+    XLSX.utils.book_append_sheet(wb,
+      XLSX.utils.json_to_sheet(withState.filter(r => r.Estado === "Arquivada")),
+      `Arquivadas (${withState.filter(r => r.Estado === "Arquivada").length})`);
+    XLSX.utils.book_append_sheet(wb,
+      XLSX.utils.json_to_sheet(withState.filter(r => r.Estado === "No site")),
+      `No site (${withState.filter(r => r.Estado === "No site").length})`);
+    XLSX.writeFile(wb, "gitchannels-arquivo-completo.xlsx", { compression: true });
   } catch (err) { alert(t("dl_fail")); }
   btn.disabled = false; btn.textContent = original;
 });

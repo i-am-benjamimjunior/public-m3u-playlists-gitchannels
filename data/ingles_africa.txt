@@ -203,7 +203,6 @@ https://iptv-org.github.io/iptv/locales/en/subdivisions/au-act.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/au-vic.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/au-tas.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-ns.m3u
-https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-nu.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-nt.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/ca-pe.m3u
 https://iptv-org.github.io/iptv/locales/en/subdivisions/us-id.m3u
@@ -215,7 +214,6 @@ https://iptv-org.github.io/iptv/locales/es/subdivisions/au-tas.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/au-vic.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/au-nt.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-ns.m3u
-https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-nu.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-nt.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/ca-pe.m3u
 https://iptv-org.github.io/iptv/locales/es/subdivisions/us-id.m3u
@@ -226,7 +224,6 @@ https://iptv-org.github.io/iptv/subdivisions/au-nt.m3u
 https://iptv-org.github.io/iptv/subdivisions/au-tas.m3u
 https://iptv-org.github.io/iptv/subdivisions/au-vic.m3u
 https://iptv-org.github.io/iptv/subdivisions/ca-ns.m3u
-https://iptv-org.github.io/iptv/subdivisions/ca-nu.m3u
 https://iptv-org.github.io/iptv/subdivisions/ca-nt.m3u
 https://iptv-org.github.io/iptv/subdivisions/ca-pe.m3u
 https://iptv-org.github.io/iptv/subdivisions/us-id.m3u
