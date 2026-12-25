@@ -409,3 +409,5 @@ img,video{max-width:100%}
 }
 
 .tag.warn-tag{color:var(--warn);border-color:var(--warn);font-weight:600}
+
+.channels-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
