@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bela Vista Restaurante River Club · Soyo</title>
+<meta name="description" content="Onde o Sabor Encontra a Tradição e o Requinte. Demonstração não oficial.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#111111;--paper:#fff;--soft:#f7f7f7;--mut:#6f6f6f;--line:#e4e4e4;--mid:#9a9a9a;--wa:#1faa55;--track-sig:.34em;--track-lab:.14em;--r-card:34px;--r-glass:20px;--r-pill:999px;--diag:21deg}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--soft);color:var(--ink);min-height:100svh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.maplines{position:fixed;inset:0;opacity:.5;pointer-events:none}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:18px 0 96px}
+.demo{margin:0 22px;font-size:11px;letter-spacing:var(--track-lab);text-transform:uppercase;color:var(--mut)}
+.demo b{color:var(--ink);font-weight:400}
+header{padding:26px 22px 6px;animation:rise .8s ease both}
+.kicker{font-size:11px;font-weight:300;letter-spacing:var(--track-sig);text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+h1{font-size:clamp(44px,13vw,64px);line-height:1.02;font-weight:400;letter-spacing:-.02em}
+h1 .thin{font-weight:300}
+.slogan{margin-top:14px;color:var(--mut);font-size:15px;font-weight:300;line-height:1.55;max-width:34ch}
+nav.tabs{display:flex;gap:26px;padding:26px 22px 4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;color:var(--mut);font:inherit;font-weight:300;font-size:15px;padding:6px 0 10px;cursor:pointer;position:relative;white-space:nowrap;text-decoration:none}
+.tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--ink);transform:skewX(calc(var(--diag) * -1));transition:width .35s ease}
+.tab[aria-current="true"]{color:var(--ink);font-weight:400}
+.tab[aria-current="true"]::after{width:26px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 22px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;flex:0 0 min(74vw,340px);border-radius:var(--r-card);overflow:hidden;position:relative;background:var(--paper);border:1px solid var(--line);box-shadow:0 24px 50px rgba(17,17,17,.14);animation:rise .8s ease both}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+.scene{display:block;width:100%;height:min(58svh,470px)}
+.shade{position:absolute;inset:auto 0 0 0;padding:70px 20px 18px;background:linear-gradient(transparent,rgba(255,255,255,.96) 52%)}
+.shade h2{font-size:27px;line-height:1.12;font-weight:300;letter-spacing:-.01em}
+.nums{display:flex;gap:22px;margin-top:12px}
+.nums div b{display:block;font-size:19px;font-weight:400}
+.nums div span{font-size:11px;color:var(--mut);letter-spacing:var(--track-lab);text-transform:uppercase}
+.pin{margin-top:12px;font-size:13px;font-weight:300;color:var(--mut)}
+.pin i{font-style:normal}
+.actions{display:flex;align-items:center;gap:12px;margin-top:16px}
+.circle{flex:0 0 52px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;text-decoration:none;box-shadow:0 10px 24px rgba(17,17,17,.28)}
+.pill{flex:1;display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);border-radius:var(--r-pill);padding:15px 18px;font-size:14px;font-weight:400;text-decoration:none}
+.pill em{font-style:normal;font-weight:300;letter-spacing:var(--track-lab)}
+.bar{height:3px;margin:16px 22px 0;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:12%;background:var(--ink);transition:width .2s ease}
+.hint{padding:12px 22px 0;color:var(--mut);font-size:13px;font-weight:300}
+.hint em{color:var(--ink);font-style:normal;letter-spacing:var(--track-lab)}
+.checkout{flex-basis:min(86vw,400px);padding:26px 20px 20px}
+.checkout .back{color:var(--mut);font-size:13px;font-weight:300;text-decoration:none}
+.checkout .back em{color:var(--ink);font-style:normal;letter-spacing:var(--track-lab)}
+.ring{width:190px;height:190px;margin:22px auto 6px;border-radius:50%;padding:7px;background:conic-gradient(from 210deg,var(--ink),var(--line),var(--mid),var(--ink));box-shadow:0 22px 44px rgba(17,17,17,.22)}
+.ring svg{width:100%;height:100%;border-radius:50%;display:block}
+.checkout h2{text-align:center;font-size:25px;font-weight:300;margin-top:16px}
+.checkout .sub{text-align:center;color:var(--mut);font-size:13px;font-weight:300;margin-top:6px;line-height:1.5}
+.glass{background:rgba(247,247,247,.82);border:1px solid var(--line);backdrop-filter:blur(12px);border-radius:var(--r-glass);padding:15px 16px;margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.glass b{font-size:15px;font-weight:400}.glass small{display:block;color:var(--mut);font-weight:300;margin-top:3px;line-height:1.45}
+.glass .price{font-size:17px;font-weight:400;white-space:nowrap}
+.book{margin-top:16px}
+.contacts p{color:var(--mut);font-size:14px;font-weight:300;line-height:1.75}
+.contacts a{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.72);color:var(--ink);border-radius:var(--r-pill);padding:10px 14px;font-size:13px;text-decoration:none}
+footer{padding:34px 22px 0;color:var(--mut);font-size:12px;font-weight:300;line-height:1.7}
+.wa{position:fixed;right:18px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 30px rgba(17,17,17,.28);z-index:5}
+.wa svg{width:29px;height:29px;fill:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dark .shade{background:linear-gradient(transparent,rgba(17,17,17,.96) 52%)}
+.dark .nums div span,.dark .pin{color:rgba(255,255,255,.72)}
+.dark .circle{background:#fff;color:var(--ink)}
+.dark .pill{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);color:#fff}
+.shade h2 b,.checkout h2 b{font-weight:400}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rail{scroll-snap-type:x proximity}}
+
+/* ===== ESPETÁCULO (só linguagem do logótipo) ===== */
+.intro{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transition:clip-path .65s cubic-bezier(.7,0,.2,1),opacity .65s}
+.intro.done{clip-path:polygon(0 0,100% 0,100% 0,0 18%);opacity:0;pointer-events:none}
+.intro svg{width:min(88vw,430px);height:auto;overflow:visible}
+.intro .draw{stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);animation:draw 1.15s cubic-bezier(.6,0,.2,1) forwards}
+.intro .d1{animation-delay:.05s}.intro .d2{animation-delay:.45s}.intro .d3{animation-delay:.62s}.intro .d4{animation-delay:.78s}
+.intro .fish{opacity:0;transform:translateX(-14px);animation:fishin .5s ease 1s forwards}
+.intro .word{opacity:0;transform:translateY(16px);animation:wordin .55s ease forwards}
+.intro .w1{animation-delay:.95s}.intro .w2{animation-delay:1.12s}
+.intro .slash{stroke-dasharray:397;stroke-dashoffset:397;animation:draw .45s ease .82s forwards}
+.intro .skip{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:11px;font-weight:300;letter-spacing:var(--track-sig);text-transform:uppercase;color:rgba(255,255,255,.55)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fishin{to{opacity:1;transform:none}}
+@keyframes wordin{to{opacity:1;transform:none}}
+/* cartões com vida: parallax de scroll + tilt 3D leve feito à mão (equivalente Atropos) */
+.rail{perspective:1100px}
+.card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(calc(1 - var(--p,0)*.045));opacity:calc(1 - var(--p,0)*.28);transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;will-change:transform,opacity}
+.card.tilting{transition:transform .08s linear,box-shadow .2s ease;box-shadow:calc(var(--ry,0)*-2.2px) 34px 64px rgba(17,17,17,.24)}
+.card .scene{transform:translate3d(calc(var(--px,0)*7px + var(--tx,0)*4px),calc(var(--ty,0)*5px),18px) scale(1.015);will-change:transform}
+.card .shade{transform:translate3d(calc(var(--px,0)*-10px + var(--tx,0)*-7px),calc(var(--ty,0)*-5px),34px)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(111deg,transparent 42%,rgba(255,255,255,.20) 50%,transparent 58%);transform:translateX(calc(var(--px,0)*130% + var(--tx,0)*45%))}
+.dark::after{background:linear-gradient(111deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%)}
+/* momento uau: losango 3D em CSS puro dentro do anel */
+.ring{perspective:700px}
+.dia3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:diaSpin 7s ease-in-out infinite}
+.dia3d svg{position:absolute;inset:0;backface-visibility:hidden}
+.dia3d svg.back{transform:rotateY(180deg)}
+@keyframes diaSpin{0%,18%{transform:rotateY(0)}50%,68%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+/* peixinhos dos cartões a nadar em traço */
+@keyframes swim{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}.dia3d{animation:none}.card{transform:none;opacity:1;transition:none}.card .scene,.card .shade{transform:none}}
+/* ===== FOTOS REAIS (moldura do logótipo, duotone preto/branco) =====
+   Sem foto na pasta fotos-bela-vista/, fica o desenho do logótipo.
+   Com foto, ela entra por cima em preto e branco, dentro da mesma moldura. */
+.photo{position:relative;height:min(58svh,470px);overflow:hidden;background:#fff}
+.card.dark .photo{background:var(--ink)}
+.photo .scene{position:absolute;inset:0;width:100%;height:100%}
+.photo img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease;filter:grayscale(1) contrast(1.08) brightness(1.03)}
+.photo.loaded img.real{opacity:1}
+.photo .duo{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease;background:linear-gradient(160deg,rgba(17,17,17,.28),transparent 45%,rgba(17,17,17,.34));mix-blend-mode:multiply}
+.photo.loaded .duo{opacity:1}
+.photo .slash{position:absolute;top:-12%;bottom:-12%;left:12%;width:2px;background:rgba(255,255,255,.85);transform:rotate(var(--diag));pointer-events:none;opacity:0;transition:opacity .7s ease}
+.photo.loaded .slash{opacity:.55}
+.photo .badge{position:absolute;top:16px;right:16px;width:34px;height:34px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;transform:rotate(45deg);pointer-events:none;opacity:0;transition:opacity .7s ease}
+.photo .badge i{font-style:normal;transform:rotate(-45deg)}
+.photo.loaded .badge{opacity:1}
+.ring{position:relative}
+.ring img.real{position:absolute;inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;object-fit:cover;opacity:0;transition:opacity .7s ease;filter:grayscale(1) contrast(1.08) brightness(1.03)}
+.ring.loaded img.real{opacity:1}
+@media (prefers-reduced-motion:reduce){.photo img.real,.photo .duo,.photo .slash,.photo .badge,.ring img.real{transition:none}}
+</style>
+<noscript><style>.intro{display:none}</style></noscript>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Motivo medido na imagem do logótipo (715×688): losango centrado em
+     (492,270), raio 176px; bandas brancas ~18px; peixinho em contorno
+     fino com 143×37px (41%×10% do losango), centrado em y+96px.
+     Convertido para viewBox 200 sem esticar x/y. -->
+<clipPath id="motif-clip"><path d="M100 2 L198 100 L100 198 L2 100Z"/></clipPath>
+<symbol id="motif" viewBox="0 0 200 200">
+<path d="M100 2 L198 100 L100 198 L2 100Z" fill="var(--m1,#111111)"/>
+<g clip-path="url(#motif-clip)" fill="none" stroke="var(--m2,#fff)" stroke-width="9" stroke-linecap="round">
+<path d="M29 116 C38 72 72 29 119 0"/>
+<path d="M85 -2 C124 27 155 66 163 114"/>
+<path d="M53 103 C82 128 143 127 200 101"/>
+<path d="M86 67 C101 98 100 149 85 199"/>
+</g>
+<g fill="none" stroke="var(--m2,#fff)" stroke-width="2.4" stroke-linecap="round">
+<path d="M60 152 C82 141 117 141 138 152 C117 163 82 163 60 152Z"/>
+<path d="M60 152 L53 146 M60 152 L53 158 M138 152 L147 144 M138 152 L148 159"/>
+</g>
+</symbol>
+<symbol id="motif-line" viewBox="0 0 200 200">
+<path d="M100 3 L197 100 L100 197 L3 100Z" fill="none" stroke="var(--m1,#111111)" stroke-width="2"/>
+<g clip-path="url(#motif-clip)" fill="none" stroke="var(--m1,#111111)" stroke-width="9" stroke-linecap="round">
+<path d="M29 116 C38 72 72 29 119 0"/>
+<path d="M85 -2 C124 27 155 66 163 114"/>
+<path d="M53 103 C82 128 143 127 200 101"/>
+<path d="M86 67 C101 98 100 149 85 199"/>
+</g>
+<g fill="none" stroke="var(--m1,#111111)" stroke-width="2.4" stroke-linecap="round">
+<path d="M60 152 C82 141 117 141 138 152 C117 163 82 163 60 152Z"/>
+<path d="M60 152 L53 146 M60 152 L53 158 M138 152 L147 144 M138 152 L148 159"/>
+</g>
+</symbol>
+</defs></svg>
+<div class="intro" id="intro" role="button" aria-label="Saltar introdução" tabindex="0">
+<svg viewBox="0 0 617 499" aria-hidden="true">
+<use href="#motif" x="265" y="0" width="352" height="352" style="--m1:#fff;--m2:#111111"/>
+<g fill="#fff" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-weight="300">
+<text class="word w1" x="0" y="333" font-size="155" textLength="169" lengthAdjust="spacingAndGlyphs">Be</text>
+<text class="word w1" x="230" y="333" font-size="155" textLength="74" lengthAdjust="spacingAndGlyphs">a</text>
+<text class="word w2" x="217" y="446" font-size="155" textLength="270" lengthAdjust="spacingAndGlyphs">ista</text>
+<text class="word w2" x="114" y="496" font-size="30" letter-spacing="7" textLength="380" lengthAdjust="spacingAndGlyphs">RESTAURANTE - RIVER CLUB</text>
+</g>
+<path class="slash" d="M104 344 L149 446 L249 178" fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="miter"/>
+</svg>
+<p class="skip">Toque para entrar</p>
+</div>
+
+<svg class="maplines" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 800"><g fill="none" stroke="var(--line)" stroke-width="1"><path d="M-20 150 C90 90 190 210 310 150 S440 230 450 200"/><path d="M-20 560 C100 490 210 620 330 540 S450 630 450 590"/><path d="M416 -20 L90 830"/><path d="M446 60 L150 830" opacity=".55"/></g></svg>
+<div class="wrap">
+<p class="demo"><b>Demonstração</b> para apresentação — não é o site oficial</p>
+<header>
+<p class="kicker">Bela Vista · Restaurante - River Club</p>
+<h1>Descubra<br><span class="thin">o Bela Vista</span></h1>
+<p class="slogan">Onde o Sabor Encontra a Tradição e o Requinte — cozinha angolana e internacional com vista para o rio, no Soyo.</p>
+</header>
+<nav class="tabs" aria-label="Secções">
+<a class="tab" href="#casa" data-i="0" aria-current="true">A casa</a>
+<a class="tab" href="#agenda" data-i="1">Agenda</a>
+<a class="tab" href="#promocoes" data-i="2">Promoções</a>
+<a class="tab" href="#visite" data-i="3">Visite</a>
+</nav>
+<main class="rail" id="rail" aria-label="Cartões do Bela Vista, deslize horizontalmente">
+<article class="card" id="casa">
+<div class="photo"><svg class="scene" viewBox="0 0 340 470" role="img" aria-label="Logótipo Bela Vista recriado com proporções medidas: o V de Vista atravessa a palavra Bela entre o e e o a, losango preto com peixinho">
+<rect width="340" height="470" fill="#fff"/>
+<g transform="translate(22 16) scale(.48)">
+<use href="#motif" x="265" y="0" width="352" height="352" style="--m1:#111111;--m2:#fff"/>
+<g fill="#111111" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-weight="300">
+<text x="0" y="333" font-size="155" textLength="169" lengthAdjust="spacingAndGlyphs">Be</text>
+<text x="230" y="333" font-size="155" textLength="74" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="217" y="446" font-size="155" textLength="270" lengthAdjust="spacingAndGlyphs">ista</text>
+<text x="114" y="496" font-size="30" letter-spacing="7" textLength="380" lengthAdjust="spacingAndGlyphs">RESTAURANTE - RIVER CLUB</text>
+</g>
+<path d="M104 344 L149 446 L249 178" fill="none" stroke="#111111" stroke-width="11" stroke-linejoin="miter"/>
+</g>
+<g fill="none" stroke="#111111" stroke-width="1.4" opacity=".55"><path d="M24 312 C90 290 150 332 216 310 S320 334 340 320"/><path d="M24 330 C90 308 150 350 216 328 S320 352 340 338"/></g>
+</svg><img class="real" data-photo src="fotos-bela-vista/01-casa-480.webp" srcset="fotos-bela-vista/01-casa-480.webp 480w, fotos-bela-vista/01-casa-800.webp 800w" sizes="(max-width:560px) 74vw, 340px" alt="Fotografia real do Bela Vista: esplanada com vista para o rio" loading="lazy" decoding="async" onload="this.parentNode.classList.add('loaded')" onerror="this.remove()"><span class="duo" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="badge" aria-hidden="true"><i>◆</i></span></div>
+<div class="shade">
+<h2>Vista para o rio,<br><b>sabor com tradição</b></h2>
+<div class="nums"><div><b data-count="4.2" data-dec="1" data-suffix=" ★">4,2 ★</b><span>28 avaliações</span></div><div><b data-count="1.4" data-dec="1" data-suffix=" mil">1,4 mil</b><span>seguidores</span></div><div><b data-count="7" data-dec="0" data-suffix=" dias">7 dias</b><span>por semana*</span></div></div>
+<p class="pin"><i>◆</i> Rua da Baixa da Cidade n.º 17, Soyo</p>
+<div class="actions"><a class="circle" href="#agenda" aria-label="Seguinte: agenda">→</a><a class="pill" href="https://wa.me/244921003838?text=Ol%C3%A1%20Bela%20Vista%2C%20quero%20reservar%20uma%20mesa.">Reservar mesa <em>&gt;&gt;&gt;</em></a></div>
+</div>
+</article>
+<article class="card dark" id="agenda">
+<div class="photo"><svg class="scene" viewBox="0 0 340 470" role="img" aria-label="Três losangos do logótipo em ritmo diagonal, um por noite da agenda">
+<rect width="340" height="470" fill="#111111"/>
+<path d="M221 18 L54 452" stroke="#fff" stroke-width="1.4" opacity=".35"/>
+<use href="#motif" x="27" y="13" width="130" height="130" style="--m1:#fff;--m2:#111111"/>
+<use href="#motif" x="183" y="103" width="130" height="130" style="--m1:#fff;--m2:#111111"/>
+<use href="#motif" x="27" y="193" width="130" height="130" style="--m1:#fff;--m2:#111111"/>
+<g fill="#fff" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"><text x="166" y="72" font-size="13" font-weight="300" letter-spacing="1.82">QUINTA</text><text x="166" y="96" font-size="19" font-weight="300">Karaokê dos Kambas</text><text x="34" y="162" font-size="13" font-weight="300" letter-spacing="1.82">SEXTA</text><text x="34" y="186" font-size="19" font-weight="300">Sextas Picantes</text><text x="166" y="252" font-size="13" font-weight="300" letter-spacing="1.82">SÁBADO</text><text x="166" y="276" font-size="19" font-weight="300">Sábados de Elite</text></g>
+<g fill="none" stroke="#fff" stroke-width="1.2" opacity=".4"><path d="M0 424 C70 404 130 440 200 420 S320 444 340 432"/></g>
+</svg><img class="real" data-photo src="fotos-bela-vista/02-noite-480.webp" srcset="fotos-bela-vista/02-noite-480.webp 480w, fotos-bela-vista/02-noite-800.webp 800w" sizes="(max-width:560px) 74vw, 340px" alt="Fotografia real de uma noite de música ao vivo no Bela Vista" loading="lazy" decoding="async" onload="this.parentNode.classList.add('loaded')" onerror="this.remove()"><span class="duo" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="badge" aria-hidden="true"><i>◆</i></span></div>
+<div class="shade">
+<h2>Noites do<br><b>Bela Vista</b></h2>
+<div class="nums"><div><b>Qui</b><span>Karaokê dos Kambas</span></div><div><b>Sex</b><span>Sextas Picantes</span></div><div><b>Sáb</b><span>Sábados de Elite</span></div></div>
+<p class="pin"><i>◆</i> Domingo: Musongue do Belão — semba e kizomba gratuitos*</p>
+<div class="actions"><a class="circle" href="#promocoes" aria-label="Seguinte: promoções">→</a><a class="pill" href="https://wa.me/244921003838?text=Ol%C3%A1%20Bela%20Vista%2C%20quero%20saber%20a%20programa%C3%A7%C3%A3o%20desta%20semana.">Confirmar agenda <em>&gt;&gt;&gt;</em></a></div>
+</div>
+</article>
+<article class="card checkout" id="promocoes">
+<a class="back" href="#agenda"><em>&lt;&lt;&lt;</em> deslize para voltar</a>
+<div class="ring"><div class="dia3d"><svg viewBox="0 0 200 200" role="img" aria-label="Detalhe ampliado do losango do logótipo com linhas curvas e peixinho"><rect width="200" height="200" fill="#fff"/><use href="#motif" x="20" y="20" width="160" height="160"/></svg><svg class="back" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="#111111"/><use href="#motif" x="20" y="20" width="160" height="160" style="--m1:#fff;--m2:#111111"/></svg></div><img class="real" data-photo src="fotos-bela-vista/03-prato-480.webp" srcset="fotos-bela-vista/03-prato-480.webp 480w, fotos-bela-vista/03-prato-800.webp 800w" sizes="190px" alt="Fotografia real de um prato do Bela Vista, peixe grelhado" loading="lazy" decoding="async" onload="this.parentNode.classList.add('loaded')" onerror="this.remove()"></div>
+<h2>Promoções <b>anunciadas</b></h2>
+<p class="sub">Publicadas na página oficial em datas anteriores — confirme os valores desta semana.</p>
+<div class="glass"><div><b>Happy Hour</b><small>Seg–sex · 17h–20h · cervejas e cocktails, petiscos com desconto</small></div><span class="price">500 Kz</span></div>
+<div class="glass"><div><b>Almoço executivo</b><small>Seg–sex · sopa, prato e bebida anunciados</small></div><span class="price">5.000 Kz</span></div>
+<div class="glass"><div><b>Sextas Picantes</b><small>Entrada gratuita anunciada · balde de 6 cervejas</small></div><span class="price">5.000 Kz</span></div>
+<div class="actions book"><a class="circle" href="#visite" aria-label="Seguinte: visite">→</a><a class="pill" href="https://wa.me/244921003838?text=Ol%C3%A1%20Bela%20Vista%2C%20quero%20confirmar%20as%20promo%C3%A7%C3%B5es%20desta%20semana.">Marcar agora <em>&gt;&gt;&gt;</em></a></div>
+</article>
+<article class="card" id="visite">
+<div class="photo"><svg class="scene" viewBox="0 0 340 470" role="img" aria-label="Fecho com o logótipo Bela Vista: o V de Vista atravessa a palavra Bela, losango em contorno fino com peixinho">
+<rect width="340" height="470" fill="#fff"/>
+<path d="M210 24 L48 446" stroke="#111111" stroke-width="1.4" opacity=".28"/>
+<use href="#motif-line" x="85" y="14" width="170" height="170"/>
+<g transform="translate(45 196) scale(.405)">
+<use href="#motif" x="265" y="0" width="352" height="352" style="--m1:#111111;--m2:#fff"/>
+<g fill="#111111" font-family="system-ui,-apple-system,'Segoe UI',Roboto,sans-serif" font-weight="300">
+<text x="0" y="333" font-size="155" textLength="169" lengthAdjust="spacingAndGlyphs">Be</text>
+<text x="230" y="333" font-size="155" textLength="74" lengthAdjust="spacingAndGlyphs">a</text>
+<text x="217" y="446" font-size="155" textLength="270" lengthAdjust="spacingAndGlyphs">ista</text>
+<text x="114" y="496" font-size="30" letter-spacing="7" textLength="380" lengthAdjust="spacingAndGlyphs">RESTAURANTE - RIVER CLUB</text>
+</g>
+<path d="M104 344 L149 446 L249 178" fill="none" stroke="#111111" stroke-width="11" stroke-linejoin="miter"/>
+</g>
+<g fill="none" stroke="#111111" stroke-width="1.2" opacity=".45"><path d="M24 448 C90 428 150 464 216 446 S320 466 340 454"/></g>
+</svg><img class="real" data-photo src="fotos-bela-vista/04-rio-480.webp" srcset="fotos-bela-vista/04-rio-480.webp 480w, fotos-bela-vista/04-rio-800.webp 800w" sizes="(max-width:560px) 74vw, 340px" alt="Fotografia real da fachada ou da vista do rio no Bela Vista, Soyo" loading="lazy" decoding="async" onload="this.parentNode.classList.add('loaded')" onerror="this.remove()"><span class="duo" aria-hidden="true"></span><span class="slash" aria-hidden="true"></span><span class="badge" aria-hidden="true"><i>◆</i></span></div>
+<div class="shade">
+<h2><b>Visite-nos</b></h2>
+<div class="contacts"><p>Rua da Baixa da Cidade n.º 17, Soyo<br>Seg–qui e dom 08:00–00:00 · sex/sáb por confirmar*<br><a href="tel:+244921003838">+244 921 003 838</a> · <a href="tel:+244922020100">922 020 100</a> · <a href="tel:+244927005100">927 005 100</a><br>@bela_vista_river_club</p></div>
+<div class="chips">
+<a class="chip" href="https://wa.me/244921003838?text=Quero%20almo%C3%A7ar%20com%20vista%20para%20o%20rio.">Almoçar com vista</a>
+<a class="chip" href="https://wa.me/244921003838?text=Quero%20celebrar%20com%20um%20grupo.">Celebrar com grupo</a>
+<a class="chip" href="https://wa.me/244921003838?text=Quero%20sair%20%C3%A0%20noite%20no%20Bela%20Vista.">Sair à noite</a>
+</div>
+<div class="actions"><a class="circle" href="#casa" aria-label="Voltar ao início">↺</a><a class="pill" href="https://wa.me/244921003838?text=Ol%C3%A1%20Bela%20Vista%2C%20quero%20falar%20convosco.">Falar no WhatsApp <em>&gt;&gt;&gt;</em></a></div>
+</div>
+</article>
+</main>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<p class="hint">Deslize para conhecer <em>&gt;&gt;&gt;</em></p>
+<footer>
+Bela Vista Restaurante River Club · Rua da Baixa da Cidade n.º 17, Soyo<br>
+*Horário e programação publicados na página oficial; confirme antes de vir. Número de WhatsApp por confirmar.<br>
+Demonstração não oficial, preparada para apresentação. Desenhos recriados com proporções medidas na imagem do logótipo, com o V de Vista a atravessar a palavra Bela entre o e e o a; tilt 3D leve e espaços para fotos reais autorizadas — sem fotos, fica o desenho da marca.
+</footer>
+</div>
+<a class="wa" href="https://wa.me/244921003838?text=Ol%C3%A1%20Bela%20Vista%2C%20quero%20reservar%20uma%20mesa." aria-label="Marcar pelo WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+</a>
+<script>
+(function(){
+var rail=document.getElementById('rail'),fill=document.getElementById('fill');
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+var cards=[].slice.call(rail.children);
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* entrada cinematográfica ~1,9s, saltável */
+var intro=document.getElementById('intro'),introDone=false;
+function endIntro(){if(introDone)return;introDone=true;intro.classList.add('done');setTimeout(function(){intro.remove()},750);startCounters()}
+if(reduced){intro.remove();introDone=true}
+else{
+ intro.addEventListener('click',endIntro);
+ intro.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape')endIntro()});
+ setTimeout(endIntro,1950);
+}
+/* contadores da prova social */
+var counted=false;
+function startCounters(){
+ if(counted)return;counted=true;
+ document.querySelectorAll('[data-count]').forEach(function(el){
+  var target=parseFloat(el.dataset.count),dec=+el.dataset.dec,suf=el.dataset.suffix||'';
+  if(reduced){el.textContent=target.toFixed(dec).replace('.',',')+suf;return}
+  var t0=performance.now(),dur=1100;
+  (function tick(t){var p=Math.min(1,(t-t0)/dur);p=1-Math.pow(1-p,3);
+   el.textContent=(target*p).toFixed(dec).replace('.',',')+suf;
+   if(p<1)requestAnimationFrame(tick)})(t0);
+ });
+}
+if(reduced)startCounters();
+var ticking=false;
+function sync(){
+ ticking=false;
+ var max=rail.scrollWidth-rail.clientWidth;
+ var p=max>0?rail.scrollLeft/max:0;
+ fill.style.width=(12+p*88)+'%';
+ var mid=rail.scrollLeft+rail.clientWidth/2,idx=0,best=1e9;
+ cards.forEach(function(c,i){
+  var d=c.offsetLeft+c.offsetWidth/2-mid;
+  var norm=Math.max(-1,Math.min(1,d/(c.offsetWidth||1)));
+  if(!reduced){c.style.setProperty('--p',Math.abs(norm).toFixed(3));c.style.setProperty('--px',norm.toFixed(3))}
+  if(Math.abs(d)<best){best=Math.abs(d);idx=i}
+ });
+ tabs.forEach(function(t,i){if(i===idx)t.setAttribute('aria-current','true');else t.removeAttribute('aria-current')});
+}
+rail.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(sync)}},{passive:true});
+tabs.forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();cards[+t.dataset.i].scrollIntoView({behavior:reduced?'auto':'smooth',inline:'start',block:'nearest'})})});
+document.addEventListener('keydown',function(e){
+ var i=tabs.findIndex(function(t){return t.getAttribute('aria-current')==='true'});
+ if(e.key==='ArrowRight'&&i<cards.length-1)cards[i+1].scrollIntoView({behavior:reduced?'auto':'smooth',inline:'start',block:'nearest'});
+ if(e.key==='ArrowLeft'&&i>0)cards[i-1].scrollIntoView({behavior:reduced?'auto':'smooth',inline:'start',block:'nearest'});
+});
+/* tilt 3D leve: rato segue o ponteiro; toque só inclina sem roubar o swipe horizontal */
+if(!reduced)cards.forEach(function(c){
+ var sx=0,sy=0,lock='',raf=0,last=null;
+ function apply(e){
+  raf=0;if(!last)return;
+  var r=c.getBoundingClientRect();
+  var x=Math.max(-1,Math.min(1,((last.clientX-r.left)/r.width-.5)*2));
+  var y=Math.max(-1,Math.min(1,((last.clientY-r.top)/r.height-.5)*2));
+  c.classList.add('tilting');
+  c.style.setProperty('--ry',(x*7).toFixed(2)+'deg');
+  c.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');
+  c.style.setProperty('--tx',x.toFixed(3));
+  c.style.setProperty('--ty',y.toFixed(3));
+ }
+ function reset(){last=null;lock='';c.classList.remove('tilting');['--rx','--ry','--tx','--ty'].forEach(function(k){c.style.removeProperty(k)})}
+ c.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY;lock='';last=e;if(e.pointerType==='mouse'&&!raf)raf=requestAnimationFrame(apply)});
+ c.addEventListener('pointermove',function(e){
+  if(e.pointerType!=='mouse'){
+   var dx=e.clientX-sx,dy=e.clientY-sy;
+   if(!lock&&Math.max(Math.abs(dx),Math.abs(dy))>12)lock=Math.abs(dx)>Math.abs(dy)?'x':'y';
+   if(lock==='x'){reset();return}
+   if(!lock)return;
+  }
+  last=e;if(!raf)raf=requestAnimationFrame(apply);
+ },{passive:true});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(t){c.addEventListener(t,reset)});
+});
+sync();
+})();
+</script>
+</body>
+</html>
