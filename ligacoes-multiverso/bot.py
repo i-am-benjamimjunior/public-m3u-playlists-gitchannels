@@ -198,7 +198,8 @@ def _tratar_business(tg, estado, admins, msg) -> None:
         return
     nome = " ".join(x for x in [remetente.get("first_name", ""), remetente.get("last_name", "")] if x) or "desconhecido"
     estado["recados"][str(chat.get("id"))] = {"nome": nome, "texto": texto[:500], "quando": time.time()}
-    if not estado.get("indisponivel"):
+    hora=datetime.now(_fuso()).hour
+    if not estado.get("indisponivel") and not (hora>=22 or hora<6):
         return
     resposta = ("Olá, sou o assistente do Benjamim Júnior. Ele está indisponível agora, "
                 "mas deixo o teu recado guardado para ele ver quando voltar. "
