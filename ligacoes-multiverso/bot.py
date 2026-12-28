@@ -75,7 +75,9 @@ def estado_inicial() -> dict:
             "confirmacoes": {}, "submissoes": {}, "conversa_ia": {},
             "candidatos_admin": [], "prontos": {}, "lotes_publicados": [],
             "sancoes_links": {}, "explicacoes_pendentes": {},
-            "moderacao": {}, "ultimo_engajamento": 0, "grupo_id": None}
+            "moderacao": {}, "ultimo_engajamento": 0, "grupo_id": None,
+            "indisponivel": False, "business_connection_id": None,
+            "recados": {}}
 
 
 def garantir_estado(estado: dict) -> dict:
@@ -143,7 +145,12 @@ def main() -> int:
                 publicar_turnos_devidos(tg, estado, grupo)
                 talvez_engajar(tg, estado, grupo)
                 guardar_estado(estado)
-            updates = tg.chamar("getUpdates", offset=offset, timeout=10).get("result", [])
+            updates = tg.chamar("getUpdates", offset=offset, timeout=10,
+                            allowed_updates=["message", "edited_message",
+                                             "callback_query",
+                                             "business_connection",
+                                             "business_message",
+                                             "edited_business_message"]).get("result", [])
         except Exception as erro:
             print(f"rede: {erro}", file=sys.stderr)
             time.sleep(5)
@@ -179,6 +186,26 @@ def registar_candidato_admin(tg, estado, update) -> None:
           f"username=@{candidato['username']}", flush=True)
     tg.enviar(chat["id"], "Olá! Recebi. Aguarda a confirmação do dono para eu ficar activo.")
 
+
+
+def _tratar_business(tg, estado, admins, msg) -> None:
+    """Conta pessoal via Automação de chat: só quando indisponível."""
+    remetente = msg.get("from") or {}
+    chat = msg.get("chat") or {}
+    texto = (msg.get("text") or msg.get("caption") or "").strip()
+    ligacao = msg.get("business_connection_id") or estado.get("business_connection_id")
+    if not texto or remetente.get("id") in admins or remetente.get("is_bot"):
+        return
+    nome = " ".join(x for x in [remetente.get("first_name", ""), remetente.get("last_name", "")] if x) or "desconhecido"
+    estado["recados"][str(chat.get("id"))] = {"nome": nome, "texto": texto[:500], "quando": time.time()}
+    if not estado.get("indisponivel"):
+        return
+    resposta = ("Olá, sou o assistente do Benjamim Júnior. Ele está indisponível agora, "
+                "mas deixo o teu recado guardado para ele ver quando voltar. "
+                "Se for sobre sites, vídeos ou outro serviço, diz-me em uma frase o que precisas.")
+    dados = {"chat_id": chat.get("id"), "text": resposta, "business_connection_id": ligacao}
+    tg.chamar("sendMessage", **dados)
+    _alertar_admins(tg, admins, f"Recado novo de {nome}: {texto[:500]}")
 
 # --------------------------------------------------------------- utilidades
 
@@ -427,6 +454,15 @@ def _registar_insistencia(tg, estado, admins, utilizador, registo, janela,
 
 def tratar(tg, estado, grupo, admins, update, ia=None) -> None:
     garantir_estado(estado)
+    if "business_connection" in update:
+        ligacao = update["business_connection"] or {}
+        estado["business_connection_id"] = ligacao.get("id")
+        print(f"business connection: id={ligacao.get('id')} enabled={ligacao.get('is_enabled')}", flush=True)
+        return
+    if "business_message" in update or "edited_business_message" in update:
+        _tratar_business(tg, estado, admins,
+                         update.get("business_message") or update.get("edited_business_message") or {})
+        return
     if "callback_query" in update:
         tratar_botao(tg, estado, grupo, admins, update["callback_query"])
         return
@@ -464,6 +500,22 @@ def tratar(tg, estado, grupo, admins, update, ia=None) -> None:
         return
 
     if admin:
+        norm = conversa.normalizar_texto(texto)
+        if any(x in norm for x in ("estou indisponivel", "vou dormir", "estou ausente", "responde por mim")):
+            estado["indisponivel"] = True
+            tg.enviar(utilizador, "Pronto, fico de guarda. Respondo só a chats novos/desconhecidos que ligares na Automação de chat, apresento-me como teu assistente e guardo os recados. Diz «voltei» quando regressares.")
+            return
+        if norm.strip(" .!") in ("voltei", "estou disponivel", "ja voltei", "podes parar"):
+            estado["indisponivel"] = False
+            recados = estado.get("recados", {})
+            if recados:
+                linhas = ["Bem-vindo de volta. Recados enquanto estiveste fora:"]
+                for r in list(recados.values())[-10:]:
+                    linhas.append(f"• {r['nome']}: {r['texto']}")
+                tg.enviar(utilizador, "\n".join(linhas))
+            else:
+                tg.enviar(utilizador, "Bem-vindo de volta. Nenhum recado novo; paro de responder por ti.")
+            return
         intencao = conversa.intencao_admin(texto)
         if intencao:
             _executar_intencao_admin(tg, estado, grupo, utilizador, intencao)
