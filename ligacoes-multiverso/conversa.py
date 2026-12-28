@@ -52,7 +52,7 @@ class OpenRouter:
 
     @property
     def disponivel(self) -> bool:
-        return self.chave is None or bool(self.chave)
+        return True  # Pollinations anónimo é o cérebro grátis de reserva
 
     def _transporte_http(self, url, cabecalhos, payload):
         pedido = urllib.request.Request(
@@ -66,19 +66,41 @@ class OpenRouter:
 
     def responder(self, mensagens: list[dict]) -> str | None:
         """Texto da resposta ou None (sem chave/erro/limite). Nunca levanta."""
-        if self.chave == "":
-            return None
         payload = {"model": self.modelo, "messages": mensagens,
                    "temperature": 0.4, "max_tokens": 350}
         cabecalhos = {"Content-Type": "application/json"}
         if self.chave:
             cabecalhos["Authorization"] = f"Bearer {self.chave}"
-        try:
-            dados = self.transporte(ENDPOINT, cabecalhos, payload)
-            texto = dados["choices"][0]["message"]["content"].strip()
-            return texto or None
-        except Exception:
-            return None
+        if self.chave:
+            try:
+                dados = self.transporte(ENDPOINT, cabecalhos, payload)
+                texto = dados["choices"][0]["message"]["content"].strip()
+                if texto:
+                    return texto
+            except Exception:
+                pass
+        # Pollinations: chave própria se existir; senão clássico anónimo.
+        chave_pol = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+        tentativas = []
+        if chave_pol:
+            tentativas.append(("https://gen.pollinations.ai/v1/chat/completions",
+                               {"Content-Type": "application/json",
+                                "Authorization": f"Bearer {chave_pol}"},
+                               {"model": "openai-fast", "messages": mensagens,
+                                "temperature": 0.7, "max_tokens": 350}))
+        tentativas.append(("https://text.pollinations.ai/openai",
+                           {"Content-Type": "application/json"},
+                           {"model": "openai-fast", "messages": mensagens,
+                            "temperature": 0.7, "max_tokens": 350}))
+        for url, cab, corpo in tentativas:
+            try:
+                dados = self.transporte(url, cab, corpo)
+                texto = dados["choices"][0]["message"]["content"].strip()
+                if texto:
+                    return texto
+            except Exception:
+                continue
+        return None
 
     def classificar_acao_segura(self, texto: str) -> str | None:
         """Pede à IA uma acção da lista segura; qualquer desvio -> None."""
