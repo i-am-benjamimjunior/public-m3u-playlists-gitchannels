@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>OQAENA — O Que A Escola Não Ensina</title>
+<link>https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/oqaena/</link>
+<atom:link href="https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/oqaena/feed.xml" rel="self" type="application/rss+xml"/>
+<language>pt</language>
+<description>Podcast de Benjamim Júnior: dinheiro, tecnologia prática, mente, segurança digital e coisas familiares que a escola não ensina. Folke Barnes apresenta e convidados explicam.</description>
+<itunes:author>Benjamim Júnior</itunes:author>
+<itunes:owner><itunes:name>Benjamim Júnior</itunes:name><itunes:email>i.am.benjamim.junior@gmail.com</itunes:email></itunes:owner>
+<itunes:explicit>false</itunes:explicit>
+<itunes:category text="Education"><itunes:category text="Self-Improvement"/></itunes:category>
+<item>
+<title>O teu telemóvel mente-te nos megapíxeis</title>
+<description>Folke Barnes pergunta e Amélia Solano explica porque megapíxeis não são qualidade, com a história da Ndona Esperança e cinco testes antes de comprar telemóvel usado.</description>
+<pubDate>Sat, 02 Jan 2027 11:07:17 GMT</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/1415414058331779/9183192f-8f34-402e-983a-f44a1fed44b5/ep-770da3fe-63e5-40b6-b68f-03526101a2be.mp3" length="0" type="audio/mpeg"/>
+<guid isPermaLink="false">oqaena-megapixeis-2027-01-02</guid>
+<itunes:duration>13:19</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+<item>
+<title>Este telemóvel vale a pena? A aula que a escola não deu</title>
+<description>Testar um telemóvel antes de comprar: RAM, IMEI, câmara, bateria, ecrã, rede e atualizações.</description>
+<pubDate>Tue, 29 Dec 2026 21:04:16 GMT</pubDate>
+<enclosure url="https://muse.ai/podcasts/media/1415414058331779/9183192f-8f34-402e-983a-f44a1fed44b5/ep-3b5f4765-81ec-4f10-812a-7eabddbaf071.mp3" length="0" type="audio/mpeg"/>
+<guid isPermaLink="false">oqaena-telemovel-vale-pena-2026-12-29</guid>
+<itunes:duration>4:21</itunes:duration>
+<itunes:explicit>false</itunes:explicit>
+</item>
+</channel>
+</rss>
