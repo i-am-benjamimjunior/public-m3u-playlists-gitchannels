@@ -9,6 +9,10 @@
 <itunes:author>Benjamim Júnior</itunes:author>
 <itunes:owner><itunes:name>Benjamim Júnior</itunes:name><itunes:email>i.am.benjamim.junior@gmail.com</itunes:email></itunes:owner>
 <itunes:explicit>false</itunes:explicit>
+<itunes:image href="https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/oqaena/cover.jpg"/>
+<image><url>https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/oqaena/cover.jpg</url><title>OQAENA — O Que A Escola Não Ensina</title><link>https://i-am-benjamimjunior.github.io/public-m3u-playlists-gitchannels/oqaena/</link></image>
+<managingEditor>i.am.benjamim.junior@gmail.com (Benjamim Júnior)</managingEditor>
+<webMaster>i.am.benjamim.junior@gmail.com (Benjamim Júnior)</webMaster>
 <itunes:category text="Education"><itunes:category text="Self-Improvement"/></itunes:category>
 <item>
 <title>O teu telemóvel mente-te nos megapíxeis</title>
